@@ -11,7 +11,7 @@ interface SafeImageProps extends Omit<ImageProps, "onError"> {
 export default function SafeImage({
   src,
   alt,
-  fallbackSrc = "/images/dhaka-apartment-dusk.jpg",
+  fallbackSrc = "/assets/hero-dhaka-dusk.webp",
   className = "",
   wrapperClassName = "",
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
@@ -21,7 +21,7 @@ export default function SafeImage({
   height,
   ...props
 }: SafeImageProps) {
-  const isLocalPhoto = typeof src === "string" && src.startsWith("/images/");
+  const isLocalPhoto = typeof src === "string" && (src.startsWith("/images/") || src.startsWith("/assets/"));
   const [imgSrc, setImgSrc] = useState(src);
   const [loading, setLoading] = useState(!isLocalPhoto);
 

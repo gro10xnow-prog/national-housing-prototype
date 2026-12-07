@@ -30,7 +30,13 @@ export default function IslamicWingPage() {
     <div className="py-12 bg-slate-50 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Islamic Header Banner */}
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-900 text-white shadow-2xl p-8 sm:p-14 mb-16">
+        <div className="relative rounded-3xl overflow-hidden bg-emerald-950 text-white shadow-2xl p-8 sm:p-14 mb-16">
+          <img
+            src="/assets/islamic-mosque-dusk.webp"
+            alt="Islamic Banking Wing Architecture"
+            className="absolute inset-0 w-full h-full object-cover opacity-35"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/85 to-slate-900/70" />
           <div className="relative z-10 max-w-3xl space-y-6">
             <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold uppercase tracking-wider">
               <Moon className="w-3.5 h-3.5" />

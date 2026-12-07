@@ -124,7 +124,7 @@ export default function ConsolidatedProducts() {
                           alt={loan.title}
                           fill
                           sizes="(max-width: 768px) 100vw, 30vw"
-                          fallbackSrc="/images/dhaka-apartment-dusk.jpg"
+                          fallbackSrc="/assets/loan-flat-purchase.jpg"
                           className="object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-transparent to-[#040B16]/80" />
@@ -186,7 +186,7 @@ export default function ConsolidatedProducts() {
                           alt={loan.title}
                           fill
                           sizes="(max-width: 768px) 100vw, 150px"
-                          fallbackSrc="/images/dhaka-apartment-dusk.jpg"
+                          fallbackSrc="/assets/loan-flat-purchase.jpg"
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
@@ -272,7 +272,7 @@ export default function ConsolidatedProducts() {
                           alt={dep.title}
                           fill
                           sizes="(max-width: 768px) 100vw, 30vw"
-                          fallbackSrc="/images/nrb-dhaka-skyline.jpg"
+                          fallbackSrc="/assets/dep-housing.jpg"
                           className="object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-transparent to-[#040B16]/80" />
@@ -334,7 +334,7 @@ export default function ConsolidatedProducts() {
                           alt={dep.title}
                           fill
                           sizes="(max-width: 768px) 100vw, 150px"
-                          fallbackSrc="/images/nrb-dhaka-skyline.jpg"
+                          fallbackSrc="/assets/dep-housing.jpg"
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>

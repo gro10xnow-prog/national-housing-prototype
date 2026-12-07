@@ -14,9 +14,9 @@ export default function HeroSlider() {
       {/* Self-Hosted Twilight Dhaka Architectural Backdrop */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/images/dhaka-apartment-dusk.jpg"
+          src="/assets/hero-dhaka-dusk.webp"
           alt="Dhaka Residential Architecture at Dusk"
-          className="w-full h-full object-cover opacity-25 scale-105"
+          className="w-full h-full object-cover opacity-30 scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#040B16] via-[#040B16]/90 to-[#040B16]/70" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(0,159,225,0.24),transparent_58%)]" />

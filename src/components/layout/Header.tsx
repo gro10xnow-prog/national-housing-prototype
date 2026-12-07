@@ -117,10 +117,8 @@ export default function Header() {
               >
                 <div className="relative flex items-center justify-center shrink-0">
                   <img
-                    src="/logo-nhfil.svg"
+                    src="/assets/nhf-logo-emblem.png"
                     alt="National Housing Finance PLC Emblem"
-                    width={48}
-                    height={34}
                     className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${
                       isScrolled ? "h-8 sm:h-9" : "h-9 sm:h-10"
                     }`}

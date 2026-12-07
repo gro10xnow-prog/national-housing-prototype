@@ -266,6 +266,62 @@ export default function ConsolidatedTrust() {
             </div>
           </div>
         </div>
+        {/* 4. Featured NHFIL Campaigns */}
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#009fe1]">
+                {lang === "bn" ? "জাতীয় গৃহায়ণ প্রচারণা" : "NHFIL Campaigns"}
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 font-heading mt-1">
+                {lang === "bn" ? "আপনার ঠিকানা, আমাদের অঙ্গীকার" : "Featured NHFIL Campaigns"}
+              </h3>
+            </div>
+            <Link
+              href="/deposits"
+              className="text-xs font-bold text-[#009fe1] hover:text-nhfil-navy uppercase tracking-wider inline-flex items-center space-x-1"
+            >
+              <span>{lang === "bn" ? "সব স্কিম দেখুন" : "Explore Schemes"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              {
+                src: "/assets/slider-1.jpg",
+                title: lang === "bn" ? "কোটিপতি ও সঞ্চয় পরিকল্পনা" : "Kotipoti & Wealth Planning",
+                href: "/deposits/10",
+              },
+              {
+                src: "/assets/slider-3.jpg",
+                title: lang === "bn" ? "নিরাপদ আবাসন অর্থায়ন" : "Trusted Home Mortgage Finance",
+                href: "/loans/5",
+              },
+              {
+                src: "/assets/slider-teacup.jpg",
+                title: lang === "bn" ? "পরিবারের আগামীর নিশ্চয়তা" : "Securing Every Family Milestone",
+                href: "/deposits/7",
+              },
+            ].map((camp) => (
+              <Link
+                key={camp.src}
+                href={camp.href}
+                className="group relative rounded-3xl overflow-hidden bg-slate-900 shadow-[0_8px_30px_rgb(0,0,0,0.06)] aspect-[16/10]"
+              >
+                <img
+                  src={camp.src}
+                  alt={camp.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#040B16]/85 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-white">
+                  <span className="text-sm font-bold font-heading">{camp.title}</span>
+                  <ArrowRight className="w-4 h-4 text-[#009fe1] shrink-0" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -54,7 +54,7 @@ export const depositSchemes: DepositScheme[] = [
       "Proof of address (recent utility bill copy)"
     ],
     popular: true,
-    image: "/images/dhaka-apartment-dusk.jpg",
+    image: "/assets/slider-1.jpg",
   },
   {
     id: "9",
@@ -85,7 +85,7 @@ export const depositSchemes: DepositScheme[] = [
       "Account Opening Form, 2 copies photo of applicant, NID / Passport, Nominee photo & NID"
     ],
     popular: true,
-    image: "/images/dhaka-villa-construction.jpg",
+    image: "/assets/slider-3.jpg",
   },
   {
     id: "7",
@@ -110,7 +110,7 @@ export const depositSchemes: DepositScheme[] = [
     ],
     requiredDocs: ["Applicant NID, 2 photos, Nominee NID & photo, e-TIN (if available)"],
     popular: true,
-    image: "/images/nrb-dhaka-skyline.jpg",
+    image: "/assets/slider-teacup.jpg",
   },
   {
     id: "1",
@@ -136,7 +136,7 @@ export const depositSchemes: DepositScheme[] = [
     ],
     requiredDocs: ["Applicant NID, photos, Nominee verification, income proof"],
     popular: true,
-    image: "/images/sme-dhaka-workshop.jpg",
+    image: "/assets/dep-housing.jpg",
   },
   {
     id: "5",
@@ -161,7 +161,7 @@ export const depositSchemes: DepositScheme[] = [
       "Full digital account tracking"
     ],
     requiredDocs: ["Female applicant NID, photos, Nominee NID and photo"],
-    image: "/images/dhaka-apartment-dusk.jpg",
+    image: "/assets/dep-mohila.jpg",
   },
   {
     id: "3",
@@ -185,7 +185,7 @@ export const depositSchemes: DepositScheme[] = [
       "Exemption from premature closure fee for educational proof"
     ],
     requiredDocs: ["Parent/Guardian NID, child's digital birth certificate, photos"],
-    image: "/images/dhaka-villa-construction.jpg",
+    image: "/assets/dep-education.jpg",
   },
 
   // --- FIXED DEPOSITS (LUMP SUM) ---
@@ -242,7 +242,7 @@ export const depositSchemes: DepositScheme[] = [
     ],
     requiredDocs: ["Depositor NID, photos, Nominee details, bank account proof for receiving payouts"],
     popular: true,
-    image: "/images/sme-dhaka-workshop.jpg",
+    image: "/assets/dep-periodical.jpg",
   },
   {
     id: "4",
@@ -292,6 +292,6 @@ export const depositSchemes: DepositScheme[] = [
       "Excellent gift for children's future or retirement nest egg"
     ],
     requiredDocs: ["Standard account opening form, NID, photos, and nominee documents"],
-    image: "/images/dhaka-villa-construction.jpg",
+    image: "/assets/dep-money-multiplier.jpg",
   },
 ];

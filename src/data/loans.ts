@@ -68,7 +68,7 @@ export const loanProducts: LoanProduct[] = [
       "Approved building plan from RAJUK / CDA / RDA / City Corporation",
       "Copy of Title Deed and Mutation Porcha"
     ],
-    image: "/images/dhaka-apartment-dusk.jpg",
+    image: "/assets/loan-flat-purchase.jpg",
     popular: true,
   },
   {
@@ -109,7 +109,7 @@ export const loanProducts: LoanProduct[] = [
       "Approved building plan and approved structural estimate from certified engineer",
       "Original CS, SA, RS, BS Porchas, Mutation, and DCR"
     ],
-    image: "/images/dhaka-villa-construction.jpg",
+    image: "/assets/loan-self-construction.jpg",
     popular: true,
   },
   {
@@ -178,7 +178,7 @@ export const loanProducts: LoanProduct[] = [
     otherDocs: [
       "Registered Power of Attorney executed and endorsed by the Ministry of Foreign Affairs"
     ],
-    image: "/images/sme-dhaka-workshop.jpg",
+    image: "/images/nrb-dhaka-skyline.jpg",
     popular: true,
   },
   {
@@ -382,7 +382,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Trade license, rent agreement of shop/factory, 1-year bank statement"],
     otherDocs: ["Supplier bills, stock valuation report"],
-    image: "/images/sme-dhaka-workshop.jpg",
+    image: "/assets/sonirvor-shop.webp",
     popular: true,
   },
   {
@@ -456,7 +456,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Trade license or union parishad certification, NID"],
     otherDocs: ["Product craft & workshop verification"],
-    image: "/images/nrb-dhaka-skyline.jpg",
+    image: "/assets/kristi-jamdani.webp",
   },
   {
     id: "25",

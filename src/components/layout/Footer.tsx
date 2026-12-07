@@ -76,13 +76,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-white/10">
           <div className="lg:col-span-4 space-y-3">
             <div className="flex items-center space-x-3">
-              <div className="p-1.5 bg-white rounded-xl shrink-0">
+              <div className="p-2 bg-white rounded-xl inline-block shrink-0 shadow-sm">
                 <img
-                  src="/logo-nhfil.svg"
+                  src="/assets/nhf-logo-full.png"
                   alt="National Housing Finance PLC"
-                  width={44}
-                  height={31}
-                  className="h-8 w-auto object-contain"
+                  className="h-9 w-auto object-contain"
                 />
               </div>
               <div>

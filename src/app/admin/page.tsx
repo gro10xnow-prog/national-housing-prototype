@@ -399,8 +399,8 @@ export default function AdminConsolePage() {
         <div className="w-full max-w-md bg-[#111A2E] border border-white/10 rounded-3xl p-8 shadow-2xl space-y-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="p-2 bg-white rounded-xl">
-                <img src="/logo-nhfil.svg" alt="NHFIL" width={36} height={25} className="h-6 w-auto" />
+              <div className="p-1.5 bg-white/95 rounded-xl shrink-0">
+                <img src="/assets/nhf-logo-full.png" alt="NHFIL" className="h-7 w-auto object-contain" />
               </div>
               <div>
                 <p className="text-sm font-black tracking-tight">NHFIL Staff Portal</p>
@@ -518,8 +518,8 @@ export default function AdminConsolePage() {
       <aside className="lg:w-64 shrink-0 bg-[#0B1220] text-slate-300 flex flex-col justify-between p-5 border-b lg:border-b-0 lg:border-r border-white/10">
         <div className="space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-white/10">
-            <div className="p-1.5 bg-white rounded-xl shrink-0">
-              <img src="/logo-nhfil.svg" alt="NHFIL" width={32} height={22} className="h-5 w-auto" />
+            <div className="p-1.5 bg-white/95 rounded-xl shrink-0">
+              <img src="/assets/nhf-logo-emblem.png" alt="NHFIL" className="h-6 w-auto object-contain" />
             </div>
             <div>
               <p className="text-sm font-black text-white leading-tight">NHFL NBFI</p>

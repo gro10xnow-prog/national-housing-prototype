@@ -45,11 +45,9 @@ export default function PrintAmortization({
         <div className="flex justify-between items-start">
           <div className="flex items-center space-x-3.5">
             <img
-              src="/logo-nhfil.svg"
+              src="/assets/nhf-logo-full.png"
               alt="National Housing Finance PLC"
-              width={64}
-              height={45}
-              className="h-12 w-auto object-contain shrink-0"
+              className="h-14 w-auto object-contain shrink-0"
             />
             <div className="border-l border-slate-300 pl-3.5">
               <h1 className="text-xl font-black text-nhfil-navy tracking-tight leading-tight">
