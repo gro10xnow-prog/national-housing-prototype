@@ -164,7 +164,7 @@ export default function ConsolidatedTrust() {
                         priority
                         sizes="64px"
                         fallbackSrc="/logo-nhfil.svg"
-                        className="object-cover"
+                        className="object-cover object-top"
                       />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -293,9 +293,24 @@ export default function ConsolidatedTrust() {
                 href: "/deposits/10",
               },
               {
-                src: "/assets/slider-3.jpg",
-                title: lang === "bn" ? "নিরাপদ আবাসন অর্থায়ন" : "Trusted Home Mortgage Finance",
+                src: "/assets/slider-2.jpg",
+                title: lang === "bn" ? "স্বপ্নের আবাসন অর্থায়ন" : "Dream Home Financing",
                 href: "/loans/5",
+              },
+              {
+                src: "/assets/slider-3.jpg",
+                title: lang === "bn" ? "নিরাপদ গৃহায়ণ ঋণ" : "Trusted Home Mortgage Finance",
+                href: "/loans/11",
+              },
+              {
+                src: "/assets/slider-4.jpg",
+                title: lang === "bn" ? "প্রবাসী ও পরিবার সঞ্চয়" : "NRB & Family Savings",
+                href: "/loans/13",
+              },
+              {
+                src: "/assets/slider-5.jpg",
+                title: lang === "bn" ? "শরীয়াহ ও টেকসই বিনিয়োগ" : "Shariah & Sustainable Growth",
+                href: "/islamic",
               },
               {
                 src: "/assets/slider-teacup.jpg",

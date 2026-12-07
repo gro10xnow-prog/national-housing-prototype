@@ -99,7 +99,7 @@ export default function BoardOfDirectorsPage() {
                     fill
                     sizes="144px"
                     fallbackSrc="/logo-nhfil.svg"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
 

@@ -110,7 +110,7 @@ export const depositSchemes: DepositScheme[] = [
     ],
     requiredDocs: ["Applicant NID, 2 photos, Nominee NID & photo, e-TIN (if available)"],
     popular: true,
-    image: "/assets/slider-teacup.jpg",
+    image: "/assets/dep-mss.jpg",
   },
   {
     id: "1",
@@ -216,7 +216,7 @@ export const depositSchemes: DepositScheme[] = [
       "For institutions: Board Resolution, Trade License, MOA/AOA, Signatory list"
     ],
     popular: true,
-    image: "/images/nrb-dhaka-skyline.jpg",
+    image: "/assets/dep-tdr.jpg",
   },
   {
     id: "8",

@@ -16,7 +16,7 @@ export const directors: Director[] = [
     representation: "Representing Borak Travels (Pvt.) Limited",
     committee: "Audit Committee",
     bio: "Dr. Khondaker Showkat Hossain is a distinguished former civil servant of the Government of Bangladesh with more than 30 years of experience in public administration, management, and policy-making. He served as Secretary to the Ministry of Expatriates' Welfare and Overseas Employment and held key national administrative responsibilities before joining the Board.",
-    image: "https://www.nationalhousingbd.com/uploads/images/Khandaker%20Shawkat.jpg",
+    image: "/assets/board-showkat-hossain.jpg",
   },
   {
     id: "shamsul-islam",
@@ -24,7 +24,7 @@ export const directors: Director[] = [
     role: "Managing Director & CEO",
     committee: "Executive Committee (Ex-officio)",
     bio: "Mr. Mohammad Shamsul Islam has been leading National Housing Finance PLC as Managing Director since July 2021. With over 35 years of senior banking leadership in top commercial banks and NBFIs including Global Islami Bank PLC, he has spearheaded NHFIL's digital transformation, loan portfolio quality, and Islamic banking wing expansion.",
-    image: "https://www.nationalhousingbd.com/uploads/images/AMD%20Photo.JPG",
+    image: "/assets/board-shamsul-islam.jpg",
   },
   {
     id: "altaf-hussain",
@@ -33,7 +33,7 @@ export const directors: Director[] = [
     representation: "Representing Pragati Insurance Ltd",
     committee: "Executive Committee",
     bio: "Syed M. Altaf Hussain is the Chairman of Pragati Insurance Ltd and founder chairman of Pragati Life Insurance Ltd, possessing over 36 years of distinguished leadership across finance, high-rise building development, industrial crop nutrition, and global trade as Chairman & CEO representing Cargill Inc., USA.",
-    image: "https://www.nationalhousingbd.com/uploads/images/1601890149-321693.jpg",
+    image: "/assets/board-altaf-hussain.jpg",
   },
   {
     id: "mahbubur-rahman",
@@ -41,7 +41,7 @@ export const directors: Director[] = [
     role: "Director (Past Chairman)",
     representation: "Representing Eastland Insurance Co. Ltd.",
     bio: "Mr. Mahbubur Rahman is the President of the International Chamber of Commerce (ICC) - Bangladesh, and Chairman & CEO of ETBL Holdings Ltd. He is the founder Chairman of Eastland Insurance Co. Ltd. and Bangladesh International Arbitration Centre (BIAC), recognized globally for leadership in world business and arbitration.",
-    image: "https://www.nationalhousingbd.com/uploads/images/Mahbubur.jpg",
+    image: "/assets/board-mahbubur-rahman.jpg",
   },
   {
     id: "kazim-uddin",
