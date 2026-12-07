@@ -77,7 +77,7 @@ export default function QuickServices() {
           <Link
             key={pillar.title}
             href={pillar.href}
-            className={`bg-white rounded-2xl p-6 shadow-card hover:shadow-card-hover border border-slate-200 transition-all duration-300 flex flex-col justify-between group ${pillar.borderHover}`}
+            className="bg-white rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
           >
             <div>
               <div className="flex items-center justify-between mb-4">
@@ -108,7 +108,7 @@ export default function QuickServices() {
       </div>
 
       {/* Quick Utility Shortcut Strip */}
-      <div className="mt-8 bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-around gap-4 text-xs font-semibold text-slate-700">
+      <div className="mt-8 bg-white rounded-2xl p-4 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-wrap items-center justify-around gap-4 text-xs font-semibold text-slate-700">
         <Link
           href="/calculator"
           className="flex items-center space-x-2 hover:text-nhfil-blue transition-colors py-1"

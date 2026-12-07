@@ -228,21 +228,21 @@ export default function Hero3DShowcase() {
   };
 
   return (
-    <div className="relative rounded-3xl bg-gradient-to-br from-slate-900/90 via-[#0b233d]/90 to-slate-950/95 border border-white/15 p-4 sm:p-5 shadow-2xl backdrop-blur-xl">
+    <div className="relative p-2 sm:p-3">
       {/* Top Status Bar */}
-      <div className="flex items-center justify-between gap-2 mb-2">
+      <div className="flex items-center justify-between gap-2 mb-2 px-1">
         <div className="inline-flex items-center space-x-2 text-[11px] font-bold uppercase tracking-wider text-sky-300">
           <Building2 className="w-3.5 h-3.5 text-nhfil-blue" />
           <span>{lang === "bn" ? "৩ডি আবাসন মডেল" : "Interactive 3D Residence"}</span>
         </div>
-        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold">
+        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold backdrop-blur-md">
           <Sparkles className="w-3 h-3" />
           <span>{lang === "bn" ? "ঘুরিয়ে দেখুন" : "Drag to Orbit"}</span>
         </span>
       </div>
 
-      {/* 3D Canvas */}
-      <div className="relative h-56 sm:h-72 w-full rounded-2xl overflow-hidden bg-slate-950/50 border border-white/10">
+      {/* Seamless 3D Canvas */}
+      <div className="relative h-64 sm:h-80 w-full rounded-2xl overflow-hidden">
         <canvas
           ref={canvasRef}
           onPointerDown={onPointerDown}
@@ -253,21 +253,25 @@ export default function Hero3DShowcase() {
           className="w-full h-full cursor-grab active:cursor-grabbing touch-none block"
         />
 
-        {/* Floating Glass Stat Cards */}
-        <div className="pointer-events-none absolute top-3 left-3 px-3 py-2 rounded-xl bg-slate-900/80 border border-white/15 backdrop-blur-md">
-          <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
+        {/* Floating Glass Stat Pills */}
+        <div className="pointer-events-none absolute top-3 left-3 px-3.5 py-2 rounded-2xl bg-slate-900/65 backdrop-blur-md shadow-lg">
+          <p className="text-[10px] uppercase tracking-wider text-slate-300 font-semibold">
             {lang === "bn" ? "সর্বোচ্চ অর্থায়ন" : "Max Financing"}
           </p>
-          <p className="text-sm font-black text-white">70% LTV · 20 Yrs</p>
+          <p className="text-sm font-black text-white tabular-nums">
+            {lang === "bn" ? "৭০% এলটিভি · ২০ বছর" : "70% LTV · 20 Yrs"}
+          </p>
         </div>
 
-        <div className="pointer-events-none absolute bottom-3 right-3 px-3 py-2 rounded-xl bg-emerald-950/80 border border-emerald-400/30 backdrop-blur-md flex items-center space-x-2">
+        <div className="pointer-events-none absolute bottom-3 right-3 px-3.5 py-2 rounded-2xl bg-emerald-950/70 backdrop-blur-md shadow-lg flex items-center space-x-2">
           <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
           <div>
             <p className="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">
               {lang === "bn" ? "ইন্ডিকেটিভ রেট" : "Indicative Rate"}
             </p>
-            <p className="text-xs font-extrabold text-white">9.50% p.a.</p>
+            <p className="text-xs font-extrabold text-white tabular-nums">
+              {lang === "bn" ? "৯.৫০% বার্ষিক" : "9.50% p.a."}
+            </p>
           </div>
         </div>
       </div>

@@ -36,7 +36,7 @@ export default function IslamicWingPage() {
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-black font-heading tracking-tight leading-tight">
-              Islamic Banking & Financing (ইন্টারনেশনাল ইসলামিক উইং)
+              Islamic Banking & Financing (ইসলামিক উইং)
             </h1>
 
             <p className="text-base sm:text-lg text-slate-200 leading-relaxed text-justify">

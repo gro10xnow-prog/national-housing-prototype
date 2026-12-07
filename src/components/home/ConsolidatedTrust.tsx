@@ -57,8 +57,8 @@ export default function ConsolidatedTrust() {
   ];
 
   return (
-    <section className="py-20 bg-slate-50 border-t border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+    <section className="py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
         {/* 1. Institutional Trust Pillars + Sponsor Institutions */}
         <div className="space-y-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
@@ -82,33 +82,33 @@ export default function ConsolidatedTrust() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {metrics.map((m) => (
               <div
                 key={m.title}
-                className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-card flex items-start space-x-3.5"
+                className="bg-slate-50/70 rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-start space-x-4"
               >
-                <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-white shadow-sm flex items-center justify-center shrink-0">
                   {m.icon}
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 font-heading">{m.title}</h3>
-                  <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{m.desc}</p>
+                  <p className="text-xs text-slate-500 mt-1 leading-relaxed">{m.desc}</p>
                 </div>
               </div>
             ))}
           </div>
 
           {/* Sponsor Shareholders Strip */}
-          <div className="bg-white rounded-2xl p-5 border border-slate-200/80">
-            <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-3 text-center">
+          <div className="bg-slate-50/80 rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.03)]">
+            <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-4 text-center">
               Sponsor Shareholders &amp; Institutional Backers
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               {sponsors.map((sp) => (
                 <div
                   key={sp.name}
-                  className="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center space-x-2"
+                  className="px-4 py-2 rounded-full bg-white shadow-sm flex items-center space-x-2"
                 >
                   <Landmark className="w-3.5 h-3.5 text-nhfil-blue shrink-0" />
                   <span className="text-xs font-bold text-slate-800">{sp.name}</span>
@@ -144,7 +144,7 @@ export default function ConsolidatedTrust() {
             {featuredDirectors.map((director) => (
               <div
                 key={director.id}
-                className="bg-white rounded-2xl border border-slate-200/80 p-5 flex flex-col justify-between hover:shadow-card-hover transition-all group"
+                className="bg-slate-50/60 rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-all group"
               >
                 <div className="flex items-center space-x-3.5">
                   <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-slate-200 shrink-0">
@@ -201,7 +201,7 @@ export default function ConsolidatedTrust() {
                 <Link
                   key={notice.id}
                   href="/notice-board"
-                  className="bg-white rounded-2xl p-5 border border-slate-200 shadow-card hover:shadow-card-hover hover:border-nhfil-blue/40 transition-all flex flex-col justify-between group"
+                  className="bg-slate-50/60 rounded-3xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between text-[11px] text-slate-400 mb-2">
@@ -234,7 +234,7 @@ export default function ConsolidatedTrust() {
               {lang === "bn" ? "গ্রাহকদের অভিজ্ঞতা" : "Client Voices"}
             </h3>
             <div className="space-y-4">
-              <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-card">
+              <div className="bg-slate-50/70 rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                 <Quote className="w-4 h-4 text-nhfil-blue mb-2" />
                 <p className="text-xs text-slate-600 leading-relaxed">
                   &ldquo;NHFIL financed 70% of our apartment in Dhanmondi with clear legal title vetting and predictable monthly EMIs.&rdquo;
@@ -243,7 +243,7 @@ export default function ConsolidatedTrust() {
                   Mahmudul Hasan · Home Loan Client
                 </p>
               </div>
-              <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-card">
+              <div className="bg-slate-50/70 rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                 <Quote className="w-4 h-4 text-emerald-600 mb-2" />
                 <p className="text-xs text-slate-600 leading-relaxed">
                   &ldquo;Our family Kotipoti and Mudaraba schemes run seamlessly with responsive branch support in Chattogram.&rdquo;

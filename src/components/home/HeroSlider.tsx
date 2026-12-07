@@ -159,9 +159,9 @@ export default function HeroSlider() {
       <section
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="relative overflow-hidden bg-nhfil-navy-deep min-h-[580px] lg:min-h-[640px] flex items-center"
+        className="relative overflow-hidden bg-[#040B16] min-h-[600px] lg:min-h-[660px] flex items-center"
       >
-        {/* Background Optimized Image with Layered Gradient */}
+        {/* Radial-Lit Architectural Background */}
         <div className="absolute inset-0 z-0">
           <SafeImage
             src={slide.image}
@@ -169,23 +169,25 @@ export default function HeroSlider() {
             fill
             priority={currentSlide === 0}
             sizes="100vw"
-            className="object-cover opacity-25 scale-105 transition-all duration-1000 ease-out"
+            className="object-cover opacity-20 scale-105 transition-all duration-1000 ease-out"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-nhfil-navy-deep via-nhfil-navy/95 to-nhfil-navy/75" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#040B16] via-[#040B16]/92 to-[#040B16]/75" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(0,159,225,0.22),transparent_55%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(5,150,105,0.14),transparent_55%)]" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Content */}
-            <div className="lg:col-span-8 space-y-6">
+            <div className="lg:col-span-7 space-y-6">
               {/* Badge */}
-              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-semibold">
+              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-white text-xs font-semibold">
                 <Award className="w-3.5 h-3.5 text-amber-400" />
                 <span>{slide.badge}</span>
               </div>
 
               {/* Headline */}
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1] font-heading">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08] font-heading">
                 {slide.title}
               </h1>
 
@@ -217,21 +219,33 @@ export default function HeroSlider() {
               <div className="pt-6 flex flex-wrap items-center gap-6 text-xs text-slate-300/80 border-t border-white/10">
                 <div className="flex items-center space-x-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Licensed under Bangladesh Bank FI Act 1993</span>
+                  <span>
+                    {lang === "bn"
+                      ? "বাংলাদেশ ব্যাংক আর্থিক প্রতিষ্ঠান আইন ১৯৯৩-এর অধীনে লাইসেন্সপ্রাপ্ত"
+                      : "Licensed under Bangladesh Bank FI Act 1993"}
+                  </span>
                 </div>
                 <div className="flex items-center space-x-1.5">
                   <ShieldCheck className="w-4 h-4 text-nhfil-blue" />
-                  <span>A+ Credit Rating (CRAB / CRISL)</span>
+                  <span>
+                    {lang === "bn"
+                      ? "এ+ ক্রেডিট রেটিং (CRAB / CRISL)"
+                      : "A+ Credit Rating (CRAB / CRISL)"}
+                  </span>
                 </div>
                 <div className="flex items-center space-x-1.5">
                   <Award className="w-4 h-4 text-amber-400" />
-                  <span>25+ Years Serving Bangladesh</span>
+                  <span>
+                    {lang === "bn"
+                      ? "২৫+ বছর ধরে বাংলাদেশের সেবায়"
+                      : "25+ Years Serving Bangladesh"}
+                  </span>
                 </div>
               </div>
             </div>
 
             {/* Right 3D Architectural Showcase (Desktop + Mobile) */}
-            <div className="lg:col-span-4 w-full max-w-md mx-auto lg:max-w-none">
+            <div className="lg:col-span-5 w-full max-w-md mx-auto lg:max-w-none">
               <Hero3DShowcase />
             </div>
           </div>
