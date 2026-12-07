@@ -54,7 +54,7 @@ export const depositSchemes: DepositScheme[] = [
       "Proof of address (recent utility bill copy)"
     ],
     popular: true,
-    image: "/assets/slider-1.jpg",
+    image: "/assets/dep-kotipoti.jpg",
   },
   {
     id: "9",
