@@ -19,6 +19,7 @@ import {
 import ApplyModal from "@/components/tools/ApplyModal";
 import SafeImage from "@/components/ui/SafeImage";
 import JsonLd from "@/components/seo/JsonLd";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -28,6 +29,8 @@ export default function DepositDetailPage({ params }: PageProps) {
   const resolvedParams = use(params);
   const scheme = depositSchemes.find((p) => p.id === resolvedParams.id);
   const [isApplyOpen, setIsApplyOpen] = useState(false);
+  const { lang, toBengaliNum } = useLanguage();
+  const isBn = lang === "bn";
 
   if (!scheme) {
     notFound();
@@ -59,14 +62,14 @@ export default function DepositDetailPage({ params }: PageProps) {
         {/* Breadcrumbs */}
         <div className="flex items-center space-x-2 text-xs text-slate-500 mb-6">
           <Link href="/" className="hover:text-nhfil-blue">
-            Home
+            {isBn ? "হোম" : "Home"}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
           <Link href="/deposits" className="hover:text-nhfil-blue">
-            Deposit Schemes
+            {isBn ? "আমানত স্কিমসমূহ" : "Deposit Schemes"}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <span className="font-semibold text-slate-800">{scheme.title}</span>
+          <span className="font-semibold text-slate-800">{isBn ? scheme.titleBn || scheme.title : scheme.title}</span>
         </div>
 
         {/* Hero Card */}
@@ -74,7 +77,7 @@ export default function DepositDetailPage({ params }: PageProps) {
           <div className="absolute inset-0 z-0">
             <SafeImage
               src={scheme.image}
-              alt={scheme.title}
+              alt={isBn ? scheme.titleBn || scheme.title : scheme.title}
               fill
               priority
               sizes="100vw"
@@ -86,30 +89,42 @@ export default function DepositDetailPage({ params }: PageProps) {
           <div className="relative z-10 p-8 sm:p-12 lg:p-16 max-w-4xl space-y-6">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{scheme.categoryName}</span>
+              <span>{isBn ? scheme.categoryNameBn || scheme.categoryName : scheme.categoryName}</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-black font-heading tracking-tight leading-tight">
-              {scheme.title}
+              {isBn ? scheme.titleBn || scheme.title : scheme.title}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              {scheme.description}
+              {isBn ? scheme.descriptionBn || scheme.description : scheme.description}
             </p>
 
             {/* Quick Metrics */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-white/10">
               <div className="p-3 bg-white/5 rounded-2xl backdrop-blur-sm border border-white/10 text-center">
-                <span className="text-[10px] uppercase font-bold text-slate-400">Indicative Return</span>
-                <p className="text-base sm:text-lg font-black text-emerald-400 mt-0.5">{scheme.indicativeReturnRate}% p.a.*</p>
+                <span className="text-[10px] uppercase font-bold text-slate-400">
+                  {isBn ? "সম্ভাব্য মুনাফা" : "Indicative Return"}
+                </span>
+                <p className="text-base sm:text-lg font-black text-emerald-400 mt-0.5">
+                  {isBn ? `বার্ষিক ${toBengaliNum(scheme.indicativeReturnRate)}%*` : `${scheme.indicativeReturnRate}% p.a.*`}
+                </p>
               </div>
               <div className="p-3 bg-white/5 rounded-2xl backdrop-blur-sm border border-white/10 text-center">
-                <span className="text-[10px] uppercase font-bold text-slate-400">Min. Installment</span>
-                <p className="text-base sm:text-lg font-black text-amber-400 mt-0.5">{formatBDT(scheme.minDepositBDT)}</p>
+                <span className="text-[10px] uppercase font-bold text-slate-400">
+                  {isBn ? "ন্যূনতম কিস্তি / জমা" : "Min. Installment"}
+                </span>
+                <p className="text-base sm:text-lg font-black text-amber-400 mt-0.5">
+                  {isBn ? `৳${toBengaliNum(scheme.minDepositBDT.toLocaleString("en-IN"))}` : formatBDT(scheme.minDepositBDT)}
+                </p>
               </div>
               <div className="p-3 bg-white/5 rounded-2xl backdrop-blur-sm border border-white/10 text-center col-span-2 sm:col-span-1">
-                <span className="text-[10px] uppercase font-bold text-slate-400">Loan Facility</span>
-                <p className="text-base sm:text-lg font-black text-nhfil-blue mt-0.5">Up to 90%</p>
+                <span className="text-[10px] uppercase font-bold text-slate-400">
+                  {isBn ? "ঋণ সুবিধা" : "Loan Facility"}
+                </span>
+                <p className="text-base sm:text-lg font-black text-nhfil-blue mt-0.5">
+                  {isBn ? "৯০% পর্যন্ত" : "Up to 90%"}
+                </p>
               </div>
             </div>
 
@@ -119,7 +134,7 @@ export default function DepositDetailPage({ params }: PageProps) {
                 onClick={() => setIsApplyOpen(true)}
                 className="px-6 py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm rounded-xl shadow-lg transition-all flex items-center space-x-2"
               >
-                <span>Open This Scheme</span>
+                <span>{isBn ? "এই স্কিমটি খুলুন" : "Open This Scheme"}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -128,7 +143,7 @@ export default function DepositDetailPage({ params }: PageProps) {
                 className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm rounded-xl backdrop-blur-sm border border-white/20 transition-all flex items-center space-x-2"
               >
                 <Calculator className="w-4 h-4 text-amber-400" />
-                <span>Calculate Deposit Growth</span>
+                <span>{isBn ? "আমানত মুনাফা হিসাব করুন" : "Calculate Deposit Growth"}</span>
               </Link>
             </div>
           </div>
@@ -143,7 +158,7 @@ export default function DepositDetailPage({ params }: PageProps) {
                 <div className="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
-                <span>Scheme Benefits & Highlights</span>
+                <span>{isBn ? "স্কিমের সুবিধা ও বৈশিষ্ট্যসমূহ" : "Scheme Benefits & Highlights"}</span>
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -159,10 +174,12 @@ export default function DepositDetailPage({ params }: PageProps) {
             {/* Tenure Horizons */}
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-card space-y-4">
               <h2 className="text-xl font-bold text-slate-900 font-heading">
-                Available Tenure Horizons
+                {isBn ? "উপলব্ধ মেয়াদের বিকল্পসমূহ" : "Available Tenure Horizons"}
               </h2>
               <p className="text-xs text-slate-600">
-                You can select from the following investment tenures based on your life milestones:
+                {isBn
+                  ? "আপনার জীবনের লক্ষ্য অনুযায়ী নিচের যেকোনো বিনিয়োগ মেয়াদ বেছে নিতে পারেন:"
+                  : "You can select from the following investment tenures based on your life milestones:"}
               </p>
               <div className="flex flex-wrap gap-2 pt-2">
                 {scheme.tenureOptions.map((t, idx) => (
@@ -179,7 +196,7 @@ export default function DepositDetailPage({ params }: PageProps) {
             {/* Eligibility */}
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-card space-y-4">
               <h2 className="text-xl font-bold text-slate-900 font-heading">
-                Eligibility Criteria
+                {isBn ? "আবেদনের যোগ্যতা" : "Eligibility Criteria"}
               </h2>
               <ul className="space-y-2 text-xs text-slate-600">
                 {scheme.eligibility.map((el, idx) => (
@@ -197,7 +214,7 @@ export default function DepositDetailPage({ params }: PageProps) {
                 <div className="w-8 h-8 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600">
                   <FileText className="w-5 h-5" />
                 </div>
-                <span>Required Documentation Checklist</span>
+                <span>{isBn ? "প্রয়োজনীয় কাগজপত্রের তালিকা" : "Required Documentation Checklist"}</span>
               </h2>
               <ul className="space-y-2 text-xs text-slate-600">
                 {scheme.requiredDocs.map((doc, idx) => (
@@ -214,12 +231,16 @@ export default function DepositDetailPage({ params }: PageProps) {
           <div className="lg:col-span-4 sticky top-28 space-y-6">
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6">
               <div className="text-center pb-4 border-b border-slate-100">
-                <span className="text-xs uppercase font-bold text-slate-400">Account Opening</span>
+                <span className="text-xs uppercase font-bold text-slate-400">
+                  {isBn ? "হিসাব খোলা" : "Account Opening"}
+                </span>
                 <h3 className="text-xl font-bold text-slate-900 font-heading mt-1">
-                  Start Your Wealth Plan
+                  {isBn ? "আপনার সঞ্চয় পরিকল্পনা শুরু করুন" : "Start Your Wealth Plan"}
                 </h3>
                 <p className="text-xs text-slate-500 mt-2">
-                  Open your scheme digitally or visit any of our 9 regional branches.
+                  {isBn
+                    ? "ডিজিটালভাবে স্কিম খুলুন অথবা আমাদের ৯টি আঞ্চলিক শাখার যেকোনোটিতে যোগাযোগ করুন।"
+                    : "Open your scheme digitally or visit any of our 9 regional branches."}
                 </p>
               </div>
 
@@ -228,7 +249,7 @@ export default function DepositDetailPage({ params }: PageProps) {
                   onClick={() => setIsApplyOpen(true)}
                   className="w-full py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center space-x-2"
                 >
-                  <span>Open Scheme Online</span>
+                  <span>{isBn ? "অনলাইনে স্কিম খুলুন" : "Open Scheme Online"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -237,17 +258,19 @@ export default function DepositDetailPage({ params }: PageProps) {
                   className="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl flex items-center justify-center space-x-2 transition-colors"
                 >
                   <Phone className="w-4 h-4 text-nhfil-blue" />
-                  <span>Deposit Desk: +88 09609 200555</span>
+                  <span>{isBn ? "আমানত ডেস্ক: +৮৮ ০৯৬০৯ ২০০৫৫৫" : "Deposit Desk: +88 09609 200555"}</span>
                 </a>
               </div>
 
               <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-100 text-xs text-amber-900 space-y-1">
                 <p className="font-bold flex items-center space-x-1">
                   <ShieldCheck className="w-4 h-4 text-amber-600" />
-                  <span>NBFI Trust & Safety</span>
+                  <span>{isBn ? "এনবিএফআই আস্থা ও নিরাপত্তা" : "NBFI Trust & Safety"}</span>
                 </p>
                 <p className="text-[11px] leading-relaxed">
-                  Supervised under Bangladesh Bank prudential financial regulations.
+                  {isBn
+                    ? "বাংলাদেশ ব্যাংকের আর্থিক বিধিবিধান ও তদারকির অধীনে সম্পূর্ণ সুরক্ষিত।"
+                    : "Supervised under Bangladesh Bank prudential financial regulations."}
                 </p>
               </div>
             </div>

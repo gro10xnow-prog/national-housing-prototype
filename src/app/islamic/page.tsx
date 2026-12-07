@@ -82,7 +82,9 @@ export default function IslamicWingPage() {
                 : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200"
             }`}
           >
-            All Islamic Products ({islamicProducts.length})
+            {lang === "bn"
+              ? "সকল ইসলামিক পণ্য (৭)"
+              : `All Islamic Products (${islamicProducts.length})`}
           </button>
           <button
             onClick={() => setActiveCategory("deposit")}
@@ -92,7 +94,7 @@ export default function IslamicWingPage() {
                 : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200"
             }`}
           >
-            Mudaraba Deposits (4)
+            {lang === "bn" ? "মুদারাবা আমানত (৪)" : "Mudaraba Deposits (4)"}
           </button>
           <button
             onClick={() => setActiveCategory("investment")}
@@ -102,7 +104,7 @@ export default function IslamicWingPage() {
                 : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200"
             }`}
           >
-            HPSM Investments & Home (3)
+            {lang === "bn" ? "এইচপিএসএম বিনিয়োগ ও আবাসন (৩)" : "HPSM Investments & Home (3)"}
           </button>
         </div>
 
@@ -117,7 +119,7 @@ export default function IslamicWingPage() {
               <div>
                 <div className="flex items-center justify-between text-xs mb-2">
                   <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px] uppercase">
-                    {prod.categoryName}
+                    {lang === "bn" ? prod.categoryNameBn || prod.categoryName : prod.categoryName}
                   </span>
                   <span className="text-[11px] font-semibold text-slate-400 font-serif italic">
                     {prod.arabicConcept}
@@ -125,30 +127,42 @@ export default function IslamicWingPage() {
                 </div>
 
                 <h3 className="text-xl font-bold text-slate-900 font-heading mb-2">
-                  {prod.title}
+                  {lang === "bn" ? prod.titleBn || prod.title : prod.title}
                 </h3>
 
                 <p className="text-xs text-slate-600 leading-relaxed mb-6">
-                  {prod.description}
+                  {lang === "bn" ? prod.descriptionBn || prod.description : prod.description}
                 </p>
 
                 <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100 mb-6 space-y-2 text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-slate-500 font-medium">Shariah Structure</span>
-                    <span className="font-bold text-emerald-800 text-right">{prod.shariahBasis}</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-500 font-medium">
+                      {lang === "bn" ? "শরীয়াহ কাঠামো" : "Shariah Structure"}
+                    </span>
+                    <span className="font-bold text-emerald-800 text-right">
+                      {lang === "bn" ? prod.shariahBasisBn || prod.shariahBasis : prod.shariahBasis}
+                    </span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500 font-medium">Tenure</span>
-                    <span className="font-bold text-slate-900">{prod.tenure}</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-500 font-medium">
+                      {lang === "bn" ? "মেয়াদ" : "Tenure"}
+                    </span>
+                    <span className="font-bold text-slate-900">
+                      {lang === "bn" ? prod.tenureBn || prod.tenure : prod.tenure}
+                    </span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500 font-medium">Profit Sharing / Rental</span>
-                    <span className="font-bold text-slate-900">{prod.profitSharingRatio}</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-500 font-medium">
+                      {lang === "bn" ? "মুনাফা বণ্টন / ভাড়া" : "Profit Sharing / Rental"}
+                    </span>
+                    <span className="font-bold text-slate-900 text-right">
+                      {lang === "bn" ? prod.profitSharingRatioBn || prod.profitSharingRatio : prod.profitSharingRatio}
+                    </span>
                   </div>
                 </div>
 
                 <ul className="space-y-2 mb-6">
-                  {prod.features.map((feat, fIdx) => (
+                  {(lang === "bn" && prod.featuresBn ? prod.featuresBn : prod.features).map((feat, fIdx) => (
                     <li key={fIdx} className="flex items-start space-x-2 text-xs text-slate-600">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                       <span>{feat}</span>
@@ -162,7 +176,7 @@ export default function IslamicWingPage() {
                   onClick={() => setIsApplyOpen(true)}
                   className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition-colors flex items-center justify-center space-x-1.5"
                 >
-                  <span>Apply for this Islamic Product</span>
+                  <span>{lang === "bn" ? "এই ইসলামিক পণ্যে আবেদন করুন" : "Apply for this Islamic Product"}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -175,38 +189,52 @@ export default function IslamicWingPage() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-2">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>Independent Governance</span>
+              <span>{lang === "bn" ? "স্বাধীন শরীয়াহ পরিচালনা" : "Independent Governance"}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-heading">
-              Shariah Supervisory Committee
+              {lang === "bn" ? "শরীয়াহ সুপারভাইজরি কমিটি" : "Shariah Supervisory Committee"}
             </h2>
             <p className="text-slate-600 text-sm mt-2 leading-relaxed">
-              Our Islamic Wing is strictly regulated by an autonomous Shariah Supervisory Committee composed of eminent Islamic scholars, Faqihs (Islamic jurists), and certified Islamic banking professionals.
+              {lang === "bn"
+                ? "আমাদের ইসলামিক উইং দেশের প্রথিতযশা ইসলামী স্কলার, ফকীহ এবং সনদপ্রাপ্ত ইসলামিক ব্যাংকিং বিশেষজ্ঞদের সমন্বয়ে গঠিত একটি স্বতন্ত্র শরীয়াহ সুপারভাইজরি কমিটির কঠোর তত্ত্বাবধানে পরিচালিত হয়।"
+                : "Our Islamic Wing is strictly regulated by an autonomous Shariah Supervisory Committee composed of eminent Islamic scholars, Faqihs (Islamic jurists), and certified Islamic banking professionals."}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-slate-100">
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
               <BookOpen className="w-6 h-6 text-emerald-600" />
-              <h4 className="text-sm font-bold text-slate-900">Contractual Audits</h4>
+              <h4 className="text-sm font-bold text-slate-900">
+                {lang === "bn" ? "চুক্তিভিত্তিক নিরীক্ষা" : "Contractual Audits"}
+              </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
-                All Mudaraba agreements, HPSM deeds, and profit-sharing weightage formulas are vetted and certified prior to deployment.
+                {lang === "bn"
+                  ? "সকল মুদারাবা চুক্তি, এইচপিএসএম দলিল ও মুনাফা বণ্টন পদ্ধতি চালুর পূর্বেই শরীয়াহ বোর্ড দ্বারা যাচাই ও অনুমোদিত হয়।"
+                  : "All Mudaraba agreements, HPSM deeds, and profit-sharing weightage formulas are vetted and certified prior to deployment."}
               </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
               <ShieldCheck className="w-6 h-6 text-emerald-600" />
-              <h4 className="text-sm font-bold text-slate-900">Zero Riba Quarantine</h4>
+              <h4 className="text-sm font-bold text-slate-900">
+                {lang === "bn" ? "সুদমুক্ত পৃথক তহবিল" : "Zero Riba Quarantine"}
+              </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
-                Complete ring-fencing of Islamic deposits ensuring zero co-mingling with conventional banking funds.
+                {lang === "bn"
+                  ? "ইসলামিক আমানত তহবিল প্রচলিত সুদভিত্তিক তহবিল থেকে সম্পূর্ণ আলাদাভাবে সংরক্ষণ ও বিনিয়োগ করা হয়।"
+                  : "Complete ring-fencing of Islamic deposits ensuring zero co-mingling with conventional banking funds."}
               </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
               <Award className="w-6 h-6 text-emerald-600" />
-              <h4 className="text-sm font-bold text-slate-900">Annual Shariah Audit</h4>
+              <h4 className="text-sm font-bold text-slate-900">
+                {lang === "bn" ? "বার্ষিক শরীয়াহ অডিট" : "Annual Shariah Audit"}
+              </h4>
               <p className="text-xs text-slate-500 leading-relaxed">
-                Annual comprehensive Shariah audit report published alongside National Housing Finance PLC's Annual Report.
+                {lang === "bn"
+                  ? "ন্যাশনাল হাউজিং ফাইন্যান্স পিএলসির বার্ষিক প্রতিবেদনের সাথে পূর্ণাঙ্গ বার্ষিক শরীয়াহ নিরীক্ষা প্রতিবেদন প্রকাশিত হয়।"
+                  : "Annual comprehensive Shariah audit report published alongside National Housing Finance PLC's Annual Report."}
               </p>
             </div>
           </div>
@@ -216,13 +244,15 @@ export default function IslamicWingPage() {
         <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] space-y-6">
           <div className="max-w-2xl">
             <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">
-              Clarity & Transparency
+              {lang === "bn" ? "স্বচ্ছতা ও স্পষ্টতা" : "Clarity & Transparency"}
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-heading mt-2">
-              Islamic Banking vs Conventional Finance
+              {lang === "bn" ? "ইসলামিক ব্যাংকিং বনাম প্রচলিত অর্থায়ন" : "Islamic Banking vs Conventional Finance"}
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm mt-1">
-              Understand the core theological and contractual distinctions governing your money.
+              {lang === "bn"
+                ? "আপনার অর্থ পরিচালনার ক্ষেত্রে মূল ধর্মীয় ও চুক্তিগত পার্থক্যগুলো জেনে নিন।"
+                : "Understand the core theological and contractual distinctions governing your money."}
             </p>
           </div>
 
@@ -230,36 +260,80 @@ export default function IslamicWingPage() {
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-slate-100/70 text-slate-700 uppercase font-bold text-[10px] tracking-wider border-b border-slate-200">
                 <tr>
-                  <th className="py-3 px-4">Feature / Dimension</th>
-                  <th className="py-3 px-4 text-emerald-800 bg-emerald-50/50">Islamic Wing (NHFIL)</th>
-                  <th className="py-3 px-4 text-slate-700">Conventional Banking</th>
+                  <th className="py-3 px-4">{lang === "bn" ? "বৈশিষ্ট্য / খাত" : "Feature / Dimension"}</th>
+                  <th className="py-3 px-4 text-emerald-800 bg-emerald-50/50">
+                    {lang === "bn" ? "ইসলামিক উইং (এনএইচএফআইএল)" : "Islamic Wing (NHFIL)"}
+                  </th>
+                  <th className="py-3 px-4 text-slate-700">
+                    {lang === "bn" ? "প্রচলিত ব্যাংকিং" : "Conventional Banking"}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 <tr className="hover:bg-slate-50">
-                  <td className="py-3.5 px-4 font-bold text-slate-900">Contractual Basis</td>
-                  <td className="py-3.5 px-4 text-emerald-700 font-medium bg-emerald-50/20">Partnership & Co-ownership (Shirkatul Melk)</td>
-                  <td className="py-3.5 px-4 text-slate-600">Debtor and Creditor relationship (Loan)</td>
+                  <td className="py-3.5 px-4 font-bold text-slate-900">
+                    {lang === "bn" ? "চুক্তির ভিত্তি" : "Contractual Basis"}
+                  </td>
+                  <td className="py-3.5 px-4 text-emerald-700 font-medium bg-emerald-50/20">
+                    {lang === "bn"
+                      ? "অংশীদারিত্ব ও যৌথ মালিকানা (শিরকাতুল মিলক)"
+                      : "Partnership & Co-ownership (Shirkatul Melk)"}
+                  </td>
+                  <td className="py-3.5 px-4 text-slate-600">
+                    {lang === "bn" ? "দেনাদার ও পাওনাদার সম্পর্ক (ঋণ)" : "Debtor and Creditor relationship (Loan)"}
+                  </td>
                 </tr>
                 <tr className="hover:bg-slate-50">
-                  <td className="py-3.5 px-4 font-bold text-slate-900">Earnings / Return</td>
-                  <td className="py-3.5 px-4 text-emerald-700 font-medium bg-emerald-50/20">Rent on asset & Profit Sharing Ratio (PSR)</td>
-                  <td className="py-3.5 px-4 text-slate-600">Fixed or floating interest rate (Riba)</td>
+                  <td className="py-3.5 px-4 font-bold text-slate-900">
+                    {lang === "bn" ? "আয় ও মুনাফা" : "Earnings / Return"}
+                  </td>
+                  <td className="py-3.5 px-4 text-emerald-700 font-medium bg-emerald-50/20">
+                    {lang === "bn"
+                      ? "সম্পদের ভাড়া ও মুনাফা বণ্টন অনুপাত (পিএসআর)"
+                      : "Rent on asset & Profit Sharing Ratio (PSR)"}
+                  </td>
+                  <td className="py-3.5 px-4 text-slate-600">
+                    {lang === "bn" ? "নির্ধারিত বা পরিবর্তনশীল সুদের হার (রিবা)" : "Fixed or floating interest rate (Riba)"}
+                  </td>
                 </tr>
                 <tr className="hover:bg-slate-50">
-                  <td className="py-3.5 px-4 font-bold text-slate-900">Asset Backing</td>
-                  <td className="py-3.5 px-4 text-emerald-700 font-medium bg-emerald-50/20">100% tangible physical asset / property backing</td>
-                  <td className="py-3.5 px-4 text-slate-600">Money itself is treated as a commodity</td>
+                  <td className="py-3.5 px-4 font-bold text-slate-900">
+                    {lang === "bn" ? "সম্পদ ভিত্তি" : "Asset Backing"}
+                  </td>
+                  <td className="py-3.5 px-4 text-emerald-700 font-medium bg-emerald-50/20">
+                    {lang === "bn"
+                      ? "১০০% বাস্তব সম্পত্তি বা ফ্ল্যাট ভিত্তিক লেনদেন"
+                      : "100% tangible physical asset / property backing"}
+                  </td>
+                  <td className="py-3.5 px-4 text-slate-600">
+                    {lang === "bn" ? "অর্থকেই পণ্য হিসেবে বিবেচনা করা হয়" : "Money itself is treated as a commodity"}
+                  </td>
                 </tr>
                 <tr className="hover:bg-slate-50">
-                  <td className="py-3.5 px-4 font-bold text-slate-900">Default Charges</td>
-                  <td className="py-3.5 px-4 text-emerald-700 font-medium bg-emerald-50/20">Channeled strictly to approved Charity Funds</td>
-                  <td className="py-3.5 px-4 text-slate-600">Retained as institution income / revenue</td>
+                  <td className="py-3.5 px-4 font-bold text-slate-900">
+                    {lang === "bn" ? "বিলম্ব চার্জ" : "Default Charges"}
+                  </td>
+                  <td className="py-3.5 px-4 text-emerald-700 font-medium bg-emerald-50/20">
+                    {lang === "bn"
+                      ? "প্রতিষ্ঠানের আয় নয়; অনুমোদিত দাতব্য তহবিলে প্রেরণ"
+                      : "Channeled strictly to approved Charity Funds"}
+                  </td>
+                  <td className="py-3.5 px-4 text-slate-600">
+                    {lang === "bn" ? "প্রতিষ্ঠানের রাজস্ব/আয় হিসেবে গণ্য" : "Retained as institution income / revenue"}
+                  </td>
                 </tr>
                 <tr className="hover:bg-slate-50">
-                  <td className="py-3.5 px-4 font-bold text-slate-900">Audit & Supervision</td>
-                  <td className="py-3.5 px-4 text-emerald-700 font-medium bg-emerald-50/20">Independent Shariah Supervisory Committee</td>
-                  <td className="py-3.5 px-4 text-slate-600">Conventional internal & external statutory audit</td>
+                  <td className="py-3.5 px-4 font-bold text-slate-900">
+                    {lang === "bn" ? "নিরীক্ষা ও তদারকি" : "Audit & Supervision"}
+                  </td>
+                  <td className="py-3.5 px-4 text-emerald-700 font-medium bg-emerald-50/20">
+                    {lang === "bn" ? "স্বতন্ত্র শরীয়াহ সুপারভাইজরি কমিটি" : "Independent Shariah Supervisory Committee"}
+                  </td>
+                  <td className="py-3.5 px-4 text-slate-600">
+                    {lang === "bn"
+                      ? "প্রচলিত অভ্যন্তরীণ ও বহিঃস্থ বিধিবদ্ধ অডিট"
+                      : "Conventional internal & external statutory audit"}
+                  </td>
                 </tr>
               </tbody>
             </table>

@@ -37,7 +37,8 @@ const BANGLADESH_DISTRICTS = [
 ];
 
 function ApplyConciergeContent() {
-  const { lang } = useLanguage();
+  const { lang, toBengaliNum } = useLanguage();
+  const isBn = lang === "bn";
   const searchParams = useSearchParams();
 
   const paramAmount = Number(searchParams.get("amount")) || 0;
@@ -123,18 +124,39 @@ function ApplyConciergeContent() {
   const checklist = useMemo(() => {
     const base =
       applicantType === "salaried"
-        ? [
-            "Smart NID / Passport & 2 passport-sized photographs",
-            "Employment Certificate & last 3 months' salary slips",
-            "12-month bank statement reflecting salary credits",
-            "Updated e-TIN certificate & latest income tax return",
-          ]
+        ? isBn
+          ? [
+              "স্মার্ট এনআইডি / পাসপোর্ট ও ২ কপি পাসপোর্ট সাইজের ছবি",
+              "চাকরির প্রত্যয়নপত্র এবং সর্বশেষ ৩ মাসের বেতনের স্লিপ",
+              "বেতন জমা হওয়ার প্রমাণসহ বিগত ১২ মাসের ব্যাংক স্টেটমেন্ট",
+              "হালনাগাদ ই-টিআইএন (e-TIN) সনদ ও সর্বশেষ আয়কর রিটার্ন",
+            ]
+          : [
+              "Smart NID / Passport & 2 passport-sized photographs",
+              "Employment Certificate & last 3 months' salary slips",
+              "12-month bank statement reflecting salary credits",
+              "Updated e-TIN certificate & latest income tax return",
+            ]
         : applicantType === "business"
+        ? isBn
+          ? [
+              "স্মার্ট এনআইডি / পাসপোর্ট ও ২ কপি পাসপোর্ট সাইজের ছবি",
+              "বৈধ ট্রেড লাইসেন্স (ন্যূনতম ৩ বছরের ব্যবসার অভিজ্ঞতা)",
+              "বিগত ৩ বছরের নিরীক্ষিত আর্থিক বিবরণী ও আয়কর রিটার্ন",
+              "১২ মাসের ব্যবসায়িক ও ব্যক্তিগত ব্যাংক স্টেটমেন্ট",
+            ]
+          : [
+              "Smart NID / Passport & 2 passport-sized photographs",
+              "Valid Trade License (minimum 3 years operational history)",
+              "Last 3 years' Audited Financial Statements & Tax Returns",
+              "12-month Business & Personal bank statements",
+            ]
+        : isBn
         ? [
-            "Smart NID / Passport & 2 passport-sized photographs",
-            "Valid Trade License (minimum 3 years operational history)",
-            "Last 3 years' Audited Financial Statements & Tax Returns",
-            "12-month Business & Personal bank statements",
+            "বৈধ বাংলাদেশী পাসপোর্ট, ভিসা / ওয়ার্ক পারমিট ও স্মার্ট এনআইডি",
+            "চাকরির চুক্তিপত্র / বিগত ১২ মাসের রেমিট্যান্স বিবরণী",
+            "বাংলাদেশ দূতাবাস / হাইকমিশন কর্তৃক সত্যায়িত পাওয়ার অব অ্যাটর্নি",
+            "স্থানীয় নমিনি বা সহ-আবেদনকারীর এনআইডি ও যোগাযোগের তথ্য",
           ]
         : [
             "Valid Bangladeshi Passport, Visa / Work Permit & Smart NID",
@@ -145,9 +167,19 @@ function ApplyConciergeContent() {
 
     const propertyDocs =
       financeMode === "shariah"
+        ? isBn
+          ? [
+              "বরাদ্দপত্র / নিবন্ধিত বিক্রয় চুক্তি (এইচপিএসএম সম্পদ ডসিয়ার)",
+              "রাজউক / সিডিএ / সিটি কর্পোরেশন অনুমোদিত নকশা ও মূল মালিকানা দলিল",
+            ]
+          : [
+              "Allotment letter / Registered Sale Agreement (HPSM asset dossier)",
+              "Approved plan from RAJUK / CDA / City Corporation & Title Deed",
+            ]
+        : isBn
         ? [
-            "Allotment letter / Registered Sale Agreement (HPSM asset dossier)",
-            "Approved plan from RAJUK / CDA / City Corporation & Title Deed",
+            "ডেভেলপারের সাথে বরাদ্দপত্র বা নিবন্ধিত বিক্রয় চুক্তি",
+            "অনুমোদিত ভবন নকশা (রাজউক / সিডিএ) ও মূল দলিল / নামজারি খতিয়ান",
           ]
         : [
             "Allotment letter / Registered Sale Agreement with developer",
@@ -155,7 +187,7 @@ function ApplyConciergeContent() {
           ];
 
     return [...base, ...propertyDocs];
-  }, [applicantType, financeMode]);
+  }, [applicantType, financeMode, isBn]);
 
   const handleProceedToForm = () => {
     setDesiredAmount(String(preQual.maxEligibleLoan));
@@ -244,7 +276,7 @@ function ApplyConciergeContent() {
                 className="px-6 py-3 rounded-full bg-slate-100 text-slate-800 text-xs font-bold uppercase tracking-wider inline-flex items-center space-x-2"
               >
                 <Printer className="w-4 h-4" />
-                <span>Print Receipt</span>
+                <span>{isBn ? "রসিদ প্রিন্ট করুন" : "Print Receipt"}</span>
               </button>
             </div>
           </div>
@@ -404,9 +436,9 @@ function ApplyConciergeContent() {
                   className="w-full"
                 />
                 <div className="flex justify-between text-[11px] text-slate-400">
-                  <span>৳ 20 Lakh</span>
+                  <span>{isBn ? "৳ ২০ লক্ষ" : "৳ 20 Lakh"}</span>
                   <span>{formatBDTLarge(propertyValue)}</span>
-                  <span>৳ 4 Crore</span>
+                  <span>{isBn ? "৳ ৪ কোটি" : "৳ 4 Crore"}</span>
                 </div>
               </div>
 
@@ -429,9 +461,9 @@ function ApplyConciergeContent() {
                   className="w-full"
                 />
                 <div className="flex justify-between text-[11px] text-slate-400">
-                  <span>৳ 50k</span>
-                  <span>{formatBDTLarge(monthlyIncome)} / mo</span>
-                  <span>৳ 10 Lakh</span>
+                  <span>{isBn ? "৳ ৫০ হাজার" : "৳ 50k"}</span>
+                  <span>{formatBDTLarge(monthlyIncome)} {isBn ? "/ মাস" : "/ mo"}</span>
+                  <span>{isBn ? "৳ ১০ লক্ষ" : "৳ 10 Lakh"}</span>
                 </div>
               </div>
 
@@ -441,7 +473,9 @@ function ApplyConciergeContent() {
                   <label htmlFor="tenVal" className="text-slate-700">
                     {lang === "bn" ? "পরিশোধের মেয়াদ" : "Preferred Repayment Tenure"}
                   </label>
-                  <span className="text-slate-900 tabular-nums">{tenureYears} Years</span>
+                  <span className="text-slate-900 tabular-nums">
+                    {isBn ? `${toBengaliNum(tenureYears)} বছর` : `${tenureYears} Years`}
+                  </span>
                 </div>
                 <input
                   id="tenVal"
@@ -568,13 +602,15 @@ function ApplyConciergeContent() {
                 className="text-xs font-bold text-nhfil-blue hover:underline inline-flex items-center space-x-1"
               >
                 <Calculator className="w-3.5 h-3.5" />
-                <span>Back to AI Concierge</span>
+                <span>{isBn ? "লোন প্রি-কোয়ালিফায়ারে ফিরুন" : "Back to AI Concierge"}</span>
               </button>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">Product Category</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  {isBn ? "পণ্যের ধরন" : "Product Category"}
+                </label>
                 <select
                   value={productType}
                   onChange={(e) => {
@@ -586,12 +622,14 @@ function ApplyConciergeContent() {
                   }}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold"
                 >
-                  <option value="loan">Home &amp; SME Loans</option>
-                  <option value="deposit">Deposit &amp; Wealth Schemes</option>
+                  <option value="loan">{isBn ? "গৃহঋণ ও এসএমই ঋণ" : "Home & SME Loans"}</option>
+                  <option value="deposit">{isBn ? "আমানত ও সঞ্চয় স্কিম" : "Deposit & Wealth Schemes"}</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">Specific Product</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  {isBn ? "নির্দিষ্ট পণ্য নির্বাচন করুন" : "Specific Product"}
+                </label>
                 <select
                   value={selectedProduct}
                   onChange={(e) => setSelectedProduct(e.target.value)}
@@ -599,7 +637,7 @@ function ApplyConciergeContent() {
                 >
                   {(productType === "loan" ? loanProducts : depositSchemes).map((item) => (
                     <option key={item.id} value={item.title}>
-                      {item.title}
+                      {isBn ? item.titleBn || item.title : item.title}
                     </option>
                   ))}
                 </select>
@@ -608,18 +646,22 @@ function ApplyConciergeContent() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">Full Name (as per NID)</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  {isBn ? "পূর্ণ নাম (এনআইডি অনুযায়ী)" : "Full Name (as per NID)"}
+                </label>
                 <input
                   type="text"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="e.g., Tanvir Ahmed"
+                  placeholder={isBn ? "যেমন: তানভীর আহমেদ" : "e.g., Tanvir Ahmed"}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">Mobile Number</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  {isBn ? "মোবাইল নম্বর" : "Mobile Number"}
+                </label>
                 <input
                   type="tel"
                   required
@@ -630,7 +672,9 @@ function ApplyConciergeContent() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">Email Address</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  {isBn ? "ই-মেইল ঠিকানা" : "Email Address"}
+                </label>
                 <input
                   type="email"
                   value={formData.email}
@@ -640,17 +684,21 @@ function ApplyConciergeContent() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">NID / Smart Card No.</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  {isBn ? "এনআইডি / স্মার্ট কার্ড নম্বর" : "NID / Smart Card No."}
+                </label>
                 <input
                   type="text"
                   value={nidNumber}
                   onChange={(e) => setNidNumber(e.target.value)}
-                  placeholder="10 or 17 digit NID"
+                  placeholder={isBn ? "১০ বা ১৭ ডিজিটের এনআইডি" : "10 or 17 digit NID"}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">Desired Amount (BDT)</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  {isBn ? "কাঙ্ক্ষিত পরিমাণ (টাকা)" : "Desired Amount (BDT)"}
+                </label>
                 <input
                   type="number"
                   value={desiredAmount}
@@ -660,13 +708,17 @@ function ApplyConciergeContent() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">Preferred District / Branch</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  {isBn ? "পছন্দের জেলা / শাখা" : "Preferred District / Branch"}
+                </label>
                 <select
                   value={preferredBranch}
                   onChange={(e) => setPreferredBranch(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs"
                 >
-                  <option value="Corporate Head Office (Gulshan)">Corporate Head Office (Gulshan)</option>
+                  <option value="Corporate Head Office (Gulshan)">
+                    {isBn ? "কর্পোরেট প্রধান কার্যালয় (গুলশান)" : "Corporate Head Office (Gulshan)"}
+                  </option>
                   {BANGLADESH_DISTRICTS.map((d) => (
                     <option key={d} value={`${d} Branch`}>
                       {d}

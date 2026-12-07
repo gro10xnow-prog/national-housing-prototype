@@ -20,6 +20,7 @@ import {
 import ApplyModal from "@/components/tools/ApplyModal";
 import SafeImage from "@/components/ui/SafeImage";
 import JsonLd from "@/components/seo/JsonLd";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -29,6 +30,8 @@ export default function LoanDetailPage({ params }: PageProps) {
   const resolvedParams = use(params);
   const loan = loanProducts.find((p) => p.id === resolvedParams.id);
   const [isApplyOpen, setIsApplyOpen] = useState(false);
+  const { lang, toBengaliNum } = useLanguage();
+  const isBn = lang === "bn";
 
   if (!loan) {
     notFound();
@@ -62,14 +65,14 @@ export default function LoanDetailPage({ params }: PageProps) {
         {/* Breadcrumb Navigation */}
         <div className="flex items-center space-x-2 text-xs text-slate-500 mb-6">
           <Link href="/" className="hover:text-nhfil-blue">
-            Home
+            {isBn ? "হোম" : "Home"}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
           <Link href="/loans" className="hover:text-nhfil-blue">
-            Loan Products
+            {isBn ? "ঋণ পণ্যসমূহ" : "Loan Products"}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <span className="font-semibold text-slate-800">{loan.title}</span>
+          <span className="font-semibold text-slate-800">{isBn ? loan.titleBn || loan.title : loan.title}</span>
         </div>
 
         {/* Hero Card for Product */}
@@ -77,7 +80,7 @@ export default function LoanDetailPage({ params }: PageProps) {
           <div className="absolute inset-0 z-0">
             <SafeImage
               src={loan.image}
-              alt={loan.title}
+              alt={isBn ? loan.titleBn || loan.title : loan.title}
               fill
               priority
               sizes="100vw"
@@ -88,34 +91,50 @@ export default function LoanDetailPage({ params }: PageProps) {
 
           <div className="relative z-10 p-8 sm:p-12 lg:p-16 max-w-4xl space-y-6">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-nhfil-blue/20 text-nhfil-blue-200 text-xs font-bold uppercase tracking-wider">
-              <span>{loan.categoryName}</span>
+              <span>{isBn ? loan.categoryNameBn || loan.categoryName : loan.categoryName}</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-black font-heading tracking-tight leading-tight">
-              {loan.title}
+              {isBn ? loan.titleBn || loan.title : loan.title}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              {loan.description}
+              {isBn ? loan.descriptionBn || loan.description : loan.description}
             </p>
 
             {/* Quick Metrics Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-white/10">
               <div className="p-3 bg-white/5 rounded-2xl backdrop-blur-sm border border-white/10 text-center">
-                <span className="text-[10px] uppercase font-bold text-slate-400">Financing</span>
-                <p className="text-base sm:text-lg font-black text-nhfil-blue mt-0.5">Up to {loan.maxFinancingPercent}%</p>
+                <span className="text-[10px] uppercase font-bold text-slate-400">
+                  {isBn ? "অর্থায়ন" : "Financing"}
+                </span>
+                <p className="text-base sm:text-lg font-black text-nhfil-blue mt-0.5">
+                  {isBn ? `${toBengaliNum(loan.maxFinancingPercent)}% পর্যন্ত` : `Up to ${loan.maxFinancingPercent}%`}
+                </p>
               </div>
               <div className="p-3 bg-white/5 rounded-2xl backdrop-blur-sm border border-white/10 text-center">
-                <span className="text-[10px] uppercase font-bold text-slate-400">Max Tenure</span>
-                <p className="text-base sm:text-lg font-black text-amber-400 mt-0.5">{loan.maxTenureYears} Years</p>
+                <span className="text-[10px] uppercase font-bold text-slate-400">
+                  {isBn ? "সর্বোচ্চ মেয়াদ" : "Max Tenure"}
+                </span>
+                <p className="text-base sm:text-lg font-black text-amber-400 mt-0.5">
+                  {isBn ? `${toBengaliNum(loan.maxTenureYears)} বছর` : `${loan.maxTenureYears} Years`}
+                </p>
               </div>
               <div className="p-3 bg-white/5 rounded-2xl backdrop-blur-sm border border-white/10 text-center">
-                <span className="text-[10px] uppercase font-bold text-slate-400">Interest Rate</span>
-                <p className="text-base sm:text-lg font-black text-emerald-400 mt-0.5">{loan.indicativeRate}% p.a.*</p>
+                <span className="text-[10px] uppercase font-bold text-slate-400">
+                  {isBn ? "সুদের হার" : "Interest Rate"}
+                </span>
+                <p className="text-base sm:text-lg font-black text-emerald-400 mt-0.5">
+                  {isBn ? `বার্ষিক ${toBengaliNum(loan.indicativeRate)}%*` : `${loan.indicativeRate}% p.a.*`}
+                </p>
               </div>
               <div className="p-3 bg-white/5 rounded-2xl backdrop-blur-sm border border-white/10 text-center">
-                <span className="text-[10px] uppercase font-bold text-slate-400">Loan Limit</span>
-                <p className="text-base sm:text-lg font-black text-white mt-0.5">Up to ৳ 2.5 Cr</p>
+                <span className="text-[10px] uppercase font-bold text-slate-400">
+                  {isBn ? "ঋণের সীমা" : "Loan Limit"}
+                </span>
+                <p className="text-base sm:text-lg font-black text-white mt-0.5">
+                  {isBn ? "৳ ২.৫ কোটি পর্যন্ত" : "Up to ৳ 2.5 Cr"}
+                </p>
               </div>
             </div>
 
@@ -125,7 +144,7 @@ export default function LoanDetailPage({ params }: PageProps) {
                 onClick={() => setIsApplyOpen(true)}
                 className="px-6 py-3.5 bg-nhfil-blue hover:bg-nhfil-blue-600 text-white font-bold text-sm rounded-xl shadow-lg transition-all flex items-center space-x-2"
               >
-                <span>Apply for this Loan</span>
+                <span>{isBn ? "এই ঋণের জন্য আবেদন করুন" : "Apply for this Loan"}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -134,7 +153,7 @@ export default function LoanDetailPage({ params }: PageProps) {
                 className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm rounded-xl backdrop-blur-sm border border-white/20 transition-all flex items-center space-x-2"
               >
                 <Calculator className="w-4 h-4 text-nhfil-blue" />
-                <span>Calculate Repayment EMI</span>
+                <span>{isBn ? "মাসিক কিস্তি (EMI) হিসাব করুন" : "Calculate Repayment EMI"}</span>
               </Link>
             </div>
           </div>
@@ -150,7 +169,7 @@ export default function LoanDetailPage({ params }: PageProps) {
                 <div className="w-8 h-8 rounded-xl bg-nhfil-blue/10 flex items-center justify-center text-nhfil-blue">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
-                <span>Product Features & Privileges</span>
+                <span>{isBn ? "পণ্য বৈশিষ্ট্য ও বিশেষ সুবিধাসমূহ" : "Product Features & Privileges"}</span>
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -169,7 +188,7 @@ export default function LoanDetailPage({ params }: PageProps) {
                 <div className="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600">
                   <User className="w-5 h-5" />
                 </div>
-                <span>Eligibility Criteria</span>
+                <span>{isBn ? "আবেদনের যোগ্যতা" : "Eligibility Criteria"}</span>
               </h2>
 
               <ul className="space-y-3">
@@ -188,7 +207,7 @@ export default function LoanDetailPage({ params }: PageProps) {
                 <div className="w-8 h-8 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600">
                   <FileText className="w-5 h-5" />
                 </div>
-                <span>Required Documentation Checklist</span>
+                <span>{isBn ? "প্রয়োজনীয় কাগজপত্রের তালিকা" : "Required Documentation Checklist"}</span>
               </h2>
 
               {/* Salaried checklist */}
@@ -196,7 +215,7 @@ export default function LoanDetailPage({ params }: PageProps) {
                 <div className="space-y-3">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-nhfil-navy flex items-center space-x-1.5">
                     <User className="w-4 h-4 text-nhfil-blue" />
-                    <span>For Salaried Professionals</span>
+                    <span>{isBn ? "চাকরিজীবী আবেদনকারীদের জন্য" : "For Salaried Professionals"}</span>
                   </h3>
                   <div className="space-y-2 pl-4 border-l-2 border-nhfil-blue">
                     {loan.salariedDocs.map((doc, idx) => (
@@ -213,7 +232,7 @@ export default function LoanDetailPage({ params }: PageProps) {
                 <div className="space-y-3 pt-2">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-nhfil-navy flex items-center space-x-1.5">
                     <Briefcase className="w-4 h-4 text-amber-600" />
-                    <span>For Self-Employed & Business Owners</span>
+                    <span>{isBn ? "ব্যবসায়ী ও স্ব-কর্মসংস্থানকারীদের জন্য" : "For Self-Employed & Business Owners"}</span>
                   </h3>
                   <div className="space-y-2 pl-4 border-l-2 border-amber-400">
                     {loan.businessDocs.map((doc, idx) => (
@@ -230,7 +249,7 @@ export default function LoanDetailPage({ params }: PageProps) {
                 <div className="space-y-3 pt-2">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-nhfil-navy flex items-center space-x-1.5">
                     <Home className="w-4 h-4 text-emerald-600" />
-                    <span>Property Title & Municipal Documents</span>
+                    <span>{isBn ? "জমি/ফ্ল্যাটের মালিকানা ও পৌর কাগজপত্র" : "Property Title & Municipal Documents"}</span>
                   </h3>
                   <div className="space-y-2 pl-4 border-l-2 border-emerald-400">
                     {loan.otherDocs.map((doc, idx) => (
@@ -249,7 +268,7 @@ export default function LoanDetailPage({ params }: PageProps) {
                 <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
-                <span>Security & Collateral Requirements</span>
+                <span>{isBn ? "জামানত ও সিকিউরিটি সংক্রান্ত শর্তাবলী" : "Security & Collateral Requirements"}</span>
               </h2>
               <ul className="space-y-2">
                 {loan.security.map((sec, idx) => (
@@ -266,12 +285,16 @@ export default function LoanDetailPage({ params }: PageProps) {
           <div className="lg:col-span-4 sticky top-28 space-y-6">
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl space-y-6">
               <div className="text-center pb-4 border-b border-slate-100">
-                <span className="text-xs uppercase font-bold text-slate-400">Inquiry Desk</span>
+                <span className="text-xs uppercase font-bold text-slate-400">
+                  {isBn ? "অনুসন্ধান ডেস্ক" : "Inquiry Desk"}
+                </span>
                 <h3 className="text-xl font-bold text-slate-900 font-heading mt-1">
-                  Ready to take the next step?
+                  {isBn ? "পরবর্তী ধাপে এগোতে প্রস্তুত?" : "Ready to take the next step?"}
                 </h3>
                 <p className="text-xs text-slate-500 mt-2">
-                  Our credit advisory team will assist with document collection and title verification.
+                  {isBn
+                    ? "আমাদের ক্রেডিট অ্যাডভাইজরি টিম কাগজপত্র সংগ্রহ এবং মালিকানা যাচাইয়ে আপনাকে সহায়তা করবে।"
+                    : "Our credit advisory team will assist with document collection and title verification."}
                 </p>
               </div>
 
@@ -280,7 +303,7 @@ export default function LoanDetailPage({ params }: PageProps) {
                   onClick={() => setIsApplyOpen(true)}
                   className="w-full py-3.5 bg-nhfil-blue hover:bg-nhfil-blue-600 text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center space-x-2"
                 >
-                  <span>Apply Online Now</span>
+                  <span>{isBn ? "অনলাইনে আবেদন করুন" : "Apply Online Now"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -289,15 +312,19 @@ export default function LoanDetailPage({ params }: PageProps) {
                   className="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl flex items-center justify-center space-x-2 transition-colors"
                 >
                   <Phone className="w-4 h-4 text-nhfil-blue" />
-                  <span>Call Hotline: +88 09609 200555</span>
+                  <span>{isBn ? "হটলাইন: +৮৮ ০৯৬০৯ ২০০৫৫৫" : "Call Hotline: +88 09609 200555"}</span>
                 </a>
               </div>
 
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2 text-xs text-slate-600">
-                <p className="font-bold text-slate-900">Branch Locations:</p>
-                <p>Visit us in Dhaka, Chattogram, Gazipur, Bogura, Rangpur, Rajshahi, or Feni.</p>
+                <p className="font-bold text-slate-900">{isBn ? "শাখার অবস্থানসমূহ:" : "Branch Locations:"}</p>
+                <p>
+                  {isBn
+                    ? "ঢাকা, চট্টগ্রাম, গাজীপুর, বগুড়া, রংপুর, রাজশাহী বা ফেনী শাখায় সরাসরি যোগাযোগ করুন।"
+                    : "Visit us in Dhaka, Chattogram, Gazipur, Bogura, Rangpur, Rajshahi, or Feni."}
+                </p>
                 <Link href="/location" className="text-nhfil-blue font-semibold hover:underline inline-block pt-1">
-                  Locate nearest branch &rarr;
+                  {isBn ? "নিকটস্থ শাখা খুঁজুন →" : "Locate nearest branch →"}
                 </Link>
               </div>
             </div>

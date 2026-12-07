@@ -18,14 +18,14 @@ import {
   Quote,
 } from "lucide-react";
 
-const sponsors: { name: string; badge: string; logo?: string }[] = [
-  { name: "National Life Insurance Co. Ltd.", badge: "Apex Life Insurer", logo: "/assets/logo-national-life.png" },
-  { name: "Sadharan Bima Corporation", badge: "State-Owned Entity", logo: "/assets/logo-sadharan-bima.jpg" },
-  { name: "Reliance Insurance Ltd.", badge: "General Insurer", logo: "/assets/logo-reliance-insurance.jpg" },
-  { name: "United Insurance Co. Ltd.", badge: "Institutional Sponsor", logo: "/assets/logo-united-insurance.jpg" },
-  { name: "Eastern Insurance Co. Ltd.", badge: "Founding Shareholder", logo: "/assets/logo-eastern-insurance.png" },
-  { name: "Bangladesh General Insurance (BGIC)", badge: "First General Insurer", logo: "/assets/logo-bgic.jpg" },
-  { name: "Borak Travels (Pvt.) Ltd.", badge: "Corporate Shareholder" },
+const sponsors: { name: string; nameBn: string; badge: string; badgeBn: string; logo?: string }[] = [
+  { name: "National Life Insurance Co. Ltd.", nameBn: "ন্যাশনাল লাইফ ইন্স্যুরেন্স কো. লি.", badge: "Apex Life Insurer", badgeBn: "শীর্ষ লাইফ ইন্স্যুরেন্স", logo: "/assets/logo-national-life.png" },
+  { name: "Sadharan Bima Corporation", nameBn: "সাধারণ বীমা কর্পোরেশন", badge: "State-Owned Entity", badgeBn: "রাষ্ট্রায়ত্ত প্রতিষ্ঠান", logo: "/assets/logo-sadharan-bima.jpg" },
+  { name: "Reliance Insurance Ltd.", nameBn: "রিলায়েন্স ইন্স্যুরেন্স লি.", badge: "General Insurer", badgeBn: "সাধারণ বীমা", logo: "/assets/logo-reliance-insurance.jpg" },
+  { name: "United Insurance Co. Ltd.", nameBn: "ইউনাইটেড ইন্স্যুরেন্স কো. লি.", badge: "Institutional Sponsor", badgeBn: "প্রাতিষ্ঠানিক উদ্যোক্তা", logo: "/assets/logo-united-insurance.jpg" },
+  { name: "Eastern Insurance Co. Ltd.", nameBn: "ইস্টার্ন ইন্স্যুরেন্স কো. লি.", badge: "Founding Shareholder", badgeBn: "প্রতিষ্ঠাতা শেয়ারহোল্ডার", logo: "/assets/logo-eastern-insurance.png" },
+  { name: "Bangladesh General Insurance (BGIC)", nameBn: "বাংলাদেশ জেনারেল ইন্স্যুরেন্স (বিজিআইসি)", badge: "First General Insurer", badgeBn: "প্রথম সাধারণ বীমা", logo: "/assets/logo-bgic.jpg" },
+  { name: "Borak Travels (Pvt.) Ltd.", nameBn: "বোরাক ট্রাভেলস (প্রা.) লি.", badge: "Corporate Shareholder", badgeBn: "কর্পোরেট শেয়ারহোল্ডার" },
 ];
 
 export default function ConsolidatedTrust() {
@@ -102,7 +102,9 @@ export default function ConsolidatedTrust() {
           {/* Sponsor Shareholders Strip */}
           <div className="bg-slate-50/80 rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.03)]">
             <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-4 text-center">
-              Sponsor Shareholders &amp; Institutional Backers
+              {lang === "bn"
+                ? "উদ্যোক্তা শেয়ারহোল্ডার ও প্রাতিষ্ঠানিক অংশীদারবৃন্দ"
+                : "Sponsor Shareholders & Institutional Backers"}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               {sponsors.map((sp) => (
@@ -113,15 +115,19 @@ export default function ConsolidatedTrust() {
                   {sp.logo ? (
                     <img
                       src={sp.logo}
-                      alt={sp.name}
+                      alt={lang === "bn" ? sp.nameBn : sp.name}
                       className="h-7 w-auto max-w-[48px] object-contain shrink-0"
                     />
                   ) : (
                     <Landmark className="w-4 h-4 text-nhfil-blue shrink-0" />
                   )}
                   <div className="text-left">
-                    <span className="text-xs font-bold text-slate-800 block leading-tight">{sp.name}</span>
-                    <span className="text-[10px] text-slate-400 hidden sm:block leading-tight">{sp.badge}</span>
+                    <span className="text-xs font-bold text-slate-800 block leading-tight">
+                      {lang === "bn" ? sp.nameBn : sp.name}
+                    </span>
+                    <span className="text-[10px] text-slate-400 hidden sm:block leading-tight">
+                      {lang === "bn" ? sp.badgeBn : sp.badge}
+                    </span>
                   </div>
                 </div>
               ))}
@@ -145,7 +151,7 @@ export default function ConsolidatedTrust() {
               href="/board-of-directors"
               className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-white shadow-[0_4px_16px_rgb(0,0,0,0.04)] text-slate-700 hover:text-nhfil-blue text-xs font-bold uppercase tracking-wider transition-colors"
             >
-              <span>View Full Board</span>
+              <span>{lang === "bn" ? "সকল পরিচালক দেখুন" : "View Full Board"}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -212,7 +218,7 @@ export default function ConsolidatedTrust() {
                 href="/notice-board"
                 className="text-xs font-bold text-nhfil-blue hover:text-nhfil-navy uppercase tracking-wider inline-flex items-center space-x-1"
               >
-                <span>All Notices</span>
+                <span>{lang === "bn" ? "সকল বিজ্ঞপ্তি" : "All Notices"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -242,7 +248,7 @@ export default function ConsolidatedTrust() {
                     </p>
                   </div>
                   <span className="mt-4 text-xs font-bold text-nhfil-blue inline-flex items-center space-x-1">
-                    <span>Read Notice</span>
+                    <span>{lang === "bn" ? "বিস্তারিত পড়ুন" : "Read Notice"}</span>
                     <ArrowRight className="w-3 h-3" />
                   </span>
                 </Link>
@@ -258,19 +264,23 @@ export default function ConsolidatedTrust() {
               <div className="bg-slate-50/70 rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                 <Quote className="w-4 h-4 text-nhfil-blue mb-2" />
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  &ldquo;NHFIL financed 70% of our apartment in Dhanmondi with clear legal title vetting and predictable monthly EMIs.&rdquo;
+                  {lang === "bn"
+                    ? "“ধানমন্ডিতে আমাদের অ্যাপার্টমেন্ট কেনার ৭০% অর্থায়ন এনএইচএফআইএল অত্যন্ত স্বচ্ছ আইনি যাচাই ও নির্ধারিত কিস্তিতে সম্পন্ন করেছে।”"
+                    : "“NHFIL financed 70% of our apartment in Dhanmondi with clear legal title vetting and predictable monthly EMIs.”"}
                 </p>
                 <p className="text-xs font-bold text-slate-900 mt-2.5">
-                  Mahmudul Hasan · Home Loan Client
+                  {lang === "bn" ? "মাহমুদুল হাসান · গৃহঋণ গ্রাহক" : "Mahmudul Hasan · Home Loan Client"}
                 </p>
               </div>
               <div className="bg-slate-50/70 rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                 <Quote className="w-4 h-4 text-emerald-600 mb-2" />
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  &ldquo;Our family Kotipoti and Mudaraba schemes run seamlessly with responsive branch support in Chattogram.&rdquo;
+                  {lang === "bn"
+                    ? "“চট্টগ্রাম শাখার আন্তরিক সহযোগিতায় আমাদের পরিবারের কোটিপতি ও মুদারাবা সঞ্চয় স্কিম নির্বিঘ্নে পরিচালিত হচ্ছে।”"
+                    : "“Our family Kotipoti and Mudaraba schemes run seamlessly with responsive branch support in Chattogram.”"}
                 </p>
                 <p className="text-xs font-bold text-slate-900 mt-2.5">
-                  Farhana Rahman · Deposit Client
+                  {lang === "bn" ? "ফারহানা রহমান · আমানত গ্রাহক" : "Farhana Rahman · Deposit Client"}
                 </p>
               </div>
             </div>

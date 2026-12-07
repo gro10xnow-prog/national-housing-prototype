@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { loanProducts } from "@/data/loans";
 import { depositSchemes } from "@/data/deposits";
 import { branches } from "@/data/branches";
+import { useLanguage } from "@/context/LanguageContext";
 import {
   Search,
   X,
@@ -28,7 +29,7 @@ interface SearchItem {
   id: string;
   title: string;
   description: string;
-  category: "Loans" | "Deposits" | "Islamic" | "Branches" | "Tools & Services" | "Corporate & Disclosures";
+  category: string;
   href: string;
   icon: React.ElementType;
   badge?: string;
@@ -41,6 +42,8 @@ interface CommandPaletteProps {
 
 export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
   const router = useRouter();
+  const { lang, toBengaliNum } = useLanguage();
+  const isBn = lang === "bn";
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -54,45 +57,55 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     items.push(
       {
         id: "tool-calc",
-        title: "Loan EMI & Amortization Calculator",
-        description: "Calculate monthly installment, total interest, and print official quotation letterhead",
-        category: "Tools & Services",
+        title: isBn ? "ঋণের ইএমআই ও কিস্তি ক্যালকুলেটর" : "Loan EMI & Amortization Calculator",
+        description: isBn
+          ? "মাসিক কিস্তি, মোট সুদ এবং অফিশিয়াল কোটেশন প্রিন্ট হিসাব করুন"
+          : "Calculate monthly installment, total interest, and print official quotation letterhead",
+        category: isBn ? "টুলস ও সেবা" : "Tools & Services",
         href: "/calculator",
         icon: Calculator,
-        badge: "Interactive"
+        badge: isBn ? "ইন্টারেক্টিভ" : "Interactive"
       },
       {
         id: "tool-apply",
-        title: "Apply Online for Financing / Deposits",
-        description: "Direct digital credit application desk with instant reference ID generation",
-        category: "Tools & Services",
+        title: isBn ? "ঋণ ও আমানতের জন্য অনলাইন আবেদন" : "Apply Online for Financing / Deposits",
+        description: isBn
+          ? "তাৎক্ষণিক রেফারেন্স আইডিসহ ডিজিটাল আবেদন ডেস্ক"
+          : "Direct digital credit application desk with instant reference ID generation",
+        category: isBn ? "টুলস ও সেবা" : "Tools & Services",
         href: "/apply",
         icon: FileCheck2,
-        badge: "Fast Track"
+        badge: isBn ? "দ্রুতগতি" : "Fast Track"
       },
       {
         id: "tool-track",
-        title: "Track Application Status",
-        description: "Check underwriting and sanction progress using your Reference ID",
-        category: "Tools & Services",
+        title: isBn ? "আবেদনের অবস্থা যাচাই করুন" : "Track Application Status",
+        description: isBn
+          ? "আপনার রেফারেন্স আইডি দিয়ে আন্ডাররাইটিং ও অনুমোদনের অগ্রগতি দেখুন"
+          : "Check underwriting and sanction progress using your Reference ID",
+        category: isBn ? "টুলস ও সেবা" : "Tools & Services",
         href: "/track-application",
         icon: Compass,
-        badge: "Self Service"
+        badge: isBn ? "সেলফ সার্ভিস" : "Self Service"
       },
       {
         id: "tool-compare",
-        title: "Compare Financial Products",
-        description: "Side-by-side comparison matrix for loan facilities and deposit schemes",
-        category: "Tools & Services",
+        title: isBn ? "আর্থিক পণ্যসমূহ তুলনা করুন" : "Compare Financial Products",
+        description: isBn
+          ? "ঋণ সুবিধা ও আমানত স্কিমের পাশাপাশি তুলনামূলক বিবরণী"
+          : "Side-by-side comparison matrix for loan facilities and deposit schemes",
+        category: isBn ? "টুলস ও সেবা" : "Tools & Services",
         href: "/compare",
         icon: GitCompare,
-        badge: "New"
+        badge: isBn ? "নতুন" : "New"
       },
       {
         id: "tool-downloads",
-        title: "Forms & Downloads Center",
-        description: "Download physical application forms, schedule of charges, and account opening packs",
-        category: "Tools & Services",
+        title: isBn ? "ফরম ও ডাউনলোড কেন্দ্র" : "Forms & Downloads Center",
+        description: isBn
+          ? "আবেদন ফরম, চার্জসমূহের তালিকা ও হিসাব খোলার ফরম ডাউনলোড করুন"
+          : "Download physical application forms, schedule of charges, and account opening packs",
+        category: isBn ? "টুলস ও সেবা" : "Tools & Services",
         href: "/downloads",
         icon: FileText
       }
@@ -102,12 +115,12 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     loanProducts.forEach((loan) => {
       items.push({
         id: `loan-${loan.id}`,
-        title: loan.title,
-        description: loan.tagline || loan.description,
-        category: "Loans",
+        title: isBn ? loan.titleBn || loan.title : loan.title,
+        description: isBn ? loan.taglineBn || loan.descriptionBn || loan.tagline || loan.description : loan.tagline || loan.description,
+        category: isBn ? "ঋণসমূহ" : "Loans",
         href: `/loans/${loan.id}`,
         icon: Landmark,
-        badge: `${loan.maxTenureYears} yrs max`
+        badge: isBn ? `সর্বোচ্চ ${toBengaliNum(loan.maxTenureYears)} বছর` : `${loan.maxTenureYears} yrs max`
       });
     });
 
@@ -115,12 +128,12 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     depositSchemes.forEach((dep) => {
       items.push({
         id: `dep-${dep.id}`,
-        title: dep.title,
-        description: dep.tagline || dep.description,
-        category: "Deposits",
+        title: isBn ? dep.titleBn || dep.title : dep.title,
+        description: isBn ? dep.taglineBn || dep.descriptionBn || dep.tagline || dep.description : dep.tagline || dep.description,
+        category: isBn ? "আমানত" : "Deposits",
         href: `/deposits/${dep.id}`,
         icon: TrendingUp,
-        badge: dep.highlights?.[0] || "Deposit"
+        badge: isBn ? `মুনাফা ${toBengaliNum(dep.indicativeReturnRate)}%` : dep.highlights?.[0] || "Deposit"
       });
     });
 
@@ -128,18 +141,22 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     items.push(
       {
         id: "islamic-portal",
-        title: "Islamic Shariah Window",
-        description: "100% Shariah compliant Bai-Muajjal and Mudaraba financing and savings schemes",
-        category: "Islamic",
+        title: isBn ? "ইসলামিক শরীয়াহ উইং" : "Islamic Shariah Window",
+        description: isBn
+          ? "১০০% শরীয়াহ সম্মত বাই-মুয়াজ্জাল, এইচপিএসএম ও মুদারাবা অর্থায়ন ও সঞ্চয় স্কিম"
+          : "100% Shariah compliant Bai-Muajjal and Mudaraba financing and savings schemes",
+        category: isBn ? "ইসলামিক" : "Islamic",
         href: "/islamic",
         icon: Shield,
-        badge: "Halal"
+        badge: isBn ? "শরীয়াহ" : "Halal"
       },
       {
         id: "islamic-rates",
-        title: "Islamic Profit Sharing Rates",
-        description: "Provisional and final profit weightage ratios for Mudaraba depositors",
-        category: "Islamic",
+        title: isBn ? "ইসলামিক মুনাফা বণ্টন হার" : "Islamic Profit Sharing Rates",
+        description: isBn
+          ? "মুদারাবা আমানতকারীদের জন্য সম্ভাব্য ও চূড়ান্ত মুনাফার অনুপাত"
+          : "Provisional and final profit weightage ratios for Mudaraba depositors",
+        category: isBn ? "ইসলামিক" : "Islamic",
         href: "/islamic#rates",
         icon: TrendingUp
       }
@@ -149,12 +166,12 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     branches.forEach((b) => {
       items.push({
         id: `branch-${b.id}`,
-        title: `${b.name} (${b.city})`,
-        description: `${b.address} • Tel: ${b.phone}`,
-        category: "Branches",
+        title: isBn ? `${b.nameBn || b.name} (${b.cityBn || b.city})` : `${b.name} (${b.city})`,
+        description: isBn ? `${b.addressBn || b.address} • ফোন: ${b.phone}` : `${b.address} • Tel: ${b.phone}`,
+        category: isBn ? "শাখাসমূহ" : "Branches",
         href: "/location",
         icon: Building2,
-        badge: b.type
+        badge: isBn ? b.typeBn || b.type : b.type
       });
     });
 
@@ -162,64 +179,78 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     items.push(
       {
         id: "corp-profile",
-        title: "Company Profile & History",
-        description: "Pioneering housing finance and wealth generation in Bangladesh since 1998",
-        category: "Corporate & Disclosures",
+        title: isBn ? "প্রতিষ্ঠানের প্রোফাইল ও ইতিহাস" : "Company Profile & History",
+        description: isBn
+          ? "১৯৯৮ সাল থেকে বাংলাদেশে আবাসন অর্থায়ন ও সম্পদ গঠনের অগ্রদূত"
+          : "Pioneering housing finance and wealth generation in Bangladesh since 1998",
+        category: isBn ? "কর্পোরেট ও তথ্য" : "Corporate & Disclosures",
         href: "/company-profile",
         icon: Building2
       },
       {
         id: "corp-board",
-        title: "Board of Directors",
-        description: "Distinguished board leadership representing institutional and sponsor shareholders",
-        category: "Corporate & Disclosures",
+        title: isBn ? "পরিচালনা পর্ষদ" : "Board of Directors",
+        description: isBn
+          ? "প্রাতিষ্ঠানিক ও উদ্যোক্তা শেয়ারহোল্ডারদের প্রতিনিধিত্বকারী সম্মানিত পরিচালনা পর্ষদ"
+          : "Distinguished board leadership representing institutional and sponsor shareholders",
+        category: isBn ? "কর্পোরেট ও তথ্য" : "Corporate & Disclosures",
         href: "/board-of-directors",
         icon: Briefcase
       },
       {
         id: "corp-investor",
-        title: "Investor Relations & Audited Reports",
-        description: "Annual reports, quarterly financial statements (PSI), and shareholding distribution",
-        category: "Corporate & Disclosures",
+        title: isBn ? "বিনিয়োগকারী সম্পর্ক ও নিরীক্ষিত প্রতিবেদন" : "Investor Relations & Audited Reports",
+        description: isBn
+          ? "বার্ষিক প্রতিবেদন, ত্রৈমাসিক আর্থিক বিবরণী (পিএসআই) ও শেয়ারহোল্ডিং তথ্য"
+          : "Annual reports, quarterly financial statements (PSI), and shareholding distribution",
+        category: isBn ? "কর্পোরেট ও তথ্য" : "Corporate & Disclosures",
         href: "/investor-relations",
         icon: TrendingUp
       },
       {
         id: "corp-citizen",
-        title: "Citizen Charter & Grievance Redressal (GRS)",
-        description: "Bangladesh Bank service standards and online customer complaint desk",
-        category: "Corporate & Disclosures",
+        title: isBn ? "সিটিজেন চার্টার ও অভিযোগ প্রতিকার" : "Citizen Charter & Grievance Redressal (GRS)",
+        description: isBn
+          ? "বাংলাদেশ ব্যাংকের সেবা মানদণ্ড এবং অনলাইন গ্রাহক অভিযোগ ডেস্ক"
+          : "Bangladesh Bank service standards and online customer complaint desk",
+        category: isBn ? "কর্পোরেট ও তথ্য" : "Corporate & Disclosures",
         href: "/citizen-charter",
         icon: Shield
       },
       {
         id: "corp-interest",
-        title: "Schedule of Interest Rates",
-        description: "Bangladesh Bank SMART aligned lending and deposit interest rate matrix",
-        category: "Corporate & Disclosures",
+        title: isBn ? "সুদের হারের তফসিল" : "Schedule of Interest Rates",
+        description: isBn
+          ? "বাংলাদেশ ব্যাংকের নির্দেশনা অনুযায়ী ঋণ ও আমানতের সুদ/মুনাফার হার"
+          : "Bangladesh Bank SMART aligned lending and deposit interest rate matrix",
+        category: isBn ? "কর্পোরেট ও তথ্য" : "Corporate & Disclosures",
         href: "/interest-rates",
         icon: FileText
       },
       {
         id: "corp-faq",
-        title: "Frequently Asked Questions (FAQ)",
-        description: "Quick answers regarding home loan eligibility, mortgage processing, and fixed deposits",
-        category: "Corporate & Disclosures",
+        title: isBn ? "সাধারণ জিজ্ঞাসাসমূহ (FAQ)" : "Frequently Asked Questions (FAQ)",
+        description: isBn
+          ? "গৃহঋণের যোগ্যতা, মর্টগেজ প্রক্রিয়া ও স্থায়ী আমানত সংক্রান্ত প্রশ্নোত্তর"
+          : "Quick answers regarding home loan eligibility, mortgage processing, and fixed deposits",
+        category: isBn ? "কর্পোরেট ও তথ্য" : "Corporate & Disclosures",
         href: "/faq",
         icon: HelpCircle
       },
       {
         id: "corp-career",
-        title: "Career Opportunities",
-        description: "Join the dedicated team at National Housing Finance PLC",
-        category: "Corporate & Disclosures",
+        title: isBn ? "ক্যারিয়ার ও নিয়োগ বিজ্ঞপ্তি" : "Career Opportunities",
+        description: isBn
+          ? "ন্যাশনাল হাউজিং ফাইন্যান্স পিএলসিতে দক্ষ পেশাজীবী দলের অংশ হোন"
+          : "Join the dedicated team at National Housing Finance PLC",
+        category: isBn ? "কর্পোরেট ও তথ্য" : "Corporate & Disclosures",
         href: "/career",
         icon: Briefcase
       }
     );
 
     return items;
-  }, []);
+  }, [isBn, toBengaliNum]);
 
   // Filter items based on query
   const filteredItems = useMemo(() => {
@@ -311,14 +342,18 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Search home loans, deposit schemes, branches, forms..."
+            placeholder={
+              isBn
+                ? "হোম লোন, আমানত স্কিম, শাখা বা ফরম খুঁজুন..."
+                : "Search home loans, deposit schemes, branches, forms..."
+            }
             className="w-full text-base sm:text-lg font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none bg-transparent"
           />
           {query ? (
             <button
               onClick={() => setQuery("")}
               className="p-1 rounded-full text-slate-400 hover:text-slate-600 transition-colors"
-              aria-label="Clear search query"
+              aria-label={isBn ? "খোঁজ মুছুন" : "Clear search query"}
             >
               <X className="w-4 h-4" />
             </button>
@@ -339,9 +374,15 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
           {filteredItems.length === 0 ? (
             <div className="py-12 text-center space-y-2">
               <Search className="w-8 h-8 text-slate-300 mx-auto" />
-              <p className="text-sm font-semibold text-slate-700">No results found for &ldquo;{query}&rdquo;</p>
+              <p className="text-sm font-semibold text-slate-700">
+                {isBn
+                  ? `“${query}” এর জন্য কোনো ফলাফল পাওয়া যায়নি`
+                  : `No results found for “${query}”`}
+              </p>
               <p className="text-xs text-slate-500">
-                Try searching for &quot;home loan&quot;, &quot;calculator&quot;, &quot;gulshan&quot;, or &quot;downloads&quot;.
+                {isBn
+                  ? "‘হোম লোন’, ‘ক্যালকুলেটর’, ‘গুলশান’ বা ‘ডাউনলোড’ লিখে খুঁজে দেখুন।"
+                  : 'Try searching for "home loan", "calculator", "gulshan", or "downloads".'}
               </p>
             </div>
           ) : (
@@ -408,14 +449,14 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
             <span className="flex items-center space-x-1">
               <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-semibold text-[10px]">↑</kbd>
               <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-semibold text-[10px]">↓</kbd>
-              <span>to navigate</span>
+              <span>{isBn ? "উপরে/নিচে যান" : "to navigate"}</span>
             </span>
             <span className="flex items-center space-x-1">
               <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-semibold text-[10px]">Enter</kbd>
-              <span>to select</span>
+              <span>{isBn ? "নির্বাচন করুন" : "to select"}</span>
             </span>
           </div>
-          <span>National Housing Search Engine</span>
+          <span>{isBn ? "ন্যাশনাল হাউজিং অনুসন্ধান ইঞ্জিন" : "National Housing Search Engine"}</span>
         </div>
       </div>
     </div>

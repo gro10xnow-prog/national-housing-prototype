@@ -24,14 +24,16 @@ export default function BoardOfDirectorsPage() {
         {/* Breadcrumb */}
         <div className="flex items-center space-x-2 text-xs text-slate-500">
           <Link href="/" className="hover:text-nhfil-blue">
-            Home
+            {lang === "bn" ? "হোম" : "Home"}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
           <Link href="/company-profile" className="hover:text-nhfil-blue">
-            About Us
+            {lang === "bn" ? "আমাদের সম্পর্কে" : "About Us"}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <span className="font-semibold text-slate-800">Board of Directors</span>
+          <span className="font-semibold text-slate-800">
+            {lang === "bn" ? "পরিচালনা পর্ষদ" : "Board of Directors"}
+          </span>
         </div>
 
         {/* Header */}
@@ -50,7 +52,7 @@ export default function BoardOfDirectorsPage() {
           </p>
 
           {/* Committee Filter Tabs */}
-          <div className="flex justify-center gap-2 pt-6">
+          <div className="flex flex-wrap justify-center gap-2 pt-6">
             <button
               onClick={() => setFilter("all")}
               className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
@@ -59,7 +61,9 @@ export default function BoardOfDirectorsPage() {
                   : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200"
               }`}
             >
-              All Directors ({directors.length})
+              {lang === "bn"
+                ? `সকল পরিচালক (${directors.length})`
+                : `All Directors (${directors.length})`}
             </button>
             <button
               onClick={() => setFilter("ec")}
@@ -69,7 +73,7 @@ export default function BoardOfDirectorsPage() {
                   : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200"
               }`}
             >
-              Executive Committee
+              {lang === "bn" ? "নির্বাহী কমিটি" : "Executive Committee"}
             </button>
             <button
               onClick={() => setFilter("ac")}
@@ -79,7 +83,7 @@ export default function BoardOfDirectorsPage() {
                   : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200"
               }`}
             >
-              Audit Committee
+              {lang === "bn" ? "অডিট কমিটি" : "Audit Committee"}
             </button>
           </div>
         </div>
@@ -95,7 +99,7 @@ export default function BoardOfDirectorsPage() {
                 <div className="relative w-36 h-36 mx-auto mb-6 rounded-2xl overflow-hidden bg-slate-100 shadow-md">
                   <SafeImage
                     src={director.image}
-                    alt={director.name}
+                    alt={lang === "bn" && director.nameBn ? director.nameBn : director.name}
                     fill
                     sizes="144px"
                     fallbackSrc="/logo-nhfil.svg"
@@ -105,25 +109,29 @@ export default function BoardOfDirectorsPage() {
 
                 <div className="text-center space-y-1 mb-4">
                   <h3 className="text-lg font-bold text-slate-900 font-heading">
-                    {director.name}
+                    {lang === "bn" && director.nameBn ? director.nameBn : director.name}
                   </h3>
                   <div className="text-xs font-bold text-nhfil-blue uppercase tracking-wider">
-                    {director.role}
+                    {lang === "bn" && director.roleBn ? director.roleBn : director.role}
                   </div>
                   {director.representation && (
                     <p className="text-xs text-slate-500 italic">
-                      {director.representation}
+                      {lang === "bn" && director.representationBn
+                        ? director.representationBn
+                        : director.representation}
                     </p>
                   )}
                   {director.committee && (
                     <span className="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-slate-100 text-[10px] font-bold text-slate-700">
-                      {director.committee}
+                      {lang === "bn" && director.committeeBn
+                        ? director.committeeBn
+                        : director.committee}
                     </span>
                   )}
                 </div>
 
                 <p className="text-xs text-slate-600 text-justify leading-relaxed pt-2 border-t border-slate-100">
-                  {director.bio}
+                  {lang === "bn" && director.bioBn ? director.bioBn : director.bio}
                 </p>
               </div>
             </div>

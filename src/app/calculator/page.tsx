@@ -27,7 +27,8 @@ import { useLanguage } from "@/context/LanguageContext";
 import PrintAmortization from "@/components/tools/PrintAmortization";
 
 function CalculatorContent() {
-  const { lang } = useLanguage();
+  const { lang, toBengaliNum } = useLanguage();
+  const isBn = lang === "bn";
   const searchParams = useSearchParams();
   const initialAmount = Number(searchParams.get("amount")) || 3000000;
   const initialRate = Number(searchParams.get("rate")) || 9.5;
@@ -102,7 +103,7 @@ function CalculatorContent() {
         <div className="mb-10 text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-nhfil-blue/10 text-nhfil-blue text-xs font-bold uppercase tracking-wider mb-3">
             <Calculator className="w-4 h-4" />
-            <span>Interactive Financial Planning</span>
+            <span>{isBn ? "ইন্টারেক্টিভ আর্থিক পরিকল্পনা" : "Interactive Financial Planning"}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading">
             {lang === "bn" ? "আর্থিক ক্যালকুলেটর ও ইএমআই" : "Financial Calculators & Estimators"}
@@ -124,7 +125,7 @@ function CalculatorContent() {
               }`}
             >
               <Calculator className="w-3.5 h-3.5 text-nhfil-blue" />
-              <span>Loan EMI</span>
+              <span>{isBn ? "ঋণের ইএমআই" : "Loan EMI"}</span>
             </button>
             <button
               onClick={() => setActiveTab("savings")}
@@ -135,7 +136,7 @@ function CalculatorContent() {
               }`}
             >
               <PiggyBank className="w-3.5 h-3.5 text-amber-500" />
-              <span>Savings Growth</span>
+              <span>{isBn ? "সঞ্চয় প্রবৃদ্ধি" : "Savings Growth"}</span>
             </button>
             <button
               onClick={() => setActiveTab("goal")}
@@ -146,7 +147,7 @@ function CalculatorContent() {
               }`}
             >
               <Target className="w-3.5 h-3.5 text-emerald-500" />
-              <span>Kotipoti Goal</span>
+              <span>{isBn ? "কোটিপতি লক্ষ্য" : "Kotipoti Goal"}</span>
             </button>
           </div>
         </div>
@@ -159,15 +160,19 @@ function CalculatorContent() {
               <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-card space-y-8">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                   <h2 className="text-lg font-bold text-slate-900 font-heading">
-                    Adjust Loan Parameters
+                    {isBn ? "ঋণের তথ্য নির্ধারণ করুন" : "Adjust Loan Parameters"}
                   </h2>
-                  <span className="text-xs text-slate-500 font-medium">Real-Time Forecast</span>
+                  <span className="text-xs text-slate-500 font-medium">
+                    {isBn ? "তাৎক্ষণিক হিসাব" : "Real-Time Forecast"}
+                  </span>
                 </div>
 
                 {/* Amount Slider */}
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-semibold text-slate-700">Loan Amount</span>
+                    <span className="text-sm font-semibold text-slate-700">
+                      {isBn ? "ঋণের পরিমাণ" : "Loan Amount"}
+                    </span>
                     <span className="text-xl font-bold text-nhfil-blue">
                       {formatBDT(loanAmount)}
                     </span>
@@ -182,18 +187,22 @@ function CalculatorContent() {
                     className="w-full"
                   />
                   <div className="flex justify-between text-xs text-slate-400">
-                    <span>৳ 5 Lakh</span>
+                    <span>{isBn ? "৳ ৫ লক্ষ" : "৳ 5 Lakh"}</span>
                     <span>{formatBDTLarge(loanAmount)}</span>
-                    <span>৳ 2.5 Crore</span>
+                    <span>{isBn ? "৳ ২.৫ কোটি" : "৳ 2.5 Crore"}</span>
                   </div>
                 </div>
 
                 {/* Tenure Slider */}
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-semibold text-slate-700">Loan Tenure</span>
+                    <span className="text-sm font-semibold text-slate-700">
+                      {isBn ? "ঋণের মেয়াদ" : "Loan Tenure"}
+                    </span>
                     <span className="text-xl font-bold text-amber-600">
-                      {loanTenure} Years ({loanTenure * 12} Months)
+                      {isBn
+                        ? `${toBengaliNum(loanTenure)} বছর (${toBengaliNum(loanTenure * 12)} মাস)`
+                        : `${loanTenure} Years (${loanTenure * 12} Months)`}
                     </span>
                   </div>
                   <input
@@ -206,18 +215,20 @@ function CalculatorContent() {
                     className="w-full"
                   />
                   <div className="flex justify-between text-xs text-slate-400">
-                    <span>1 Year</span>
-                    <span>12 Years</span>
-                    <span>25 Years</span>
+                    <span>{isBn ? "১ বছর" : "1 Year"}</span>
+                    <span>{isBn ? "১২ বছর" : "12 Years"}</span>
+                    <span>{isBn ? "২৫ বছর" : "25 Years"}</span>
                   </div>
                 </div>
 
                 {/* Interest Rate Slider */}
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-semibold text-slate-700">Interest Rate (APR)</span>
+                    <span className="text-sm font-semibold text-slate-700">
+                      {isBn ? "বাৎসরিক সুদের হার (APR)" : "Interest Rate (APR)"}
+                    </span>
                     <span className="text-xl font-bold text-emerald-600">
-                      {loanRate.toFixed(2)}% p.a.
+                      {isBn ? `বার্ষিক ${toBengaliNum(loanRate.toFixed(2))}%` : `${loanRate.toFixed(2)}% p.a.`}
                     </span>
                   </div>
                   <input
@@ -230,16 +241,18 @@ function CalculatorContent() {
                     className="w-full"
                   />
                   <div className="flex justify-between text-xs text-slate-400">
-                    <span>6.0% (JICA/SME)</span>
-                    <span>9.5% (Standard Home)</span>
-                    <span>16.0%</span>
+                    <span>{isBn ? "৬.০% (জাইকা/এসএমই)" : "6.0% (JICA/SME)"}</span>
+                    <span>{isBn ? "৯.৫% (সাধারণ গৃহঋণ)" : "9.5% (Standard Home)"}</span>
+                    <span>{isBn ? "১৬.০%" : "16.0%"}</span>
                   </div>
                 </div>
 
                 {/* Rate Sensitivity Matrix */}
                 <div className="pt-4 border-t border-slate-100 space-y-2">
                   <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                    Rate Sensitivity Analysis (Same Amount & Tenure)
+                    {isBn
+                      ? "সুদের হার সংবেদনশীলতা বিশ্লেষণ (একই পরিমাণ ও মেয়াদে)"
+                      : "Rate Sensitivity Analysis (Same Amount & Tenure)"}
                   </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {rateComparisons.map((c) => (
@@ -251,8 +264,13 @@ function CalculatorContent() {
                             : "bg-slate-50 border-slate-200"
                         }`}
                       >
-                        <span className="text-[11px] font-bold text-slate-600">{c.rate.toFixed(1)}% APR</span>
-                        <p className="text-xs font-bold text-slate-900 mt-0.5">{formatBDT(c.monthlyEmi)}/mo</p>
+                        <span className="text-[11px] font-bold text-slate-600">
+                          {isBn ? `${toBengaliNum(c.rate.toFixed(1))}% সুদ` : `${c.rate.toFixed(1)}% APR`}
+                        </span>
+                        <p className="text-xs font-bold text-slate-900 mt-0.5">
+                          {formatBDT(c.monthlyEmi)}
+                          {isBn ? "/মাস" : "/mo"}
+                        </p>
                       </div>
                     ))}
                   </div>
@@ -261,7 +279,15 @@ function CalculatorContent() {
                 <div className="p-4 rounded-2xl bg-blue-50/60 border border-blue-100 flex items-start space-x-3 text-xs text-nhfil-navy">
                   <Info className="w-5 h-5 text-nhfil-blue shrink-0 mt-0.5" />
                   <p>
-                    <strong>Standard NBFI Guideline:</strong> Interest is calculated on monthly reducing balance method. Early settlement and partial capital lump-sum adjustments are available at NHFIL branches.
+                    {isBn ? (
+                      <>
+                        <strong>এনবিএফআই মানদণ্ড:</strong> মাসিক ক্রমহ্রাসমান স্থিতি (Reducing Balance) পদ্ধতিতে সুদ হিসাব করা হয়। যেকোনো শাখায় আগাম নিষ্পত্তি বা আংশিক মূলধন পরিশোধের সুবিধা রয়েছে।
+                      </>
+                    ) : (
+                      <>
+                        <strong>Standard NBFI Guideline:</strong> Interest is calculated on monthly reducing balance method. Early settlement and partial capital lump-sum adjustments are available at NHFIL branches.
+                      </>
+                    )}
                   </p>
                 </div>
               </div>
@@ -270,33 +296,43 @@ function CalculatorContent() {
               <div className="lg:col-span-5 bg-nhfil-navy text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-6">
                 <div className="text-center pb-6 border-b border-slate-700">
                   <span className="text-xs uppercase tracking-wider text-slate-300 font-semibold">
-                    Monthly Installment (EMI)
+                    {isBn ? "মাসিক কিস্তি (EMI)" : "Monthly Installment (EMI)"}
                   </span>
                   <div className="text-4xl sm:text-5xl font-black font-heading mt-2 text-nhfil-blue">
                     {formatBDT(emiData.monthlyEmi)}
                   </div>
-                  <p className="text-xs text-slate-400 mt-1">Per Month for {loanTenure} Years</p>
+                  <p className="text-xs text-slate-400 mt-1">
+                    {isBn
+                      ? `প্রতি মাসে (${toBengaliNum(loanTenure)} বছর মেয়াদ)`
+                      : `Per Month for ${loanTenure} Years`}
+                  </p>
                 </div>
 
                 <div className="space-y-3">
                   <div className="flex justify-between text-xs">
-                    <span className="text-slate-300">Principal Borrowed</span>
+                    <span className="text-slate-300">{isBn ? "গৃহীত মূল ঋণ" : "Principal Borrowed"}</span>
                     <span className="font-bold text-white">{formatBDT(emiData.totalPrincipal)}</span>
                   </div>
                   <div className="flex justify-between text-xs">
-                    <span className="text-slate-300">Total Interest Payable</span>
+                    <span className="text-slate-300">{isBn ? "মোট প্রদেয় সুদ" : "Total Interest Payable"}</span>
                     <span className="font-bold text-amber-400">{formatBDT(emiData.totalInterest)}</span>
                   </div>
                   <div className="flex justify-between text-xs pt-3 border-t border-slate-700">
-                    <span className="text-slate-200 font-bold">Total Payment (Principal + Interest)</span>
+                    <span className="text-slate-200 font-bold">
+                      {isBn ? "সর্বমোট পরিশোধ (আসল + সুদ)" : "Total Payment (Principal + Interest)"}
+                    </span>
                     <span className="font-black text-white text-sm">{formatBDT(emiData.totalPayment)}</span>
                   </div>
 
                   {/* Ratio bar */}
                   <div className="pt-2">
                     <div className="flex justify-between text-[10px] text-slate-400 mb-1">
-                      <span>Principal: {emiData.principalPercent}%</span>
-                      <span>Interest: {emiData.interestPercent}%</span>
+                      <span>
+                        {isBn ? `আসল: ${toBengaliNum(emiData.principalPercent)}%` : `Principal: ${emiData.principalPercent}%`}
+                      </span>
+                      <span>
+                        {isBn ? `সুদ: ${toBengaliNum(emiData.interestPercent)}%` : `Interest: ${emiData.interestPercent}%`}
+                      </span>
                     </div>
                     <div className="h-3 w-full bg-slate-800 rounded-full overflow-hidden flex">
                       <div
@@ -372,18 +408,20 @@ function CalculatorContent() {
                 <table className="w-full text-xs text-left">
                   <thead className="bg-slate-50 text-slate-700 uppercase font-bold text-[10px] tracking-wider border-b border-slate-200">
                     <tr>
-                      <th className="py-3 px-4">Year</th>
-                      <th className="py-3 px-4">Opening Balance</th>
-                      <th className="py-3 px-4">Principal Paid</th>
-                      <th className="py-3 px-4">Interest Paid</th>
-                      <th className="py-3 px-4">Total Paid (Yearly)</th>
-                      <th className="py-3 px-4">Ending Balance</th>
+                      <th className="py-3 px-4">{isBn ? "বছর" : "Year"}</th>
+                      <th className="py-3 px-4">{isBn ? "প্রারম্ভিক স্থিতি" : "Opening Balance"}</th>
+                      <th className="py-3 px-4">{isBn ? "পরিশোধিত আসল" : "Principal Paid"}</th>
+                      <th className="py-3 px-4">{isBn ? "পরিশোধিত সুদ" : "Interest Paid"}</th>
+                      <th className="py-3 px-4">{isBn ? "মোট বার্ষিক পরিশোধ" : "Total Paid (Yearly)"}</th>
+                      <th className="py-3 px-4">{isBn ? "সমাপনী স্থিতি" : "Ending Balance"}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {emiData.schedule.map((row) => (
                       <tr key={row.year} className="hover:bg-slate-50/80 transition-colors">
-                        <td className="py-3 px-4 font-bold text-nhfil-navy">Year {row.year}</td>
+                        <td className="py-3 px-4 font-bold text-nhfil-navy">
+                          {isBn ? `বছর ${toBengaliNum(row.year)}` : `Year ${row.year}`}
+                        </td>
                         <td className="py-3 px-4 font-medium text-slate-600">{formatBDT(row.openingBalance)}</td>
                         <td className="py-3 px-4 font-bold text-emerald-600">{formatBDT(row.principalPaid)}</td>
                         <td className="py-3 px-4 font-bold text-amber-600">{formatBDT(row.interestPaid)}</td>
@@ -415,7 +453,7 @@ function CalculatorContent() {
                       : "text-slate-600"
                   }`}
                 >
-                  Monthly Scheme (Kotipoti)
+                  {isBn ? "মাসিক সঞ্চয় (কোটিপতি)" : "Monthly Scheme (Kotipoti)"}
                 </button>
                 <button
                   onClick={() => {
@@ -428,7 +466,7 @@ function CalculatorContent() {
                       : "text-slate-600"
                   }`}
                 >
-                  Fixed Term Deposit (TDR)
+                  {isBn ? "মেয়াদী আমানত (টিডিআর)" : "Fixed Term Deposit (TDR)"}
                 </button>
               </div>
 
@@ -436,7 +474,13 @@ function CalculatorContent() {
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-sm font-semibold text-slate-700">
-                    {savingsMode === "recurring" ? "Monthly Installment Deposit" : "Initial Lump-Sum Deposit"}
+                    {savingsMode === "recurring"
+                      ? isBn
+                        ? "মাসিক কিস্তির পরিমাণ"
+                        : "Monthly Installment Deposit"
+                      : isBn
+                      ? "প্রাথমিক এককালীন আমানত"
+                      : "Initial Lump-Sum Deposit"}
                   </span>
                   <span className="text-xl font-bold text-amber-600">
                     {formatBDT(savingsAmount)}
@@ -452,18 +496,20 @@ function CalculatorContent() {
                   className="w-full"
                 />
                 <div className="flex justify-between text-xs text-slate-400">
-                  <span>{savingsMode === "recurring" ? "৳ 1,000" : "৳ 50,000"}</span>
+                  <span>{savingsMode === "recurring" ? (isBn ? "৳ ১,০০০" : "৳ 1,000") : isBn ? "৳ ৫০,০০০" : "৳ 50,000"}</span>
                   <span>{formatBDTLarge(savingsAmount)}</span>
-                  <span>{savingsMode === "recurring" ? "৳ 1 Lakh/mo" : "৳ 1 Crore"}</span>
+                  <span>{savingsMode === "recurring" ? (isBn ? "৳ ১ লক্ষ/মাস" : "৳ 1 Lakh/mo") : isBn ? "৳ ১ কোটি" : "৳ 1 Crore"}</span>
                 </div>
               </div>
 
               {/* Tenure Slider */}
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-semibold text-slate-700">Deposit Tenure</span>
+                  <span className="text-sm font-semibold text-slate-700">
+                    {isBn ? "আমানতের মেয়াদ" : "Deposit Tenure"}
+                  </span>
                   <span className="text-xl font-bold text-nhfil-blue">
-                    {savingsTenure} Years
+                    {isBn ? `${toBengaliNum(savingsTenure)} বছর` : `${savingsTenure} Years`}
                   </span>
                 </div>
                 <input
@@ -476,18 +522,20 @@ function CalculatorContent() {
                   className="w-full"
                 />
                 <div className="flex justify-between text-xs text-slate-400">
-                  <span>1 Year</span>
-                  <span>{savingsMode === "recurring" ? "10 Years" : "3 Years"}</span>
-                  <span>{savingsMode === "recurring" ? "20 Years" : "5 Years"}</span>
+                  <span>{isBn ? "১ বছর" : "1 Year"}</span>
+                  <span>{savingsMode === "recurring" ? (isBn ? "১০ বছর" : "10 Years") : isBn ? "৩ বছর" : "3 Years"}</span>
+                  <span>{savingsMode === "recurring" ? (isBn ? "২০ বছর" : "20 Years") : isBn ? "৫ বছর" : "5 Years"}</span>
                 </div>
               </div>
 
               {/* Profit Rate Slider */}
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-semibold text-slate-700">Indicative Profit Rate</span>
+                  <span className="text-sm font-semibold text-slate-700">
+                    {isBn ? "সম্ভাব্য মুনাফার হার" : "Indicative Profit Rate"}
+                  </span>
                   <span className="text-xl font-bold text-emerald-600">
-                    {savingsRate.toFixed(2)}% p.a.
+                    {isBn ? `বার্ষিক ${toBengaliNum(savingsRate.toFixed(2))}%` : `${savingsRate.toFixed(2)}% p.a.`}
                   </span>
                 </div>
                 <input
@@ -500,9 +548,9 @@ function CalculatorContent() {
                   className="w-full"
                 />
                 <div className="flex justify-between text-xs text-slate-400">
-                  <span>7.0%</span>
-                  <span>9.5% (Standard)</span>
-                  <span>12.0%</span>
+                  <span>{isBn ? "৭.০%" : "7.0%"}</span>
+                  <span>{isBn ? "৯.৫% (মানদণ্ড)" : "9.5% (Standard)"}</span>
+                  <span>{isBn ? "১২.০%" : "12.0%"}</span>
                 </div>
               </div>
             </div>
@@ -511,28 +559,34 @@ function CalculatorContent() {
             <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-amber-950 text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-6">
               <div className="text-center pb-6 border-b border-white/10">
                 <span className="text-xs uppercase tracking-wider text-amber-300 font-semibold">
-                  Estimated Total Maturity Value
+                  {isBn ? "মেয়াদপূর্তিতে সম্ভাব্য মোট মূল্য" : "Estimated Total Maturity Value"}
                 </span>
                 <div className="text-4xl sm:text-5xl font-black font-heading mt-2 text-amber-400">
                   {formatBDT(savingsData.totalMaturityValue)}
                 </div>
                 <p className="text-xs text-slate-300 mt-1">
-                  At the end of {savingsTenure} Years ({formatBDTLarge(savingsData.totalMaturityValue)})
+                  {isBn
+                    ? `${toBengaliNum(savingsTenure)} বছর শেষে (${formatBDTLarge(savingsData.totalMaturityValue)})`
+                    : `At the end of ${savingsTenure} Years (${formatBDTLarge(savingsData.totalMaturityValue)})`}
                 </p>
               </div>
 
               <div className="space-y-3">
                 <div className="flex justify-between text-xs">
-                  <span className="text-slate-300">Total Money Deposited</span>
+                  <span className="text-slate-300">{isBn ? "মোট জমাকৃত অর্থ" : "Total Money Deposited"}</span>
                   <span className="font-bold text-white">{formatBDT(savingsData.totalDeposited)}</span>
                 </div>
                 <div className="flex justify-between text-xs">
-                  <span className="text-slate-300">Total Estimated Profit Yield</span>
+                  <span className="text-slate-300">{isBn ? "মোট সম্ভাব্য মুনাফা" : "Total Estimated Profit Yield"}</span>
                   <span className="font-bold text-emerald-400">+{formatBDT(savingsData.estimatedReturn)}</span>
                 </div>
                 <div className="flex justify-between text-xs pt-3 border-t border-white/10">
-                  <span className="text-slate-200 font-bold">Profit Percentage</span>
-                  <span className="font-black text-amber-300 text-sm">~ {savingsData.profitPercent}% of Maturity</span>
+                  <span className="text-slate-200 font-bold">{isBn ? "মুনাফার অনুপাত" : "Profit Percentage"}</span>
+                  <span className="font-black text-amber-300 text-sm">
+                    {isBn
+                      ? `~ মোট অর্থের ${toBengaliNum(savingsData.profitPercent)}%`
+                      : `~ ${savingsData.profitPercent}% of Maturity`}
+                  </span>
                 </div>
               </div>
 
@@ -541,10 +595,12 @@ function CalculatorContent() {
                   onClick={() => setIsApplyOpen(true)}
                   className="w-full py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm rounded-xl shadow-lg transition-all"
                 >
-                  Open This Deposit Scheme
+                  {isBn ? "এই আমানত স্কিমটি খুলুন" : "Open This Deposit Scheme"}
                 </button>
                 <p className="text-center text-[11px] text-slate-400">
-                  Backed by Bangladesh Bank licensed NBFI safety standards.
+                  {isBn
+                    ? "বাংলাদেশ ব্যাংকের লাইসেন্সপ্রাপ্ত আর্থিক প্রতিষ্ঠানের নিরাপত্তা মানদণ্ডে সুরক্ষিত।"
+                    : "Backed by Bangladesh Bank licensed NBFI safety standards."}
                 </p>
               </div>
             </div>
@@ -557,17 +613,23 @@ function CalculatorContent() {
             <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-card space-y-8">
               <div className="border-b border-slate-100 pb-4">
                 <h2 className="text-lg font-bold text-slate-900 font-heading">
-                  Reverse Goal Planner: How to Reach Your Wealth Target
+                  {isBn
+                    ? "রিভার্স গোল প্ল্যানার: আপনার আর্থিক লক্ষ্যে পৌঁছানোর উপায়"
+                    : "Reverse Goal Planner: How to Reach Your Wealth Target"}
                 </h2>
                 <p className="text-xs text-slate-500 mt-1">
-                  Specify your dream target milestone, and we will calculate the required monthly installment.
+                  {isBn
+                    ? "আপনার কাঙ্ক্ষিত লক্ষ্যমাত্রা নির্ধারণ করুন, আমরা প্রয়োজনীয় মাসিক সঞ্চয়ের পরিমাণ হিসাব করে দেব।"
+                    : "Specify your dream target milestone, and we will calculate the required monthly installment."}
                 </p>
               </div>
 
               {/* Target Milestone */}
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-semibold text-slate-700">Target Maturity Milestone</span>
+                  <span className="text-sm font-semibold text-slate-700">
+                    {isBn ? "মেয়াদপূর্তির লক্ষ্যমাত্রা" : "Target Maturity Milestone"}
+                  </span>
                   <span className="text-xl font-bold text-emerald-600">
                     {formatBDT(targetGoal)}
                   </span>
@@ -582,18 +644,22 @@ function CalculatorContent() {
                   className="w-full"
                 />
                 <div className="flex justify-between text-xs text-slate-400">
-                  <span>৳ 10 Lakh (Millionaire)</span>
+                  <span>{isBn ? "৳ ১০ লক্ষ (মিলিয়নেয়ার)" : "৳ 10 Lakh (Millionaire)"}</span>
                   <span>{formatBDTLarge(targetGoal)}</span>
-                  <span>৳ 2.0 Crore (Multi-Kotipoti)</span>
+                  <span>{isBn ? "৳ ২.০ কোটি (মাল্টি-কোটিপতি)" : "৳ 2.0 Crore (Multi-Kotipoti)"}</span>
                 </div>
               </div>
 
               {/* Tenure */}
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-semibold text-slate-700">Investment Horizon (Tenure)</span>
+                  <span className="text-sm font-semibold text-slate-700">
+                    {isBn ? "বিনিয়োগের সময়কাল (মেয়াদ)" : "Investment Horizon (Tenure)"}
+                  </span>
                   <span className="text-xl font-bold text-nhfil-blue">
-                    {goalTenure} Years ({goalTenure * 12} Months)
+                    {isBn
+                      ? `${toBengaliNum(goalTenure)} বছর (${toBengaliNum(goalTenure * 12)} মাস)`
+                      : `${goalTenure} Years (${goalTenure * 12} Months)`}
                   </span>
                 </div>
                 <input
@@ -606,18 +672,20 @@ function CalculatorContent() {
                   className="w-full"
                 />
                 <div className="flex justify-between text-xs text-slate-400">
-                  <span>3 Years</span>
-                  <span>10 Years</span>
-                  <span>20 Years</span>
+                  <span>{isBn ? "৩ বছর" : "3 Years"}</span>
+                  <span>{isBn ? "১০ বছর" : "10 Years"}</span>
+                  <span>{isBn ? "২০ বছর" : "20 Years"}</span>
                 </div>
               </div>
 
               {/* Compounding Rate */}
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-semibold text-slate-700">Expected Profit Rate</span>
+                  <span className="text-sm font-semibold text-slate-700">
+                    {isBn ? "প্রত্যাশিত মুনাফার হার" : "Expected Profit Rate"}
+                  </span>
                   <span className="text-xl font-bold text-amber-600">
-                    {goalRate.toFixed(2)}% p.a.
+                    {isBn ? `বার্ষিক ${toBengaliNum(goalRate.toFixed(2))}%` : `${goalRate.toFixed(2)}% p.a.`}
                   </span>
                 </div>
                 <input
@@ -630,9 +698,9 @@ function CalculatorContent() {
                   className="w-full"
                 />
                 <div className="flex justify-between text-xs text-slate-400">
-                  <span>7.0%</span>
-                  <span>9.5% (Kotipoti Benchmark)</span>
-                  <span>12.0%</span>
+                  <span>{isBn ? "৭.০%" : "7.0%"}</span>
+                  <span>{isBn ? "৯.৫% (কোটিপতি বেঞ্চমার্ক)" : "9.5% (Kotipoti Benchmark)"}</span>
+                  <span>{isBn ? "১২.০%" : "12.0%"}</span>
                 </div>
               </div>
             </div>
@@ -641,27 +709,31 @@ function CalculatorContent() {
             <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 to-emerald-950 text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-6">
               <div className="text-center pb-6 border-b border-white/10">
                 <span className="text-xs uppercase tracking-wider text-emerald-300 font-semibold">
-                  Required Monthly Contribution
+                  {isBn ? "প্রয়োজনীয় মাসিক সঞ্চয়" : "Required Monthly Contribution"}
                 </span>
                 <div className="text-4xl sm:text-5xl font-black font-heading mt-2 text-emerald-400">
                   {formatBDT(goalData.requiredMonthlyDeposit)}
                 </div>
                 <p className="text-xs text-slate-300 mt-1">
-                  Per month for {goalTenure} Years to achieve {formatBDTLarge(targetGoal)}
+                  {isBn
+                    ? `${formatBDTLarge(targetGoal)} অর্জনের জন্য প্রতি মাসে (${toBengaliNum(goalTenure)} বছর)`
+                    : `Per month for ${goalTenure} Years to achieve ${formatBDTLarge(targetGoal)}`}
                 </p>
               </div>
 
               <div className="space-y-3">
                 <div className="flex justify-between text-xs">
-                  <span className="text-slate-300">Target Milestone</span>
+                  <span className="text-slate-300">{isBn ? "লক্ষ্যমাত্রা" : "Target Milestone"}</span>
                   <span className="font-bold text-white">{formatBDT(goalData.targetAmount)}</span>
                 </div>
                 <div className="flex justify-between text-xs">
-                  <span className="text-slate-300">Your Total Self-Savings</span>
+                  <span className="text-slate-300">{isBn ? "আপনার মোট জমাকৃত সঞ্চয়" : "Your Total Self-Savings"}</span>
                   <span className="font-bold text-slate-200">{formatBDT(goalData.totalSelfContribution)}</span>
                 </div>
                 <div className="flex justify-between text-xs pt-3 border-t border-white/10">
-                  <span className="text-slate-200 font-bold">Compounded Wealth Bonus</span>
+                  <span className="text-slate-200 font-bold">
+                    {isBn ? "চক্রবৃদ্ধি মুনাফা বোনাস" : "Compounded Wealth Bonus"}
+                  </span>
                   <span className="font-black text-emerald-400 text-sm">+{formatBDT(goalData.totalInterestEarned)}</span>
                 </div>
               </div>
@@ -671,10 +743,12 @@ function CalculatorContent() {
                   onClick={() => setIsApplyOpen(true)}
                   className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm rounded-xl shadow-lg transition-all"
                 >
-                  Start Kotipoti Scheme Now
+                  {isBn ? "এখনই কোটিপতি স্কিম শুরু করুন" : "Start Kotipoti Scheme Now"}
                 </button>
                 <p className="text-center text-[11px] text-slate-400">
-                  Auto-debit available through BEFTN with any scheduled bank in Bangladesh.
+                  {isBn
+                    ? "বাংলাদেশের যেকোনো তফসিলি ব্যাংক থেকে বিইএফটিএন-এর মাধ্যমে অটো-ডেবিট সুবিধা।"
+                    : "Auto-debit available through BEFTN with any scheduled bank in Bangladesh."}
                 </p>
               </div>
             </div>

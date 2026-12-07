@@ -161,7 +161,7 @@ export default function Header() {
                       <span>{getLocalizedLabel(item.label)}</span>
                       {item.badge && (
                         <span className="ml-1 text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">
-                          {item.badge}
+                          {lang === "bn" ? item.badgeBn || item.badge : item.badge}
                         </span>
                       )}
                       {hasChildren && (
@@ -177,7 +177,7 @@ export default function Header() {
                             <div key={idx} className="space-y-3">
                               <h4 className="text-[11px] font-bold uppercase tracking-wider text-nhfil-blue flex items-center space-x-2 pb-2 border-b border-slate-100">
                                 {getMenuIcon(item.label)}
-                                <span>{col.heading}</span>
+                                <span>{lang === "bn" ? col.headingBn || col.heading : col.heading}</span>
                               </h4>
                               <div className="space-y-1">
                                 {col.items.map((sub) => (
@@ -188,17 +188,17 @@ export default function Header() {
                                   >
                                     <div className="flex items-center justify-between">
                                       <span className="text-xs font-semibold text-slate-800 group-hover:text-nhfil-blue transition-colors">
-                                        {sub.label}
+                                        {lang === "bn" ? sub.labelBn || sub.label : sub.label}
                                       </span>
                                       {sub.badge && (
                                         <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-800 font-medium">
-                                          {sub.badge}
+                                          {lang === "bn" ? sub.badgeBn || sub.badge : sub.badge}
                                         </span>
                                       )}
                                     </div>
                                     {sub.description && (
                                       <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">
-                                        {sub.description}
+                                        {lang === "bn" ? sub.descriptionBn || sub.description : sub.description}
                                       </p>
                                     )}
                                   </Link>
@@ -314,7 +314,7 @@ export default function Header() {
                       {item.children?.map((group, gIdx) => (
                         <div key={gIdx} className="space-y-1.5">
                           <p className="text-[10px] font-bold uppercase tracking-wider text-nhfil-blue">
-                            {group.heading}
+                            {lang === "bn" ? group.headingBn || group.heading : group.heading}
                           </p>
                           {group.items.map((sub) => (
                             <Link
@@ -322,7 +322,7 @@ export default function Header() {
                               href={sub.href}
                               className="block text-xs text-slate-700 hover:text-nhfil-blue py-1"
                             >
-                              &bull; {sub.label}
+                              &bull; {lang === "bn" ? sub.labelBn || sub.label : sub.label}
                             </Link>
                           ))}
                         </div>

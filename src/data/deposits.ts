@@ -3,8 +3,12 @@ export interface DepositScheme {
   category: "fixed" | "scheme";
   categoryName: string;
   title: string;
+  categoryNameBn?: string;
+  titleBn?: string;
   tagline: string;
+  taglineBn?: string;
   description: string;
+  descriptionBn?: string;
   highlights: string[];
   indicativeReturnRate: number;
   minDepositBDT: number;
@@ -23,6 +27,10 @@ export const depositSchemes: DepositScheme[] = [
     category: "scheme",
     categoryName: "Scheme Deposits",
     title: "National Housing Kotipoti Scheme",
+    categoryNameBn: "সঞ্চয় স্কিমসমূহ",
+    titleBn: "ন্যাশনাল হাউজিং কোটিপতি স্কিম",
+    taglineBn: "সুশৃঙ্খল মাসিক সঞ্চয়ের মাধ্যমে ১.০০ কোটি টাকার নিশ্চিত আর্থিক তহবিল গড়ুন।",
+    descriptionBn: "সাশ্রয়ী মাসিক কিস্তিতে ৫ থেকে ২০ বছর মেয়াদে চক্রবৃদ্ধি মুনাফাসহ ১.০০ কোটি টাকার মালিক হওয়ার মর্যাদাপূর্ণ সঞ্চয় পরিকল্পনা।",
     tagline: "Build a corpus of BDT 1.00 Crore (10 Million) with disciplined monthly savings.",
     description: "Anyone can realize the milestone of becoming a Kotipoti by opening a Kotipoti Scheme with NHFIL. Under this prestigious wealth-creation program, you will be the owner of BDT 1.00 (one) Crore upon completion of your selected tenure through convenient, affordable monthly contributions.",
     highlights: [
@@ -61,6 +69,10 @@ export const depositSchemes: DepositScheme[] = [
     category: "scheme",
     categoryName: "Scheme Deposits",
     title: "Millionaire Scheme",
+    categoryNameBn: "সঞ্চয় স্কিমসমূহ",
+    titleBn: "মিলিয়নেয়ার স্কিম",
+    taglineBn: "নমনীয় মাসিক কিস্তিতে ১০ লক্ষ টাকা বা ততোধিক সঞ্চয় তহবিল গড়ুন।",
+    descriptionBn: "পেশাজীবী ও ব্যবসায়ীদের জন্য ৩ থেকে ১০ বছর মেয়াদে নিশ্চিত ১০ লক্ষ থেকে ৫০ লক্ষ টাকার তহবিল গঠনের নির্ভরযোগ্য স্কিম।",
     tagline: "Become a Millionaire (BDT 10 Lakhs+) with flexible monthly installments.",
     description: "NHFIL Millionaire Scheme is a dedicated wealth-generation product designed to help middle-class professionals, businesspersons, and youths amass BDT 10,00,000 (Ten Lakhs) or more after a set horizon through structured monthly savings.",
     highlights: [
@@ -92,6 +104,10 @@ export const depositSchemes: DepositScheme[] = [
     category: "scheme",
     categoryName: "Scheme Deposits",
     title: "Monthly Savings Scheme (MSS)",
+    categoryNameBn: "সঞ্চয় স্কিমসমূহ",
+    titleBn: "মাসিক সঞ্চয় স্কিম (এমএসএস)",
+    taglineBn: "পরিবারের ভবিষ্যৎ নিরাপত্তায় নিয়মিত মাসিক সঞ্চয়ের সহজ সমাধান।",
+    descriptionBn: "স্বল্প মাসিক কিস্তিতে দীর্ঘমেয়াদী সঞ্চয়ের অভ্যাস গড়ে তুলুন এবং মেয়াদ শেষে আকর্ষণীয় চক্রবৃদ্ধি মুনাফা লাভ করুন।",
     tagline: "A proven, reliable monthly savings plan for families and working professionals.",
     description: "NHFIL's classic Monthly Savings Scheme (MSS) caters to every household's aspiration to secure future commitments—such as children's university fees, wedding arrangements, or purchasing residential plots.",
     highlights: [
@@ -117,6 +133,10 @@ export const depositSchemes: DepositScheme[] = [
     category: "scheme",
     categoryName: "Scheme Deposits",
     title: "Housing Deposit Scheme",
+    categoryNameBn: "সঞ্চয় স্কিমসমূহ",
+    titleBn: "হাউজিং ডিপোজিট স্কিম",
+    taglineBn: "ডাউন-পেমেন্ট সঞ্চয় করুন এবং গৃহঋণে অগ্রাধিকার অনুমোদন পান।",
+    descriptionBn: "ভবিষ্যৎ ফ্ল্যাট বা বাড়ি ক্রয়ের ডাউন-পেমেন্ট জমানোর বিশেষ স্কিম, যার বিপরীতে সঞ্চিত অর্থের ৪ গুণ পর্যন্ত গৃহঋণে অগ্রাধিকার পাওয়া যায়।",
     tagline: "Save today, and unlock 4X Home Loan facility tomorrow from NHFIL.",
     description: "A dual-benefit product: accumulate your down-payment through steady monthly deposits, and earn an exclusive entitlement to borrow up to 4 (four) times your accumulated savings as a preferential Home Loan from NHFIL upon maturity.",
     highlights: [
@@ -143,6 +163,10 @@ export const depositSchemes: DepositScheme[] = [
     category: "scheme",
     categoryName: "Scheme Deposits",
     title: "Mohila Savings Scheme",
+    categoryNameBn: "সঞ্চয় স্কিমসমূহ",
+    titleBn: "মহিলা সঞ্চয় স্কিম",
+    taglineBn: "নারীদের আর্থিক স্বনির্ভরতার জন্য বিশেষ বোনাস মুনাফাভিত্তিক সঞ্চয়।",
+    descriptionBn: "দেশের সকল শ্রেণির নারীদের অর্থনৈতিক ক্ষমতায়ন ও ভবিষ্যৎ নিরাপত্তায় অতিরিক্ত মুনাফা সুবিধাযুক্ত মাসিক সঞ্চয় স্কিম।",
     tagline: "Tailored exclusively for female depositors ensuring superior yields.",
     description: "Designed exclusively for women depositors to maximize financial independence, economic resilience, and secure higher returns on personal savings, household funds, or female entrepreneurial proceeds.",
     highlights: [
@@ -168,6 +192,10 @@ export const depositSchemes: DepositScheme[] = [
     category: "scheme",
     categoryName: "Scheme Deposits",
     title: "Education Pension Scheme",
+    categoryNameBn: "সঞ্চয় স্কিমসমূহ",
+    titleBn: "শিক্ষা ও পেনশন স্কিম",
+    taglineBn: "সন্তানের উচ্চশিক্ষা ও নিশ্চিত অবসর জীবনের জন্য সুপরিকল্পিত তহবিল।",
+    descriptionBn: "সন্তানের বিশ্ববিদ্যালয় শিক্ষা বা অবসরোত্তর আর্থিক স্বাচ্ছন্দ্যের জন্য দীর্ঘমেয়াদী নিয়মিত সঞ্চয় পরিকল্পনা।",
     tagline: "Secure your child's higher education and medical/engineering milestones.",
     description: "For parents and guardians who wish to systematically save for their children's future university admission, overseas education, or professional coaching expenses with guaranteed payouts when needed.",
     highlights: [
@@ -194,6 +222,10 @@ export const depositSchemes: DepositScheme[] = [
     category: "fixed",
     categoryName: "Fixed Deposits",
     title: "Term Deposit Receipt (TDR)",
+    categoryNameBn: "মেয়াদী আমানত (টিডিআর)",
+    titleBn: "মেয়াদী আমানত রসিদ (টিডিআর)",
+    taglineBn: "উচ্চতর নিরাপত্তা ও নিশ্চিত মুনাফাসহ এককালীন মেয়াদী আমানত।",
+    descriptionBn: "৩ থেকে ৩৬ মাস মেয়াদে আপনার এককালীন মূলধনের সর্বোচ্চ নিরাপত্তা ও আকর্ষণীয় মুনাফা নিশ্চিতকারী ফিক্সড ডিপোজিট।",
     tagline: "Secure capital preservation with highest market yield and flexible maturity.",
     description: "NHFIL receives Fixed Term Deposits for tenures ranging from 3 months to 36 months, featuring automatic renewal options and top-tier credit rating security. Ideal for corporate liquidity, provident funds, and individual investors.",
     highlights: [
@@ -223,6 +255,10 @@ export const depositSchemes: DepositScheme[] = [
     category: "fixed",
     categoryName: "Fixed Deposits",
     title: "Periodical Income Scheme",
+    categoryNameBn: "মেয়াদী আমানত (টিডিআর)",
+    titleBn: "মেয়াদী আয় স্কিম",
+    taglineBn: "আপনার এককালীন আমানত থেকে প্রতি মাসে বা ত্রৈমাসিক নিয়মিত আয় পান।",
+    descriptionBn: "অবসরপ্রাপ্ত কর্মকর্তা ও নিয়মিত মাসিক নগদ প্রবাহ প্রত্যাশী আমানতকারীদের জন্য মাসিক বা ত্রৈমাসিক মুনাফা প্রদান স্কিম।",
     tagline: "Receive regular monthly, quarterly, or half-yearly income on your principal.",
     description: "A specialized fixed deposit program for retirees, pensioners, and wealth owners who require predictable regular cash flow on a monthly, quarterly, or semi-annual basis while keeping their principal deposit fully intact.",
     highlights: [
@@ -249,6 +285,10 @@ export const depositSchemes: DepositScheme[] = [
     category: "fixed",
     categoryName: "Fixed Deposits",
     title: "Senior Citizen Term Deposit",
+    categoryNameBn: "মেয়াদী আমানত (টিডিআর)",
+    titleBn: "সিনিয়র সিটিজেন মেয়াদী আমানত",
+    taglineBn: "৬০+ বছর বয়সী প্রবীণ নাগরিকদের জন্য বিশেষ বোনাস মুনাফা ও অগ্রাধিকার সেবা।",
+    descriptionBn: "সম্মানিত প্রবীণ নাগরিকদের আর্থিক নিরাপত্তা নিশ্চিত করতে অতিরিক্ত মুনাফার হার ও বিশেষায়িত শাখা সেবা।",
     tagline: "Exclusive higher returns and personalized care for elderly citizens.",
     description: "Designed in recognition of senior citizens aged 60 and above, offering an additional profit incentive, dedicated priority counter service at branches, and doorstep documentation support.",
     highlights: [
@@ -274,6 +314,10 @@ export const depositSchemes: DepositScheme[] = [
     category: "fixed",
     categoryName: "Fixed Deposits",
     title: "Money Multiplier Scheme",
+    categoryNameBn: "মেয়াদী আমানত (টিডিআর)",
+    titleBn: "মানি মাল্টিপ্লায়ার স্কিম",
+    taglineBn: "ঝুঁকিমুক্ত চক্রবৃদ্ধিতে নির্ধারিত মেয়াদে আপনার বিনিয়োগ দ্বিগুণ বা তিনগুণ করুন।",
+    descriptionBn: "এককালীন আমানতকে চক্রবৃদ্ধি মুনাফার মাধ্যমে নির্ধারিত সময়ান্তে দ্বিগুণ বা তিনগুণে রূপান্তর করার সুরক্ষিত স্কিম।",
     tagline: "Double or triple your investment within a certified compounding horizon.",
     description: "Under this compounding scheme, your deposited capital multiplies over a predetermined duration with guaranteed return certainty and zero management deductions.",
     highlights: [

@@ -19,11 +19,11 @@ export default function Footer() {
       id: "loans",
       title: strings.footer.colLoans,
       links: [
-        { label: "Flat Purchase Loan", href: "/loans/5" },
-        { label: "Self Construction", href: "/loans/11" },
-        { label: "NRB Home Financing", href: "/loans/13" },
-        { label: "SONIRVOR SME", href: "/loans/21" },
-        { label: "All 17 Loan Products", href: "/loans" },
+        { label: lang === "bn" ? "ফ্ল্যাট ক্রয় ঋণ" : "Flat Purchase Loan", href: "/loans/5" },
+        { label: lang === "bn" ? "স্ব-নির্মাণ ঋণ" : "Self Construction", href: "/loans/11" },
+        { label: lang === "bn" ? "প্রবাসী (এনআরবি) গৃহঋণ" : "NRB Home Financing", href: "/loans/13" },
+        { label: lang === "bn" ? "স্বনির্ভর এসএমই ঋণ" : "SONIRVOR SME", href: "/loans/21" },
+        { label: lang === "bn" ? "সকল ১৭টি ঋণ সুবিধা" : "All 17 Loan Products", href: "/loans" },
       ],
     },
     {
@@ -166,18 +166,18 @@ export default function Footer() {
           {officesOpen && (
             <div className="mt-4 pt-4 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-slate-400">
               <div>
-                <p className="font-bold text-white mb-1">Corporate Head Office</p>
-                <p>Concord Baksh Tower (7th floor), Plot 11-A, Road 48, Block CWN(A), Gulshan-2, Dhaka-1212</p>
-                <p className="text-nhfil-blue mt-1">Hotline: +88 09609 200555 &bull; info@nationalhousingbd.com</p>
+                <p className="font-bold text-white mb-1">{lang === "bn" ? "কর্পোরেট প্রধান কার্যালয়" : "Corporate Head Office"}</p>
+                <p>{lang === "bn" ? "কনকর্ড বখশ টাওয়ার (৮ম তলা), প্লট ১১-এ, রোড ৪৮, গুলশান-২, ঢাকা-১২১২" : "Concord Baksh Tower (7th floor), Plot 11-A, Road 48, Block CWN(A), Gulshan-2, Dhaka-1212"}</p>
+                <p className="text-nhfil-blue mt-1">{lang === "bn" ? "হটলাইন: +৮৮ ০৯৬০৯ ২০০৫৫৫" : "Hotline: +88 09609 200555"} &bull; info@nationalhousingbd.com</p>
               </div>
               <div>
-                <p className="font-bold text-white mb-1">Registered Head Office</p>
-                <p>National Plaza (7th &amp; 8th floor), 109 Bir Uttam C.R. Dutta Road, Dhaka-1205</p>
-                <p className="mt-1">Tel: +88 02 9670612-4</p>
+                <p className="font-bold text-white mb-1">{lang === "bn" ? "নিবন্ধিত প্রধান কার্যালয়" : "Registered Head Office"}</p>
+                <p>{lang === "bn" ? "ন্যাশনাল প্লাজা (৭ম ও ৮ম তলা), ১০৯ বীর উত্তম সি.আর. দত্ত রোড, ঢাকা-১২০৫" : "National Plaza (7th & 8th floor), 109 Bir Uttam C.R. Dutta Road, Dhaka-1205"}</p>
+                <p className="mt-1">{lang === "bn" ? "টেলিফোন: +৮৮ ০২ ৯৬৭০৬১২-৪" : "Tel: +88 02 9670612-4"}</p>
               </div>
               <div>
-                <p className="font-bold text-white mb-1">Nationwide Branches (9)</p>
-                <p>Dhaka (Principal, Gulshan, Motijheel), Chattogram, Gazipur, Bogura, Rangpur, Rajshahi, and Feni.</p>
+                <p className="font-bold text-white mb-1">{lang === "bn" ? "সারাদেশে ৯টি শাখা" : "Nationwide Branches (9)"}</p>
+                <p>{lang === "bn" ? "ঢাকা (প্রিন্সিপাল, গুলশান, মতিঝিল), চট্টগ্রাম, গাজীপুর, বগুড়া, রংপুর, রাজশাহী এবং ফেনী।" : "Dhaka (Principal, Gulshan, Motijheel), Chattogram, Gazipur, Bogura, Rangpur, Rajshahi, and Feni."}</p>
               </div>
             </div>
           )}

@@ -12,7 +12,7 @@ import { Home, PiggyBank, Moon, ArrowRight, CheckCircle2, ShieldCheck, Sparkles 
 type ProductTab = "loans" | "deposits" | "islamic";
 
 export default function ConsolidatedProducts() {
-  const { lang } = useLanguage();
+  const { lang, toBengaliNum } = useLanguage();
   const [activeTab, setActiveTab] = useState<ProductTab>("loans");
 
   const featuredLoans = loanProducts.filter((p) => ["5", "11", "13", "21"].includes(p.id));
@@ -24,19 +24,19 @@ export default function ConsolidatedProducts() {
       id: "loans",
       label: lang === "bn" ? "গৃহঋণ ও এসএমই" : "Loans & Financing",
       icon: <Home className="w-4 h-4" />,
-      count: "17",
+      count: lang === "bn" ? toBengaliNum(17) : "17",
     },
     {
       id: "deposits",
       label: lang === "bn" ? "আমানত ও সঞ্চয়" : "Deposit Schemes",
       icon: <PiggyBank className="w-4 h-4" />,
-      count: "10",
+      count: lang === "bn" ? toBengaliNum(10) : "10",
     },
     {
       id: "islamic",
       label: lang === "bn" ? "ইসলামিক ব্যাংকিং" : "Islamic / Shariah",
       icon: <Moon className="w-4 h-4" />,
-      count: "Shariah",
+      count: lang === "bn" ? "শরীয়াহ" : "Shariah",
     },
   ];
 
@@ -121,7 +121,7 @@ export default function ConsolidatedProducts() {
                       <div className="sm:col-span-5 relative min-h-[210px] overflow-hidden">
                         <SafeImage
                           src={loan.image}
-                          alt={loan.title}
+                          alt={lang === "bn" ? loan.titleBn || loan.title : loan.title}
                           fill
                           sizes="(max-width: 768px) 100vw, 30vw"
                           fallbackSrc="/assets/loan-flat-purchase.jpg"
@@ -133,29 +133,37 @@ export default function ConsolidatedProducts() {
                         <div>
                           <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-nhfil-blue/20 text-sky-300 text-[10px] font-bold uppercase tracking-wider mb-3">
                             <Sparkles className="w-3 h-3" />
-                            <span>Flagship · {loan.categoryName}</span>
+                            <span>
+                              {lang === "bn"
+                                ? `শীর্ষ ঋণ · ${loan.categoryNameBn || loan.categoryName}`
+                                : `Flagship · ${loan.categoryName}`}
+                            </span>
                           </span>
                           <h3 className="text-xl sm:text-2xl font-black font-heading text-white">
-                            {loan.title}
+                            {lang === "bn" ? loan.titleBn || loan.title : loan.title}
                           </h3>
                           <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed line-clamp-2">
-                            {loan.tagline}
+                            {lang === "bn" ? loan.taglineBn || loan.tagline : loan.tagline}
                           </p>
                           <div className="grid grid-cols-2 gap-4 mt-5 pt-4 border-t border-white/10">
                             <div>
                               <span className="text-[10px] uppercase tracking-wider text-slate-400 block">
-                                Max Financing
+                                {lang === "bn" ? "সর্বোচ্চ অর্থায়ন" : "Max Financing"}
                               </span>
                               <strong className="text-lg font-black text-sky-300 tabular-nums">
-                                Up to {loan.maxFinancingPercent}%
+                                {lang === "bn"
+                                  ? `${toBengaliNum(loan.maxFinancingPercent)}% পর্যন্ত`
+                                  : `Up to ${loan.maxFinancingPercent}%`}
                               </strong>
                             </div>
                             <div>
                               <span className="text-[10px] uppercase tracking-wider text-slate-400 block">
-                                Repayment Tenure
+                                {lang === "bn" ? "পরিশোধের মেয়াদ" : "Repayment Tenure"}
                               </span>
                               <strong className="text-lg font-black text-white tabular-nums">
-                                Up to {loan.maxTenureYears} yrs
+                                {lang === "bn"
+                                  ? `${toBengaliNum(loan.maxTenureYears)} বছর পর্যন্ত`
+                                  : `Up to ${loan.maxTenureYears} yrs`}
                               </strong>
                             </div>
                           </div>
@@ -165,7 +173,7 @@ export default function ConsolidatedProducts() {
                             href={`/loans/${loan.id}`}
                             className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-nhfil-blue hover:bg-sky-400 text-white text-xs font-bold uppercase tracking-wider transition-colors"
                           >
-                            <span>Explore Flagship Loan</span>
+                            <span>{lang === "bn" ? "শীর্ষ ঋণ বিস্তারিত দেখুন" : "Explore Flagship Loan"}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </Link>
                         </div>
@@ -183,7 +191,7 @@ export default function ConsolidatedProducts() {
                       <div className="relative w-full sm:w-32 h-36 sm:h-32 rounded-2xl overflow-hidden bg-slate-100 shrink-0">
                         <SafeImage
                           src={loan.image}
-                          alt={loan.title}
+                          alt={lang === "bn" ? loan.titleBn || loan.title : loan.title}
                           fill
                           sizes="(max-width: 768px) 100vw, 150px"
                           fallbackSrc="/assets/loan-flat-purchase.jpg"
@@ -192,13 +200,13 @@ export default function ConsolidatedProducts() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-nhfil-blue">
-                          {loan.categoryName}
+                          {lang === "bn" ? loan.categoryNameBn || loan.categoryName : loan.categoryName}
                         </span>
                         <h3 className="text-lg font-bold text-slate-900 font-heading mt-1 group-hover:text-nhfil-blue transition-colors">
-                          {loan.title}
+                          {lang === "bn" ? loan.titleBn || loan.title : loan.title}
                         </h3>
                         <p className="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                          {loan.tagline}
+                          {lang === "bn" ? loan.taglineBn || loan.tagline : loan.tagline}
                         </p>
                       </div>
                     </div>
@@ -207,18 +215,22 @@ export default function ConsolidatedProducts() {
                       <div className="flex items-center space-x-5 text-xs">
                         <div>
                           <span className="text-[10px] uppercase tracking-wider text-slate-400 block">
-                            Financing
+                            {lang === "bn" ? "অর্থায়ন" : "Financing"}
                           </span>
                           <strong className="text-slate-900 tabular-nums">
-                            Up to {loan.maxFinancingPercent}%
+                            {lang === "bn"
+                              ? `${toBengaliNum(loan.maxFinancingPercent)}% পর্যন্ত`
+                              : `Up to ${loan.maxFinancingPercent}%`}
                           </strong>
                         </div>
                         <div>
                           <span className="text-[10px] uppercase tracking-wider text-slate-400 block">
-                            Tenure
+                            {lang === "bn" ? "মেয়াদ" : "Tenure"}
                           </span>
                           <strong className="text-slate-900 tabular-nums">
-                            {loan.maxTenureYears} yrs
+                            {lang === "bn"
+                              ? `${toBengaliNum(loan.maxTenureYears)} বছর`
+                              : `${loan.maxTenureYears} yrs`}
                           </strong>
                         </div>
                       </div>
@@ -226,7 +238,7 @@ export default function ConsolidatedProducts() {
                         href={`/loans/${loan.id}`}
                         className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-slate-100 hover:bg-nhfil-navy hover:text-white text-xs font-bold text-slate-800 transition-colors"
                       >
-                        <span>Details</span>
+                        <span>{lang === "bn" ? "বিস্তারিত" : "Details"}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
@@ -269,7 +281,7 @@ export default function ConsolidatedProducts() {
                       <div className="sm:col-span-5 relative min-h-[210px] overflow-hidden">
                         <SafeImage
                           src={dep.image}
-                          alt={dep.title}
+                          alt={lang === "bn" ? dep.titleBn || dep.title : dep.title}
                           fill
                           sizes="(max-width: 768px) 100vw, 30vw"
                           fallbackSrc="/assets/dep-housing.jpg"
@@ -281,29 +293,35 @@ export default function ConsolidatedProducts() {
                         <div>
                           <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider mb-3">
                             <Sparkles className="w-3 h-3" />
-                            <span>Flagship · {dep.categoryName}</span>
+                            <span>
+                              {lang === "bn"
+                                ? `শীর্ষ স্কিম · ${dep.categoryNameBn || dep.categoryName}`
+                                : `Flagship · ${dep.categoryName}`}
+                            </span>
                           </span>
                           <h3 className="text-xl sm:text-2xl font-black font-heading text-white">
-                            {dep.title}
+                            {lang === "bn" ? dep.titleBn || dep.title : dep.title}
                           </h3>
                           <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed line-clamp-2">
-                            {dep.tagline}
+                            {lang === "bn" ? dep.taglineBn || dep.tagline : dep.tagline}
                           </p>
                           <div className="grid grid-cols-2 gap-4 mt-5 pt-4 border-t border-white/10">
                             <div>
                               <span className="text-[10px] uppercase tracking-wider text-slate-400 block">
-                                Indicative Yield
+                                {lang === "bn" ? "সম্ভাব্য মুনাফা" : "Indicative Yield"}
                               </span>
                               <strong className="text-lg font-black text-emerald-400 tabular-nums">
-                                {dep.indicativeReturnRate}% p.a.
+                                {lang === "bn"
+                                  ? `বার্ষিক ${toBengaliNum(dep.indicativeReturnRate)}%`
+                                  : `${dep.indicativeReturnRate}% p.a.`}
                               </strong>
                             </div>
                             <div>
                               <span className="text-[10px] uppercase tracking-wider text-slate-400 block">
-                                Min Monthly / Deposit
+                                {lang === "bn" ? "ন্যূনতম জমা / কিস্তি" : "Min Monthly / Deposit"}
                               </span>
                               <strong className="text-lg font-black text-white tabular-nums">
-                                ৳{dep.minDepositBDT.toLocaleString("en-IN")}
+                                ৳{lang === "bn" ? toBengaliNum(dep.minDepositBDT.toLocaleString("en-IN")) : dep.minDepositBDT.toLocaleString("en-IN")}
                               </strong>
                             </div>
                           </div>
@@ -313,7 +331,7 @@ export default function ConsolidatedProducts() {
                             href={`/deposits/${dep.id}`}
                             className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold uppercase tracking-wider transition-colors"
                           >
-                            <span>Explore Flagship Scheme</span>
+                            <span>{lang === "bn" ? "শীর্ষ স্কিম বিস্তারিত দেখুন" : "Explore Flagship Scheme"}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </Link>
                         </div>
@@ -331,7 +349,7 @@ export default function ConsolidatedProducts() {
                       <div className="relative w-full sm:w-32 h-36 sm:h-32 rounded-2xl overflow-hidden bg-slate-100 shrink-0">
                         <SafeImage
                           src={dep.image}
-                          alt={dep.title}
+                          alt={lang === "bn" ? dep.titleBn || dep.title : dep.title}
                           fill
                           sizes="(max-width: 768px) 100vw, 150px"
                           fallbackSrc="/assets/dep-housing.jpg"
@@ -340,13 +358,13 @@ export default function ConsolidatedProducts() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600">
-                          {dep.categoryName}
+                          {lang === "bn" ? dep.categoryNameBn || dep.categoryName : dep.categoryName}
                         </span>
                         <h3 className="text-lg font-bold text-slate-900 font-heading mt-1 group-hover:text-nhfil-blue transition-colors">
-                          {dep.title}
+                          {lang === "bn" ? dep.titleBn || dep.title : dep.title}
                         </h3>
                         <p className="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                          {dep.tagline}
+                          {lang === "bn" ? dep.taglineBn || dep.tagline : dep.tagline}
                         </p>
                       </div>
                     </div>
@@ -355,18 +373,20 @@ export default function ConsolidatedProducts() {
                       <div className="flex items-center space-x-5 text-xs">
                         <div>
                           <span className="text-[10px] uppercase tracking-wider text-slate-400 block">
-                            Indicative Yield
+                            {lang === "bn" ? "সম্ভাব্য মুনাফা" : "Indicative Yield"}
                           </span>
                           <strong className="text-emerald-700 tabular-nums">
-                            {dep.indicativeReturnRate}% p.a.
+                            {lang === "bn"
+                              ? `বার্ষিক ${toBengaliNum(dep.indicativeReturnRate)}%`
+                              : `${dep.indicativeReturnRate}% p.a.`}
                           </strong>
                         </div>
                         <div>
                           <span className="text-[10px] uppercase tracking-wider text-slate-400 block">
-                            Min Deposit
+                            {lang === "bn" ? "ন্যূনতম জমা" : "Min Deposit"}
                           </span>
                           <strong className="text-slate-900 tabular-nums">
-                            ৳{dep.minDepositBDT.toLocaleString("en-IN")}
+                            ৳{lang === "bn" ? toBengaliNum(dep.minDepositBDT.toLocaleString("en-IN")) : dep.minDepositBDT.toLocaleString("en-IN")}
                           </strong>
                         </div>
                       </div>
@@ -374,7 +394,7 @@ export default function ConsolidatedProducts() {
                         href={`/deposits/${dep.id}`}
                         className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-slate-100 hover:bg-nhfil-navy hover:text-white text-xs font-bold text-slate-800 transition-colors"
                       >
-                        <span>Details</span>
+                        <span>{lang === "bn" ? "বিস্তারিত" : "Details"}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
@@ -425,7 +445,7 @@ export default function ConsolidatedProducts() {
                               : "bg-emerald-50 text-nhfil-islamic-green"
                           }`}
                         >
-                          {item.categoryName}
+                          {lang === "bn" ? item.categoryNameBn || item.categoryName : item.categoryName}
                         </span>
                         <span
                           className={`text-[11px] font-semibold ${
@@ -440,27 +460,29 @@ export default function ConsolidatedProducts() {
                           isSpotlight ? "text-white" : "text-slate-900"
                         }`}
                       >
-                        {item.title}
+                        {lang === "bn" ? item.titleBn || item.title : item.title}
                       </h3>
                       <p
                         className={`text-xs sm:text-sm mt-2 leading-relaxed ${
                           isSpotlight ? "text-emerald-100/80" : "text-slate-600"
                         }`}
                       >
-                        {item.tagline}
+                        {lang === "bn" ? item.taglineBn || item.tagline : item.tagline}
                       </p>
                       <ul className="mt-4 space-y-2 pt-4 border-t border-emerald-500/20">
-                        {item.features.slice(0, 2).map((feat, fIdx) => (
-                          <li
-                            key={fIdx}
-                            className={`flex items-start space-x-2 text-xs ${
-                              isSpotlight ? "text-emerald-100/90" : "text-slate-600"
-                            }`}
-                          >
-                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
+                        {(lang === "bn" && item.featuresBn ? item.featuresBn : item.features)
+                          .slice(0, 2)
+                          .map((feat, fIdx) => (
+                            <li
+                              key={fIdx}
+                              className={`flex items-start space-x-2 text-xs ${
+                                isSpotlight ? "text-emerald-100/90" : "text-slate-600"
+                              }`}
+                            >
+                              <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                              <span>{feat}</span>
+                            </li>
+                          ))}
                       </ul>
                     </div>
                     <div className="mt-6">
@@ -472,7 +494,7 @@ export default function ConsolidatedProducts() {
                             : "bg-emerald-50 hover:bg-nhfil-islamic-green hover:text-white text-nhfil-islamic-green"
                         }`}
                       >
-                        <span>Explore Islamic Wing</span>
+                        <span>{lang === "bn" ? "ইসলামিক উইং দেখুন" : "Explore Islamic Wing"}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>

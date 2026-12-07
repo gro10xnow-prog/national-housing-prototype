@@ -17,16 +17,20 @@ import SafeImage from "@/components/ui/SafeImage";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function DepositsHubPage() {
-  const { lang } = useLanguage();
+  const { lang, toBengaliNum } = useLanguage();
+  const isBn = lang === "bn";
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   const filtered = depositSchemes.filter((scheme) => {
     const matchesCat = selectedCategory === "all" || scheme.category === selectedCategory;
+    const q = searchQuery.toLowerCase();
     const matchesQuery =
       searchQuery === "" ||
-      scheme.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      scheme.description.toLowerCase().includes(searchQuery.toLowerCase());
+      scheme.title.toLowerCase().includes(q) ||
+      scheme.description.toLowerCase().includes(q) ||
+      (scheme.titleBn && scheme.titleBn.toLowerCase().includes(q)) ||
+      (scheme.descriptionBn && scheme.descriptionBn.toLowerCase().includes(q));
     return matchesCat && matchesQuery;
   });
 
@@ -37,7 +41,7 @@ export default function DepositsHubPage() {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 text-amber-700 text-xs font-bold uppercase tracking-wider mb-3">
             <PiggyBank className="w-4 h-4" />
-            <span>Wealth & Savings Portfolio</span>
+            <span>{isBn ? "সম্পদ ও সঞ্চয় পোর্টফোলিও" : "Wealth & Savings Portfolio"}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading">
             {lang === "bn" ? "আমানত স্কিম ও মেয়াদী সঞ্চয়" : "Deposit Schemes & Term Investments"}
@@ -54,7 +58,7 @@ export default function DepositsHubPage() {
               <Search className="w-4 h-4 text-slate-400 absolute left-4 top-3.5" />
               <input
                 type="text"
-                placeholder="Search deposit scheme..."
+                placeholder={isBn ? "আমানত স্কিম খুঁজুন..." : "Search deposit scheme..."}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/50 shadow-sm"
@@ -63,9 +67,9 @@ export default function DepositsHubPage() {
 
             <div className="flex flex-wrap justify-center gap-2 pt-2">
               {[
-                { id: "all", label: "All Schemes (10)" },
-                { id: "scheme", label: "Monthly Schemes (6)" },
-                { id: "fixed", label: "Fixed Deposits - TDR (4)" },
+                { id: "all", label: isBn ? `সকল স্কিম (${toBengaliNum(10)})` : "All Schemes (10)" },
+                { id: "scheme", label: isBn ? `মাসিক সঞ্চয় স্কিম (${toBengaliNum(6)})` : "Monthly Schemes (6)" },
+                { id: "fixed", label: isBn ? `স্থায়ী আমানত - টিডিআর (${toBengaliNum(4)})` : "Fixed Deposits - TDR (4)" },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -98,7 +102,7 @@ export default function DepositsHubPage() {
                 <div className="relative h-48 w-full overflow-hidden bg-slate-100">
                   <SafeImage
                     src={scheme.image}
-                    alt={scheme.title}
+                    alt={isBn ? scheme.titleBn || scheme.title : scheme.title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -106,37 +110,53 @@ export default function DepositsHubPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
                   <div className="absolute top-3 left-3">
                     <span className="px-2.5 py-1 rounded-full bg-nhfil-navy/90 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider">
-                      {scheme.categoryName}
+                      {isBn ? scheme.categoryNameBn || scheme.categoryName : scheme.categoryName}
                     </span>
                   </div>
                   {scheme.id === "10" && (
                     <div className="absolute top-3 right-3">
                       <span className="px-2.5 py-1 rounded-full bg-amber-500 text-white text-[10px] font-bold">
-                        Flagship
+                        {isBn ? "শীর্ষ স্কিম" : "Flagship"}
                       </span>
                     </div>
                   )}
                   <div className="absolute bottom-3 left-3 right-3 text-white">
-                    <h3 className="text-lg font-bold font-heading drop-shadow-sm">{scheme.title}</h3>
+                    <h3 className="text-lg font-bold font-heading drop-shadow-sm">
+                      {isBn ? scheme.titleBn || scheme.title : scheme.title}
+                    </h3>
                   </div>
                 </div>
 
                 <div className="p-6">
                   <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-6">
-                    {scheme.description}
+                    {isBn ? scheme.descriptionBn || scheme.description : scheme.description}
                   </p>
 
                 <div className="space-y-3 p-4 rounded-2xl bg-slate-50 border border-slate-100 mb-6">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-500 font-medium">Indicative Return</span>
-                    <span className="font-bold text-emerald-600 text-sm">{scheme.indicativeReturnRate}% p.a.*</span>
+                    <span className="text-slate-500 font-medium">
+                      {isBn ? "সম্ভাব্য মুনাফা" : "Indicative Return"}
+                    </span>
+                    <span className="font-bold text-emerald-600 text-sm">
+                      {isBn
+                        ? `বার্ষিক ${toBengaliNum(scheme.indicativeReturnRate)}%*`
+                        : `${scheme.indicativeReturnRate}% p.a.*`}
+                    </span>
                   </div>
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-500 font-medium">Min. Deposit / Installment</span>
-                    <span className="font-bold text-slate-900">{formatBDT(scheme.minDepositBDT)}</span>
+                    <span className="text-slate-500 font-medium">
+                      {isBn ? "ন্যূনতম জমা / কিস্তি" : "Min. Deposit / Installment"}
+                    </span>
+                    <span className="font-bold text-slate-900">
+                      {isBn
+                        ? `৳${toBengaliNum(scheme.minDepositBDT.toLocaleString("en-IN"))}`
+                        : formatBDT(scheme.minDepositBDT)}
+                    </span>
                   </div>
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-500 font-medium">Tenure Horizons</span>
+                    <span className="text-slate-500 font-medium">
+                      {isBn ? "মেয়াদের বিকল্প" : "Tenure Horizons"}
+                    </span>
                     <span className="font-semibold text-slate-700">{scheme.tenureOptions.slice(0, 3).join(", ")}...</span>
                   </div>
                 </div>
@@ -157,7 +177,7 @@ export default function DepositsHubPage() {
                 href={`/deposits/${scheme.id}`}
                 className="text-xs font-bold text-slate-900 hover:text-nhfil-blue flex items-center space-x-1"
               >
-                <span>View Details</span>
+                <span>{isBn ? "বিস্তারিত দেখুন" : "View Details"}</span>
                 <ChevronRight className="w-3.5 h-3.5" />
               </Link>
 
@@ -169,7 +189,7 @@ export default function DepositsHubPage() {
                     : "bg-nhfil-blue hover:bg-nhfil-blue-600 text-white shadow-sm"
                 }`}
               >
-                Open Scheme
+                {isBn ? "স্কিম খুলুন" : "Open Scheme"}
               </Link>
             </div>
           </div>

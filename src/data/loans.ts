@@ -3,8 +3,12 @@ export interface LoanProduct {
   category: "home" | "term" | "sme";
   categoryName: string;
   title: string;
+  categoryNameBn?: string;
+  titleBn?: string;
   tagline: string;
+  taglineBn?: string;
   description: string;
+  descriptionBn?: string;
   highlights: string[];
   maxTenureYears: number;
   maxFinancingPercent: number;
@@ -27,6 +31,10 @@ export const loanProducts: LoanProduct[] = [
     category: "home",
     categoryName: "Home Mortgage Loans",
     title: "Flat Purchase Loan",
+    categoryNameBn: "গৃহঋণ সুবিধাসমূহ",
+    titleBn: "ফ্ল্যাট ক্রয় ঋণ",
+    taglineBn: "বাংলাদেশের প্রধান শহরগুলোতে আপনার কাঙ্ক্ষিত ফ্ল্যাট ক্রয়ের স্বপ্ন পূরণ করুন।",
+    descriptionBn: "ঢাকা, গাজীপুর, চট্টগ্রাম, ফেনী, রাজশাহী, বগুড়া ও রংপুরে আধুনিক ফ্ল্যাট বা অ্যাপার্টমেন্ট ক্রয়ের জন্য ২০ বছর পর্যন্ত নমনীয় মেয়াদ ও প্রতিযোগিতামূলক সুদে দীর্ঘমেয়াদী ঋণ সুবিধা।",
     tagline: "Realize your dream of owning your desired apartment in urban Bangladesh.",
     description: "NHFIL helps realize your dream of owning your desired Apartment. Flat Purchase Loan will support you to buy apartments in Dhaka, Gazipur, Chittagong, Feni, Rajshahi, Bogura, and Rangpur with flexible tenures and competitive profit rates.",
     highlights: [
@@ -76,6 +84,10 @@ export const loanProducts: LoanProduct[] = [
     category: "home",
     categoryName: "Home Mortgage Loans",
     title: "Self Construction Loan",
+    categoryNameBn: "গৃহঋণ সুবিধাসমূহ",
+    titleBn: "স্ব-নির্মাণ ঋণ",
+    taglineBn: "আপনার নিজস্ব জমিতে ধাপে ধাপে স্বপ্নের বাড়ি নির্মাণ করুন।",
+    descriptionBn: "নিজস্ব মালিকানাধীন জমিতে আধুনিক আবাসিক ভবন, বহুতল বাড়ি বা ডুপ্লেক্স নির্মাণের জন্য নির্মাণ অগ্রগতির সাথে সামঞ্জস্যপূর্ণ ধাপে ধাপে অর্থায়ন সুবিধা।",
     tagline: "Build your dream home on your freehold land at your own pace.",
     description: "NHFIL helps you build your dream house on your own land. Self Construction loan supports you to construct modern residential houses, multi-story buildings, or independent duplexes with phased disbursement matching your construction stages.",
     highlights: [
@@ -117,6 +129,10 @@ export const loanProducts: LoanProduct[] = [
     category: "home",
     categoryName: "Home Mortgage Loans",
     title: "Group Home Loan",
+    categoryNameBn: "গৃহঋণ সুবিধাসমূহ",
+    titleBn: "গ্রুপ হোম লোন",
+    taglineBn: "যৌথভাবে জমি ক্রয় ও বহুতল আবাসন প্রকল্প নির্মাণে সম্মিলিত অর্থায়ন।",
+    descriptionBn: "সহকর্মী, পরিবার বা আবাসন সমিতির সদস্যদের যৌথ মালিকানায় একসঙ্গে আধুনিক আবাসিক ভবন নির্মাণের জন্য বিশেষায়িত গৃহঋণ।",
     tagline: "Empowering groups, colleagues, and families to co-purchase and build.",
     description: "The price of land in Dhaka and major cities is challenging for individuals. NHFIL's Group Home Loan empowers groups of colleagues, professionals, or relatives to collectively acquire land and build customized apartment complexes together.",
     highlights: [
@@ -147,6 +163,10 @@ export const loanProducts: LoanProduct[] = [
     category: "home",
     categoryName: "Home Mortgage Loans",
     title: "NRB Home Financing Scheme",
+    categoryNameBn: "গৃহঋণ সুবিধাসমূহ",
+    titleBn: "প্রবাসী (এনআরবি) গৃহঋণ স্কিম",
+    taglineBn: "বিদেশে অবস্থান করেও বৈধ ব্যাংকিং চ্যানেলে স্বদেশে নিজের আবাসন গড়ুন।",
+    descriptionBn: "উত্তর আমেরিকা, ইউরোপ, মধ্যপ্রাচ্য ও এশিয়ায় কর্মরত প্রবাসী বাংলাদেশীদের জন্য স্বদেশে ফ্ল্যাট ক্রয় বা বাড়ি নির্মাণে বিশেষায়িত মর্টগেজ ঋণ।",
     tagline: "Dedicated mortgage financing for Non-Resident Bangladeshis worldwide.",
     description: "Designed exclusively for non-resident Bangladeshis working across North America, Europe, the Middle East, and Asia-Pacific. Secure an asset back home with transparent documentation, attorney handling, and remittance-based repayment.",
     highlights: [
@@ -186,6 +206,10 @@ export const loanProducts: LoanProduct[] = [
     category: "home",
     categoryName: "Home Mortgage Loans",
     title: "Renovation & Remodeling Loan",
+    categoryNameBn: "গৃহঋণ সুবিধাসমূহ",
+    titleBn: "বাড়ি সংস্কার ও সম্প্রসারণ ঋণ",
+    taglineBn: "বিদ্যমান বাড়ি আধুনিকায়ন, অভ্যন্তরীণ সংস্কার বা নতুন তলা সংযোজন করুন।",
+    descriptionBn: "আপনার বর্তমান আবাসিক ভবনের সংস্কার, কাঠামোগত উন্নয়ন অথবা অতিরিক্ত ফ্লোর নির্মাণের জন্য সহজ শর্তে গৃহঋণ।",
     tagline: "Upgrade, modernize, and furnish your existing home or apartment.",
     description: "NHFIL helps you decorate and modernize your existing residential home or apartment. Whether remodeling kitchens, upgrading interiors, replacing fixtures, or adding floor extensions, our Renovation Loan offers swift approval and easy terms.",
     highlights: [
@@ -216,6 +240,10 @@ export const loanProducts: LoanProduct[] = [
     category: "home",
     categoryName: "Home Mortgage Loans",
     title: "Housing Plot Purchase Loan",
+    categoryNameBn: "গৃহঋণ সুবিধাসমূহ",
+    titleBn: "আবাসিক প্লট ক্রয় ঋণ",
+    taglineBn: "রাজউক, সিডিএ বা অনুমোদিত হাউজিং প্রকল্পে নিষ্কণ্টক প্লট ক্রয় করুন।",
+    descriptionBn: "ভবিষ্যৎ বাড়ি নির্মাণের জন্য অনুমোদিত ও নিষ্কণ্টক আবাসিক জমি বা প্লট ক্রয়ের উদ্দেশ্যে বিশেষ অর্থায়ন।",
     tagline: "Secure residential land plots in approved city developer zones.",
     description: "Finance the purchase of demarcated residential plots in approved government or private housing projects across Dhaka, Chattogram, and major divisional cities.",
     highlights: [
@@ -240,6 +268,10 @@ export const loanProducts: LoanProduct[] = [
     category: "home",
     categoryName: "Home Mortgage Loans",
     title: "Commercial Space Purchase Loan",
+    categoryNameBn: "বাণিজ্যিক ও মেয়াদী অর্থায়ন",
+    titleBn: "বাণিজ্যিক স্পেস ক্রয় ঋণ",
+    taglineBn: "আপনার প্রতিষ্ঠানের নিজস্ব অফিস, চেম্বার বা শোরুম স্পেস ক্রয় করুন।",
+    descriptionBn: "চিকিৎসক, প্রকৌশলী, ব্যবসায়ী ও কর্পোরেট প্রতিষ্ঠানের জন্য আধুনিক বাণিজ্যিক ভবনে অফিস বা রিটেইল স্পেস ক্রয়ের ঋণ।",
     tagline: "Acquire offices, retail outlets, and commercial floors.",
     description: "Support for doctors, lawyers, chartered accountants, IT firms, and businesses to purchase dedicated commercial offices, chambers, and business spaces.",
     highlights: [
@@ -264,6 +296,10 @@ export const loanProducts: LoanProduct[] = [
     category: "home",
     categoryName: "Home Mortgage Loans",
     title: "Any Purpose Property Loan",
+    categoryNameBn: "বাণিজ্যিক ও মেয়াদী অর্থায়ন",
+    titleBn: "যেকোনো প্রয়োজনে সম্পত্তি ঋণ (ইকুইটি)",
+    taglineBn: "বিদ্যমান সম্পত্তির বিপরীতে উচ্চশিক্ষা, চিকিৎসা বা ব্যবসায়িক মূলধন সংগ্রহ করুন।",
+    descriptionBn: "আপনার বন্ধকমুক্ত ফ্ল্যাট বা জমির বিপরীতে তাৎক্ষণিক আর্থিক প্রয়োজন মেটাতে ইকুইটি রিলিজ মর্টগেজ ঋণ।",
     tagline: "Unlock liquidity from your existing property for any personal need.",
     description: "Leverage your built residential or commercial real estate equity to fund children's overseas education, medical needs, business expansion, or personal capital requirements.",
     highlights: [
@@ -288,6 +324,10 @@ export const loanProducts: LoanProduct[] = [
     category: "home",
     categoryName: "Home Mortgage Loans",
     title: "Real Estate Project Loan",
+    categoryNameBn: "বাণিজ্যিক ও মেয়াদী অর্থায়ন",
+    titleBn: "রিয়েল এস্টেট প্রকল্প ঋণ",
+    taglineBn: "সুনামধন্য আবাসন নির্মাতা প্রতিষ্ঠানের জন্য প্রকল্পভিত্তিক অর্থায়ন।",
+    descriptionBn: "অভিজ্ঞ ডেভেলপারদের আবাসিক ও বাণিজ্যিক বহুতল প্রকল্প নির্মাণে কাঠামোবদ্ধ প্রকল্প ঋণ সহায়তা।",
     tagline: "Syndicated and direct developer financing for residential projects.",
     description: "Structured project finance for reputable developers and construction entities to execute multi-unit residential apartment developments and modern communities.",
     highlights: [
@@ -314,6 +354,10 @@ export const loanProducts: LoanProduct[] = [
     category: "term",
     categoryName: "Term Loans",
     title: "Term Finance",
+    categoryNameBn: "মেয়াদী অর্থায়ন",
+    titleBn: "কর্পোরেট টার্ম ফাইন্যান্স",
+    taglineBn: "উৎপাদন ও সেবা খাতের সম্প্রসারণে মধ্য ও দীর্ঘমেয়াদী মূলধন।",
+    descriptionBn: "প্রতিষ্ঠিত কর্পোরেট ও বাণিজ্যিক প্রতিষ্ঠানের ব্যবসা সম্প্রসারণ, যন্ত্রপাতি আধুনিকায়ন ও অবকাঠামো উন্নয়নে টার্ম লোন।",
     tagline: "Long-term and medium-term liquidity for enterprise capital expansion.",
     description: "Medium to long-term funding solutions designed for corporate clients to facilitate capacity expansion, factory setup, infrastructure modernization, and operational growth.",
     highlights: [
@@ -338,6 +382,10 @@ export const loanProducts: LoanProduct[] = [
     category: "term",
     categoryName: "Term Loans",
     title: "Lease Finance",
+    categoryNameBn: "মেয়াদী অর্থায়ন",
+    titleBn: "লিজ ফাইন্যান্স",
+    taglineBn: "কারখানার মূলধনী যন্ত্রপাতি ও বাণিজ্যিক পরিবহন সংগ্রহে সহজ লিজ।",
+    descriptionBn: "নগদ মূলধন অক্ষুণ্ণ রেখে শিল্প কারখানার মেশিনারিজ, জেনারেটর, মেডিকেল যন্ত্রপাতি ও বাণিজ্যিক যানবাহন সংগ্রহে লিজ অর্থায়ন।",
     tagline: "Procure capital machinery, industrial equipment, and commercial vehicles.",
     description: "Lease finance facility offered to corporate and SME clients to procure capital machinery, factory equipment, industrial generators, medical diagnostic equipment, buses, and commercial transport without depleting working capital.",
     highlights: [
@@ -365,6 +413,10 @@ export const loanProducts: LoanProduct[] = [
     category: "sme",
     categoryName: "SME Finance",
     title: "SONIRVOR (Small Business Loan)",
+    categoryNameBn: "এসএমই অর্থায়ন",
+    titleBn: "স্বনির্ভর (ক্ষুদ্র ব্যবসা ঋণ)",
+    taglineBn: "খুচরা ও পাইকারি ক্ষুদ্র ব্যবসায়ীদের চলতি মূলধন ও সম্প্রসারণ সহায়তা।",
+    descriptionBn: "দোকান, ডিস্ট্রিবিউশন ও স্থানীয় সেবা খাতের ক্ষুদ্র উদ্যোক্তাদের ব্যবসার পরিধি বাড়াতে দ্রুত ও সহজ শর্তে এসএমই ঋণ।",
     tagline: "Fueling the growth of thriving local entrepreneurs and retailers.",
     description: "Tailored for small enterprises to expand inventory, upgrade workshop machinery, or bridge seasonal working capital gaps with hassle-free collateral requirements.",
     highlights: [
@@ -390,6 +442,10 @@ export const loanProducts: LoanProduct[] = [
     category: "sme",
     categoryName: "SME Finance",
     title: "SONIRVOR NARI (Women Entrepreneurs)",
+    categoryNameBn: "এসএমই অর্থায়ন",
+    titleBn: "স্বনির্ভর নারী (নারী উদ্যোক্তা ঋণ)",
+    taglineBn: "নারী উদ্যোক্তাদের জন্য বাংলাদেশ ব্যাংক পুনঃঅর্থায়ন সুবিধায় রিয়াতি সুদে ঋণ।",
+    descriptionBn: "নারী পরিচালিত ক্ষুদ্র ও মাঝারি ব্যবসা, বুটিক ও সেবা উদ্যোগের ক্ষমতায়নে মাত্র ৭.০% রিয়াতি সুদে বিশেষ এসএমই ঋণ।",
     tagline: "Concessional financing empowering women-led ventures and startups.",
     description: "Dedicated financing initiative providing subsidized interest rates and advisory support for women entrepreneurs heading trading, boutique, service, catering, and tech enterprises.",
     highlights: [
@@ -415,6 +471,10 @@ export const loanProducts: LoanProduct[] = [
     category: "sme",
     categoryName: "SME Finance",
     title: "JAGARON (Medium Enterprise Loan)",
+    categoryNameBn: "এসএমই অর্থায়ন",
+    titleBn: "জাগরণ (মাঝারি শিল্প ঋণ)",
+    taglineBn: "উৎপাদনমুখী মাঝারি শিল্প ও কারখানা সম্প্রসারণের প্রবৃদ্ধি মূলধন।",
+    descriptionBn: "মাঝারি আকারের শিল্প ও ম্যানুফ্যাকচারিং প্রতিষ্ঠানের উৎপাদন সক্ষমতা বৃদ্ধি ও রপ্তানি প্রস্তুতির জন্য অর্থায়ন।",
     tagline: "Catalyzing expansion for manufacturing and technology enterprises.",
     description: "Comprehensive medium-enterprise financing package assisting manufacturing plants, packaging units, and IT service providers to expand footprint and meet larger contracts.",
     highlights: [
@@ -439,6 +499,10 @@ export const loanProducts: LoanProduct[] = [
     category: "sme",
     categoryName: "SME Finance",
     title: "KRISTI (Cottage & Artisan Scheme)",
+    categoryNameBn: "এসএমই অর্থায়ন",
+    titleBn: "কৃষ্টি (কুটির ও হস্তশিল্প ঋণ)",
+    taglineBn: "জামদানি, মৃৎশিল্প ও ঐতিহ্যবাহী কারুশিল্পীদের জন্য বিশেষ ক্ষুদ্র ঋণ।",
+    descriptionBn: "দেশের ঐতিহ্যবাহী কারুশিল্প, তাঁত ও হস্তশিল্প উদ্যোক্তাদের কাঁচামাল সংগ্রহ ও বাজারজাতকরণে সহজ শর্তে অর্থায়ন।",
     tagline: "Preserving heritage and supporting cottage handloom and handicraft sectors.",
     description: "Micro-SME financing crafted for traditional artisans, pottery, handloom, jute goods producers, and cottage craftsmen throughout Bangladesh.",
     highlights: [
@@ -463,6 +527,10 @@ export const loanProducts: LoanProduct[] = [
     category: "sme",
     categoryName: "SME Finance",
     title: "SME for Agro Processing Industries",
+    categoryNameBn: "এসএমই অর্থায়ন",
+    titleBn: "কৃষি প্রক্রিয়াজাতকরণ শিল্প ঋণ",
+    taglineBn: "খাদ্য প্রক্রিয়াকরণ, হিমাগার ও কৃষিভিত্তিক মূল্য শৃঙ্খল শক্তিশালীকরণ।",
+    descriptionBn: "আধুনিক খাদ্য প্রক্রিয়াকরণ, কোল্ড স্টোরেজ, ডেইরি, পোল্ট্রি ও কৃষি যন্ত্রপাতি খাতের শিল্পে বিশেষ সুবিধাপ্রাপ্ত এসএমই ঋণ।",
     tagline: "Strengthening food security and agribusiness value chains.",
     description: "Financing modern food processing, cold storage, dairy, poultry, flour mills, seed packaging, and agricultural automation facilities across rural and peri-urban hubs.",
     highlights: [
@@ -487,6 +555,10 @@ export const loanProducts: LoanProduct[] = [
     category: "sme",
     categoryName: "SME Finance",
     title: "Loan under JICA Fund",
+    categoryNameBn: "এসএমই অর্থায়ন",
+    titleBn: "জাইকা (JICA) তহবিল ঋণ সুবিধা",
+    taglineBn: "কারখানার নিরাপত্তা, পরিবেশবান্ধব প্রযুক্তি ও আধুনিকায়নে স্বল্পসুদে দীর্ঘমেয়াদী ঋণ।",
+    descriptionBn: "জাপান আন্তর্জাতিক সহযোগিতা সংস্থার (JICA) পুনঃঅর্থায়ন স্কিমের আওতায় শিল্প খাতের উন্নয়ন ও কমপ্লায়েন্সে স্বল্পসুদে ঋণ।",
     tagline: "Low-cost concessionary funding under the Japan International Cooperation Agency.",
     description: "Specialized financial facility channeled through JICA funds to enhance environmental standards, energy efficiency, factory workplace safety, and building retrofitting in the manufacturing sector.",
     highlights: [

@@ -1,9 +1,13 @@
 export interface Branch {
   id: string;
   name: string;
+  nameBn: string;
   city: "Dhaka" | "Chattogram" | "Bogura" | "Rangpur" | "Gazipur" | "Rajshahi" | "Feni";
+  cityBn: string;
   type: "Head Office" | "Branch";
+  typeBn: string;
   address: string;
+  addressBn: string;
   phone: string;
   mobile?: string;
   email: string;
@@ -20,9 +24,13 @@ export const branches: Branch[] = [
   {
     id: "corp-head-office",
     name: "Corporate Head Office",
+    nameBn: "কর্পোরেট প্রধান কার্যালয়",
     city: "Dhaka",
+    cityBn: "ঢাকা",
     type: "Head Office",
+    typeBn: "প্রধান কার্যালয়",
     address: "Concord Baksh Tower (7th floor), Plot: 11-A, Road No.- 48, Block- CWN (A), Gulshan- 2, Dhaka- 1212",
+    addressBn: "কনকর্ড বখশ টাওয়ার (৮ম তলা), প্লট ১১-এ, রোড ৪৮, ব্লক সিডব্লিউএন (এ), গুলশান-২, ঢাকা-১২১২",
     phone: "+88 09609 200555, +88 02 222283838",
     email: "info@nationalhousingbd.com",
     mapUrl: "https://maps.google.com/?q=Concord+Baksh+Tower+Gulshan+2+Dhaka",
@@ -30,9 +38,13 @@ export const branches: Branch[] = [
   {
     id: "reg-head-office",
     name: "Registered Head Office & Investors Relations",
+    nameBn: "নিবন্ধিত প্রধান কার্যালয় ও বিনিয়োগকারী সম্পর্ক",
     city: "Dhaka",
+    cityBn: "ঢাকা",
     type: "Head Office",
+    typeBn: "প্রধান কার্যালয়",
     address: "National Plaza (7th & 8th floor), 109 Bir Uttam C.R. Dutta Road, Dhaka-1205",
+    addressBn: "ন্যাশনাল প্লাজা (৭ম ও ৮ম তলা), ১০৯ বীর উত্তম সি.আর. দত্ত রোড, ঢাকা-১২০৫",
     phone: "+88 02 9670612-4, +88 02 9677181-2",
     fax: "+88 02 9671016",
     email: "share@nationalhousingbd.com",
@@ -41,9 +53,13 @@ export const branches: Branch[] = [
   {
     id: "principal-branch",
     name: "Principal Branch (Dhaka)",
+    nameBn: "প্রিন্সিপাল শাখা (ঢাকা)",
     city: "Dhaka",
+    cityBn: "ঢাকা",
     type: "Branch",
+    typeBn: "শাখা",
     address: "National Plaza (8th floor), 109 Bir Uttam C.R. Dutta Road, Dhaka-1205",
+    addressBn: "ন্যাশনাল প্লাজা (৯ম তলা), ১০৯ বীর উত্তম সি.আর. দত্ত রোড, ঢাকা-১২০৫",
     phone: "+88 02 9670612-4, +88 02 9677181-2",
     fax: "+88 02 9671016",
     email: "principal@nationalhousingbd.com",
@@ -57,9 +73,13 @@ export const branches: Branch[] = [
   {
     id: "gulshan-branch",
     name: "Gulshan Branch",
+    nameBn: "গুলশান শাখা",
     city: "Dhaka",
+    cityBn: "ঢাকা",
     type: "Branch",
+    typeBn: "শাখা",
     address: "Bashati Avenue (4th Floor), Plot# 10, Road# 53, Gulshan- 2, Dhaka- 1212",
+    addressBn: "বসতি অ্যাভিনিউ (৫ম তলা), প্লট ১০, রোড ৫৩, গুলশান-২, ঢাকা-১২১২",
     phone: "+88 09609 200556",
     email: "gulshan@nationalhousingbd.com",
     headName: "Mr. Md. Mahbubur Rahman",
@@ -71,9 +91,13 @@ export const branches: Branch[] = [
   {
     id: "motijheel-branch",
     name: "Motijheel Branch",
+    nameBn: "মতিঝিল শাখা",
     city: "Dhaka",
+    cityBn: "ঢাকা",
     type: "Branch",
+    typeBn: "শাখা",
     address: "Fazlur Rahman Centre (2nd floor), 72 Dilkusha C/A, Dhaka-1000 (Near Bangabhaban)",
+    addressBn: "ফজলুর রহমান সেন্টার (৩য় তলা), ৭২ দিলকুশা বা/এ, ঢাকা-১০০০ (বঙ্গভবনের নিকটবর্তী)",
     phone: "+88 02 9567103, +88 02 9550071",
     fax: "+88 02 9565493",
     email: "motijheel@nationalhousingbd.com",
@@ -86,9 +110,13 @@ export const branches: Branch[] = [
   {
     id: "chattogram-branch",
     name: "Chattogram Branch",
+    nameBn: "চট্টগ্রাম শাখা",
     city: "Chattogram",
+    cityBn: "চট্টগ্রাম",
     type: "Branch",
+    typeBn: "শাখা",
     address: "Aziz Court (11th floor), 88-90 Agrabad C/A, Chattogram-4100",
+    addressBn: "আজিজ কোর্ট (১২তম তলা), ৮৮-৯০ আগ্রাবাদ বা/এ, চট্টগ্রাম-৪১০০",
     phone: "+88 023 33313803",
     fax: "+88 023 33313804",
     email: "chittagong@nationalhousingbd.com",
@@ -101,9 +129,13 @@ export const branches: Branch[] = [
   {
     id: "gazipur-branch",
     name: "Gazipur Branch",
+    nameBn: "গাজীপুর শাখা",
     city: "Gazipur",
+    cityBn: "গাজীপুর",
     type: "Branch",
+    typeBn: "শাখা",
     address: "M.A.S Square (6th Floor), Chandona Chowrasta, Gazipur",
+    addressBn: "এম.এ.এস স্কয়ার (৭ম তলা), চান্দনা চৌরাস্তা, গাজীপুর",
     phone: "+88 02 49263466",
     mobile: "+88 01816 448912",
     email: "gazipur@nationalhousingbd.com",
@@ -116,9 +148,13 @@ export const branches: Branch[] = [
   {
     id: "bogura-branch",
     name: "Bogura Branch",
+    nameBn: "বগুড়া শাখা",
     city: "Bogura",
+    cityBn: "বগুড়া",
     type: "Branch",
+    typeBn: "শাখা",
     address: "Jamil Shopping Centre (3rd floor), Borogola, Rangpur Road, Bogura-5800",
+    addressBn: "জামিল শপিং সেন্টার (৪র্থ তলা), বড়গোলা, রংপুর রোড, বগুড়া-৫৮০০",
     phone: "+88 051 62696",
     email: "bogra@nationalhousingbd.com",
     headName: "A.B.M. Qamrul Hasan",
@@ -130,9 +166,13 @@ export const branches: Branch[] = [
   {
     id: "rangpur-branch",
     name: "Rangpur Branch",
+    nameBn: "রংপুর শাখা",
     city: "Rangpur",
+    cityBn: "রংপুর",
     type: "Branch",
+    typeBn: "শাখা",
     address: "Nirala Complex (3rd Floor), House No. 18, Paira Chattor, Rangpur Sadar, Rangpur",
+    addressBn: "নিরালা কমপ্লেক্স (৪র্থ তলা), বাড়ি নং ১৮, পায়রা চত্বর, রংপুর সদর, রংপুর",
     phone: "+88 025 89964412, +88 025 89967887",
     mobile: "+88 01712 840808",
     email: "rangpur@nationalhousingbd.com",
@@ -145,9 +185,13 @@ export const branches: Branch[] = [
   {
     id: "rajshahi-branch",
     name: "Rajshahi Branch",
+    nameBn: "রাজশাহী শাখা",
     city: "Rajshahi",
+    cityBn: "রাজশাহী",
     type: "Branch",
+    typeBn: "শাখা",
     address: "House No: 37 (2nd floor), Ghoramara, Boaliapara, Rani Bazar, Boalia, Rajshahi",
+    addressBn: "বাড়ি নং ৩৭ (৩য় তলা), ঘোড়ামারা, বোয়ালিয়াপাড়া, রানী বাজার, বোয়ালিয়া, রাজশাহী",
     phone: "+88 01730 172307",
     email: "rajshahi@nationalhousingbd.com",
     headName: "Md. Ilious Zaved",
@@ -159,9 +203,13 @@ export const branches: Branch[] = [
   {
     id: "feni-branch",
     name: "Feni Branch",
+    nameBn: "ফেনী শাখা",
     city: "Feni",
+    cityBn: "ফেনী",
     type: "Branch",
+    typeBn: "শাখা",
     address: "Kazi Plaza (3rd floor), 107 S.S.K Road, Feni Sadar, Feni",
+    addressBn: "কাজী প্লাজা (৪র্থ তলা), ১০৭ এস.এস.কে রোড, ফেনী সদর, ফেনী",
     phone: "+88 01713 279582",
     email: "feni@nationalhousingbd.com",
     mapUrl: "https://goo.gl/maps/QmRyvDDbEq8xLBXb8",

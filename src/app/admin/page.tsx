@@ -140,7 +140,77 @@ const DEFAULT_AUDIT: AuditEntry[] = [
 ];
 
 export default function AdminConsolePage() {
-  const { lang } = useLanguage();
+  const { lang, setLang } = useLanguage();
+
+  const roleLabel = (r: RoleMode) => {
+    if (lang !== "bn") return r;
+    return r === "Maker (Operations)"
+      ? "মেকার (অপারেশনস)"
+      : "চেকার (কমপ্লায়েন্স)";
+  };
+
+  const sectionLabel = (s: ApprovalItem["section"]) => {
+    if (lang !== "bn") return s;
+    switch (s) {
+      case "Interest Rates":
+        return "সুদের হার";
+      case "Notice Board":
+        return "নোটিশ বোর্ড";
+      case "Hero Banners":
+        return "হিরো ব্যানার";
+      case "Branch Directory":
+        return "শাখা তালিকা";
+    }
+  };
+
+  const approvalStatusLabel = (st: ApprovalItem["status"]) => {
+    if (lang !== "bn") return st;
+    switch (st) {
+      case "Pending":
+        return "অপেক্ষমাণ";
+      case "Approved":
+        return "অনুমোদিত";
+      case "Rejected":
+        return "প্রত্যাখ্যাত";
+    }
+  };
+
+  const langTogglePill = (dark = false) => (
+    <div
+      className={`flex items-center rounded-full p-0.5 border text-[10px] font-bold ${
+        dark
+          ? "bg-white/5 border-white/15"
+          : "bg-slate-100 border-slate-200"
+      }`}
+    >
+      <button
+        type="button"
+        onClick={() => setLang("en")}
+        className={`px-2 py-0.5 rounded-full transition-colors ${
+          lang === "en"
+            ? "bg-[#009fe1] text-white"
+            : dark
+            ? "text-slate-300 hover:text-white"
+            : "text-slate-600 hover:text-slate-900"
+        }`}
+      >
+        EN
+      </button>
+      <button
+        type="button"
+        onClick={() => setLang("bn")}
+        className={`px-2 py-0.5 rounded-full transition-colors ${
+          lang === "bn"
+            ? "bg-[#009fe1] text-white"
+            : dark
+            ? "text-slate-300 hover:text-white"
+            : "text-slate-600 hover:text-slate-900"
+        }`}
+      >
+        বাংলা
+      </button>
+    </div>
+  );
 
   // Auth Gate State
   const [session, setSession] = useState<OfficerSession | null>(null);
@@ -388,7 +458,7 @@ export default function AdminConsolePage() {
   if (!authReady) {
     return (
       <div className="min-h-screen bg-[#0B1220] flex items-center justify-center text-slate-400 text-sm">
-        Verifying Staff Session...
+        {lang === "bn" ? "স্টাফ সেশন যাচাই করা হচ্ছে..." : "Verifying Staff Session..."}
       </div>
     );
   }
@@ -397,27 +467,36 @@ export default function AdminConsolePage() {
     return (
       <div className="min-h-screen bg-[#0B1220] text-white flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md bg-[#111A2E] border border-white/10 rounded-3xl p-8 shadow-2xl space-y-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center space-x-3">
               <div className="p-1.5 bg-white/95 rounded-xl shrink-0">
                 <img src="/assets/nhf-logo-full.png" alt="NHFIL" className="h-7 w-auto object-contain" />
               </div>
               <div>
-                <p className="text-sm font-black tracking-tight">NHFIL Staff Portal</p>
+                <p className="text-sm font-black tracking-tight">
+                  {lang === "bn" ? "এনএইচএফআইএল স্টাফ পোর্টাল" : "NHFIL Staff Portal"}
+                </p>
                 <p className="text-[11px] text-sky-400 font-semibold uppercase tracking-wider">
-                  Internal NBFI Operations
+                  {lang === "bn" ? "অভ্যন্তরীণ এনবিএফআই অপারেশনস" : "Internal NBFI Operations"}
                 </p>
               </div>
             </div>
-            <span className="p-2 rounded-full bg-white/5 text-sky-400">
-              <Lock className="w-4 h-4" />
-            </span>
+            <div className="flex items-center space-x-2">
+              {langTogglePill(true)}
+              <span className="p-2 rounded-full bg-white/5 text-sky-400">
+                <Lock className="w-4 h-4" />
+              </span>
+            </div>
           </div>
 
           <div className="space-y-1">
-            <h1 className="text-2xl font-black font-heading">Staff Sign-In Required</h1>
+            <h1 className="text-2xl font-black font-heading">
+              {lang === "bn" ? "স্টাফ সাইন-ইন প্রয়োজন" : "Staff Sign-In Required"}
+            </h1>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Dual-control authentication required for rate schedules, circulars, and Maker–Checker compliance approvals.
+              {lang === "bn"
+                ? "সুদের হার, সার্কুলার এবং মেকার-চেকার কমপ্লায়েন্স অনুমোদনের জন্য দ্বৈত-নিয়ন্ত্রণ প্রমাণীকরণ প্রয়োজন।"
+                : "Dual-control authentication required for rate schedules, circulars, and Maker–Checker compliance approvals."}
             </p>
           </div>
 
@@ -430,7 +509,7 @@ export default function AdminConsolePage() {
           >
             <div className="space-y-2">
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                Select Officer Role
+                {lang === "bn" ? "অফিসার ভূমিকা নির্বাচন করুন" : "Select Officer Role"}
               </label>
               <div className="grid grid-cols-1 gap-2">
                 {(["Maker (Operations)", "Checker (Compliance)"] as RoleMode[]).map((r) => (
@@ -445,7 +524,7 @@ export default function AdminConsolePage() {
                     }`}
                   >
                     <div>
-                      <p className="font-bold">{r}</p>
+                      <p className="font-bold">{roleLabel(r)}</p>
                       <p className="text-[11px] text-slate-400">
                         {OFFICERS[r].officerName} · {OFFICERS[r].employeeId}
                       </p>
@@ -458,7 +537,7 @@ export default function AdminConsolePage() {
 
             <div className="space-y-1.5">
               <label htmlFor="staffPasscode" className="block text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                Staff Passcode
+                {lang === "bn" ? "স্টাফ পাসকোড" : "Staff Passcode"}
               </label>
               <div className="relative">
                 <KeyRound className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -467,7 +546,7 @@ export default function AdminConsolePage() {
                   type="password"
                   value={passcode}
                   onChange={(e) => setPasscode(e.target.value)}
-                  placeholder="Enter NHFL-2026"
+                  placeholder={lang === "bn" ? "NHFL-2026 লিখুন" : "Enter NHFL-2026"}
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0B1220] border border-white/15 text-sm text-white focus:outline-none focus:border-[#009fe1]"
                 />
               </div>
@@ -478,7 +557,7 @@ export default function AdminConsolePage() {
               type="submit"
               className="w-full py-3 rounded-full bg-[#009fe1] hover:bg-sky-400 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-lg"
             >
-              Authenticate &amp; Open Console
+              {lang === "bn" ? "যাচাই করুন ও কনসোল খুলুন" : "Authenticate & Open Console"}
             </button>
           </form>
 
@@ -491,11 +570,11 @@ export default function AdminConsolePage() {
               }}
               className="text-sky-400 hover:underline font-semibold"
             >
-              Demo Sign-In ({DEMO_PASSCODE})
+              {lang === "bn" ? `ডেমো সাইন-ইন (${DEMO_PASSCODE})` : `Demo Sign-In (${DEMO_PASSCODE})`}
             </button>
             <Link href="/" className="text-slate-400 hover:text-white inline-flex items-center space-x-1">
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Public Portal</span>
+              <span>{lang === "bn" ? "পাবলিক পোর্টাল" : "Public Portal"}</span>
             </Link>
           </div>
         </div>
@@ -504,12 +583,12 @@ export default function AdminConsolePage() {
   }
 
   const navItems: { id: AdminTab; label: string; icon: React.ReactNode }[] = [
-    { id: "overview", label: "Overview", icon: <LayoutDashboard className="w-4 h-4" /> },
-    { id: "rates", label: "Rate Schedules", icon: <Percent className="w-4 h-4" /> },
-    { id: "notices", label: "Notice Circulars", icon: <Bell className="w-4 h-4" /> },
-    { id: "banners", label: "Banners & Branches", icon: <Megaphone className="w-4 h-4" /> },
-    { id: "queue", label: `Maker–Checker (${pendingCount})`, icon: <ClipboardCheck className="w-4 h-4" /> },
-    { id: "audit", label: "BB Audit Log", icon: <Clock className="w-4 h-4" /> },
+    { id: "overview", label: lang === "bn" ? "সারসংক্ষেপ" : "Overview", icon: <LayoutDashboard className="w-4 h-4" /> },
+    { id: "rates", label: lang === "bn" ? "সুদের হার তালিকা" : "Rate Schedules", icon: <Percent className="w-4 h-4" /> },
+    { id: "notices", label: lang === "bn" ? "নোটিশ সার্কুলার" : "Notice Circulars", icon: <Bell className="w-4 h-4" /> },
+    { id: "banners", label: lang === "bn" ? "ব্যানার ও শাখাসমূহ" : "Banners & Branches", icon: <Megaphone className="w-4 h-4" /> },
+    { id: "queue", label: lang === "bn" ? `মেকার–চেকার (${pendingCount})` : `Maker–Checker (${pendingCount})`, icon: <ClipboardCheck className="w-4 h-4" /> },
+    { id: "audit", label: lang === "bn" ? "বিবি অডিট লগ" : "BB Audit Log", icon: <Clock className="w-4 h-4" /> },
   ];
 
   return (
@@ -522,9 +601,11 @@ export default function AdminConsolePage() {
               <img src="/assets/nhf-logo-emblem.png" alt="NHFIL" className="h-6 w-auto object-contain" />
             </div>
             <div>
-              <p className="text-sm font-black text-white leading-tight">NHFL NBFI</p>
+              <p className="text-sm font-black text-white leading-tight">
+                {lang === "bn" ? "এনএইচএফএল এনবিএফআই" : "NHFL NBFI"}
+              </p>
               <p className="text-[10px] font-bold uppercase tracking-wider text-[#009fe1]">
-                Command Console
+                {lang === "bn" ? "কমান্ড কনসোল" : "Command Console"}
               </p>
             </div>
           </div>
@@ -554,7 +635,7 @@ export default function AdminConsolePage() {
             className="flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-white"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Public Portal</span>
+            <span>{lang === "bn" ? "পাবলিক পোর্টাল" : "Public Portal"}</span>
           </Link>
           <button
             type="button"
@@ -562,7 +643,7 @@ export default function AdminConsolePage() {
             className="flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-300 hover:bg-rose-500/10 text-left"
           >
             <LogOut className="w-4 h-4" />
-            <span>Sign Out</span>
+            <span>{lang === "bn" ? "সাইন আউট" : "Sign Out"}</span>
           </button>
         </div>
       </aside>
@@ -578,12 +659,14 @@ export default function AdminConsolePage() {
                 : "Content, Rate & Compliance Console"}
             </h1>
             <p className="text-xs text-slate-500">
-              Signed in as <strong className="text-slate-900">{session.officerName}</strong> ({session.employeeId}) ·{" "}
-              <span className="text-[#009fe1] font-bold">{session.role}</span>
+              {lang === "bn" ? "সাইন-ইন করেছেন:" : "Signed in as"}{" "}
+              <strong className="text-slate-900">{session.officerName}</strong> ({session.employeeId}) ·{" "}
+              <span className="text-[#009fe1] font-bold">{roleLabel(session.role)}</span>
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {langTogglePill(false)}
             <button
               type="button"
               onClick={() => {
@@ -604,7 +687,7 @@ export default function AdminConsolePage() {
               }}
               className="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold"
             >
-              Switch Role
+              {lang === "bn" ? "ভূমিকা বদলান" : "Switch Role"}
             </button>
             <button
               type="button"
@@ -612,7 +695,7 @@ export default function AdminConsolePage() {
               className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-[#009fe1] hover:bg-sky-500 text-white text-xs font-bold"
             >
               <Save className="w-3.5 h-3.5" />
-              <span>Save</span>
+              <span>{lang === "bn" ? "সংরক্ষণ" : "Save"}</span>
             </button>
             <button
               type="button"
@@ -620,7 +703,7 @@ export default function AdminConsolePage() {
               className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-[#0B1220] text-white text-xs font-bold"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>CSV Audit</span>
+              <span>{lang === "bn" ? "সিএসভি অডিট" : "CSV Audit"}</span>
             </button>
             <button
               type="button"
@@ -628,7 +711,7 @@ export default function AdminConsolePage() {
               className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-full bg-slate-100 text-slate-700 text-xs font-bold"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Print</span>
+              <span>{lang === "bn" ? "প্রিন্ট" : "Print"}</span>
             </button>
             <button
               type="button"
@@ -643,7 +726,7 @@ export default function AdminConsolePage() {
               onClick={handleSignOut}
               className="lg:hidden px-3 py-2 rounded-full bg-rose-50 text-rose-600 text-xs font-bold"
             >
-              Sign Out
+              {lang === "bn" ? "সাইন আউট" : "Sign Out"}
             </button>
           </div>
         </header>
@@ -658,10 +741,26 @@ export default function AdminConsolePage() {
           {/* Executive KPI Bar */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { label: "Active Rate Schedules", value: rates.length, icon: <Percent className="w-4 h-4 text-[#009fe1]" /> },
-              { label: "Pending Sign-Off", value: pendingCount, icon: <ClipboardCheck className="w-4 h-4 text-amber-600" /> },
-              { label: "Published Circulars", value: activeNoticesCount, icon: <Bell className="w-4 h-4 text-emerald-600" /> },
-              { label: "Audit Events", value: auditLog.length, icon: <Activity className="w-4 h-4 text-slate-900" /> },
+              {
+                label: lang === "bn" ? "সক্রিয় রেট তফসিল" : "Active Rate Schedules",
+                value: rates.length,
+                icon: <Percent className="w-4 h-4 text-[#009fe1]" />,
+              },
+              {
+                label: lang === "bn" ? "অপেক্ষমাণ অনুমোদন" : "Pending Sign-Off",
+                value: pendingCount,
+                icon: <ClipboardCheck className="w-4 h-4 text-amber-600" />,
+              },
+              {
+                label: lang === "bn" ? "প্রকাশিত সার্কুলার" : "Published Circulars",
+                value: activeNoticesCount,
+                icon: <Bell className="w-4 h-4 text-emerald-600" />,
+              },
+              {
+                label: lang === "bn" ? "অডিট ইভেন্ট" : "Audit Events",
+                value: auditLog.length,
+                icon: <Activity className="w-4 h-4 text-slate-900" />,
+              },
             ].map((kpi) => (
               <div
                 key={kpi.label}
@@ -691,10 +790,14 @@ export default function AdminConsolePage() {
                   <div className="p-6 border-b border-slate-100 flex items-center justify-between">
                     <div>
                       <h2 className="text-lg font-bold text-slate-900 font-heading">
-                        Indicative Loan &amp; Deposit Rate Schedule
+                        {lang === "bn"
+                          ? "ইন্ডিকেটিভ ঋণ ও আমানত রেট তালিকা"
+                          : "Indicative Loan & Deposit Rate Schedule"}
                       </h2>
                       <p className="text-xs text-slate-500">
-                        Edit rate bands inline (zero clipping) and queue for Checker compliance sign-off.
+                        {lang === "bn"
+                          ? "সরাসরি হার পরিবর্তন করুন এবং চেকার কমপ্লায়েন্স অনুমোদনের জন্য কিউ করুন।"
+                          : "Edit rate bands inline (zero clipping) and queue for Checker compliance sign-off."}
                       </p>
                     </div>
                   </div>
@@ -702,10 +805,18 @@ export default function AdminConsolePage() {
                     <table className="w-full text-left text-xs">
                       <thead className="bg-slate-50 text-slate-500 uppercase tracking-wider">
                         <tr>
-                          <th className="px-5 py-3 font-bold">Product</th>
-                          <th className="px-5 py-3 font-bold min-w-[260px]">Rate Range</th>
-                          <th className="px-5 py-3 font-bold">Effective</th>
-                          <th className="px-5 py-3 font-bold text-right">Workflow</th>
+                          <th className="px-5 py-3 font-bold">
+                            {lang === "bn" ? "পণ্য" : "Product"}
+                          </th>
+                          <th className="px-5 py-3 font-bold min-w-[260px]">
+                            {lang === "bn" ? "মুনাফা / সুদের হার" : "Rate Range"}
+                          </th>
+                          <th className="px-5 py-3 font-bold">
+                            {lang === "bn" ? "কার্যকর তারিখ" : "Effective"}
+                          </th>
+                          <th className="px-5 py-3 font-bold text-right">
+                            {lang === "bn" ? "কার্যপ্রবাহ" : "Workflow"}
+                          </th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
@@ -746,7 +857,7 @@ export default function AdminConsolePage() {
                                 }
                                 className="px-3.5 py-1.5 rounded-full bg-[#009fe1]/10 hover:bg-[#009fe1] hover:text-white text-[#009fe1] font-bold text-[11px] transition-colors"
                               >
-                                Queue
+                                {lang === "bn" ? "কিউ করুন" : "Queue"}
                               </button>
                             </td>
                           </tr>
@@ -766,7 +877,9 @@ export default function AdminConsolePage() {
                   >
                     <h2 className="text-lg font-bold text-slate-900 font-heading flex items-center space-x-2">
                       <Plus className="w-4 h-4 text-[#009fe1]" />
-                      <span>Publish New Circular</span>
+                      <span>
+                        {lang === "bn" ? "নতুন সার্কুলার প্রকাশ করুন" : "Publish New Circular"}
+                      </span>
                     </h2>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <input
@@ -774,7 +887,7 @@ export default function AdminConsolePage() {
                         required
                         value={newNoticeTitle}
                         onChange={(e) => setNewNoticeTitle(e.target.value)}
-                        placeholder="Circular title..."
+                        placeholder={lang === "bn" ? "সার্কুলারের শিরোনাম..." : "Circular title..."}
                         className="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"
                       />
                       <select
@@ -782,25 +895,33 @@ export default function AdminConsolePage() {
                         onChange={(e) => setNewNoticeCat(e.target.value as NewsNoticeItem["category"])}
                         className="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"
                       >
-                        <option value="Regulatory">Regulatory</option>
-                        <option value="AGM & Dividend">AGM &amp; Dividend</option>
-                        <option value="Product">Product</option>
-                        <option value="CSR">CSR</option>
-                        <option value="General">General</option>
+                        <option value="Regulatory">
+                          {lang === "bn" ? "নিয়ন্ত্রক সংস্থা" : "Regulatory"}
+                        </option>
+                        <option value="AGM & Dividend">
+                          {lang === "bn" ? "এজিএম ও লভ্যাংশ" : "AGM & Dividend"}
+                        </option>
+                        <option value="Product">{lang === "bn" ? "পণ্য ও সেবা" : "Product"}</option>
+                        <option value="CSR">{lang === "bn" ? "সিএসআর" : "CSR"}</option>
+                        <option value="General">{lang === "bn" ? "সাধারণ" : "General"}</option>
                       </select>
                     </div>
                     <textarea
                       rows={2}
                       value={newNoticeSummary}
                       onChange={(e) => setNewNoticeSummary(e.target.value)}
-                      placeholder="Summary for statutory disclosure..."
+                      placeholder={
+                        lang === "bn"
+                          ? "বিধিবদ্ধ প্রকাশনার সারসংক্ষেপ..."
+                          : "Summary for statutory disclosure..."
+                      }
                       className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"
                     />
                     <button
                       type="submit"
                       className="px-5 py-2.5 rounded-full bg-[#009fe1] text-white text-xs font-bold uppercase tracking-wider"
                     >
-                      Add &amp; Queue Circular
+                      {lang === "bn" ? "যোগ ও কিউ করুন" : "Add & Queue Circular"}
                     </button>
                   </form>
 
@@ -812,9 +933,12 @@ export default function AdminConsolePage() {
                       >
                         <div className="min-w-0">
                           <span className="text-[10px] font-bold uppercase text-[#009fe1]">
-                            {n.category} · {n.date}
+                            {lang === "bn" && n.categoryBn ? n.categoryBn : n.category} ·{" "}
+                            {lang === "bn" && n.dateBn ? n.dateBn : n.date}
                           </span>
-                          <p className="text-sm font-bold text-slate-900 truncate">{n.title}</p>
+                          <p className="text-sm font-bold text-slate-900 truncate">
+                            {lang === "bn" && n.titleBn ? n.titleBn : n.title}
+                          </p>
                         </div>
                         <button
                           type="button"
@@ -823,7 +947,13 @@ export default function AdminConsolePage() {
                             n.active ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"
                           }`}
                         >
-                          {n.active ? "Active" : "Archived"}
+                          {n.active
+                            ? lang === "bn"
+                              ? "সক্রিয়"
+                              : "Active"
+                            : lang === "bn"
+                            ? "সংরক্ষিত"
+                            : "Archived"}
                         </button>
                       </div>
                     ))}
@@ -837,7 +967,9 @@ export default function AdminConsolePage() {
                   <div className="bg-white rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] space-y-4">
                     <h2 className="text-lg font-bold text-slate-900 font-heading flex items-center space-x-2">
                       <Megaphone className="w-4 h-4 text-[#009fe1]" />
-                      <span>Homepage Hero Announcements</span>
+                      <span>
+                        {lang === "bn" ? "হোমপেজ হিরো ঘোষণা" : "Homepage Hero Announcements"}
+                      </span>
                     </h2>
                     {banners.map((b) => (
                       <div
@@ -862,7 +994,13 @@ export default function AdminConsolePage() {
                             b.active ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"
                           }`}
                         >
-                          {b.active ? "Live" : "Hidden"}
+                          {b.active
+                            ? lang === "bn"
+                              ? "লাইভ"
+                              : "Live"
+                            : lang === "bn"
+                            ? "লুকানো"
+                            : "Hidden"}
                         </button>
                       </div>
                     ))}
@@ -871,7 +1009,11 @@ export default function AdminConsolePage() {
                   <div className="bg-white rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] space-y-3">
                     <h2 className="text-lg font-bold text-slate-900 font-heading flex items-center space-x-2">
                       <Building2 className="w-4 h-4 text-[#009fe1]" />
-                      <span>Branch Directory ({branchRows.length})</span>
+                      <span>
+                        {lang === "bn"
+                          ? `শাখা তালিকা (${branchRows.length})`
+                          : `Branch Directory (${branchRows.length})`}
+                      </span>
                     </h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {branchRows.map((br) => (
@@ -892,7 +1034,13 @@ export default function AdminConsolePage() {
                                 : "bg-amber-100 text-amber-800"
                             }`}
                           >
-                            {br.status}
+                            {br.status === "Operational"
+                              ? lang === "bn"
+                                ? "সচল"
+                                : "Operational"
+                              : lang === "bn"
+                              ? "রক্ষণাবেক্ষণ"
+                              : "Scheduled Maintenance"}
                           </button>
                         </div>
                       ))}
@@ -905,7 +1053,9 @@ export default function AdminConsolePage() {
               {(activeTab === "overview" || activeTab === "queue") && (
                 <div className="bg-white rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] space-y-4">
                   <h2 className="text-lg font-bold text-slate-900 font-heading">
-                    Unified Maker–Checker Approval Queue
+                    {lang === "bn"
+                      ? "সমন্বিত মেকার–চেকার অনুমোদন তালিকা"
+                      : "Unified Maker–Checker Approval Queue"}
                   </h2>
                   {approvals.map((item) => {
                     const remarkVal = remarksMap[item.id] || "";
@@ -915,7 +1065,7 @@ export default function AdminConsolePage() {
                       <div key={item.id} className="p-4 rounded-2xl bg-slate-50/70 space-y-2.5">
                         <div className="flex items-center justify-between text-xs">
                           <span className="font-mono font-bold text-slate-500">
-                            {item.id} · {item.section}
+                            {item.id} · {sectionLabel(item.section)}
                           </span>
                           <span
                             className={`px-2.5 py-0.5 rounded-full font-bold text-[11px] ${
@@ -926,20 +1076,25 @@ export default function AdminConsolePage() {
                                 : "bg-amber-100 text-amber-800"
                             }`}
                           >
-                            {item.status}
+                            {approvalStatusLabel(item.status)}
                           </span>
                         </div>
                         <p className="text-sm font-bold text-slate-900">{item.summary}</p>
                         {item.remark && (
                           <p className="text-xs text-slate-600 italic">
-                            Compliance Remark: {item.remark}
+                            {lang === "bn" ? "কমপ্লায়েন্স মন্তব্য:" : "Compliance Remark:"}{" "}
+                            {item.remark}
                           </p>
                         )}
                         {item.status === "Pending" && (
                           <div className="space-y-2 pt-1">
                             <input
                               type="text"
-                              placeholder="Mandatory compliance remark (required for Checker sign-off)..."
+                              placeholder={
+                                lang === "bn"
+                                  ? "বাধ্যতামূলক কমপ্লায়েন্স মন্তব্য (চেকার অনুমোদনের জন্য আবশ্যক)..."
+                                  : "Mandatory compliance remark (required for Checker sign-off)..."
+                              }
                               value={remarkVal}
                               onChange={(e) =>
                                 setRemarksMap((prev) => ({ ...prev, [item.id]: e.target.value }))
@@ -954,7 +1109,7 @@ export default function AdminConsolePage() {
                                 className="inline-flex items-center space-x-1 px-3.5 py-1.5 rounded-full bg-emerald-600 disabled:opacity-40 text-white text-xs font-bold"
                               >
                                 <CheckCircle2 className="w-3.5 h-3.5" />
-                                <span>Approve</span>
+                                <span>{lang === "bn" ? "অনুমোদন" : "Approve"}</span>
                               </button>
                               <button
                                 type="button"
@@ -963,11 +1118,13 @@ export default function AdminConsolePage() {
                                 className="inline-flex items-center space-x-1 px-3.5 py-1.5 rounded-full bg-rose-600 disabled:opacity-40 text-white text-xs font-bold"
                               >
                                 <XCircle className="w-3.5 h-3.5" />
-                                <span>Reject</span>
+                                <span>{lang === "bn" ? "প্রত্যাখ্যান" : "Reject"}</span>
                               </button>
                               {session.role !== "Checker (Compliance)" && (
                                 <span className="text-[11px] text-amber-700 font-medium">
-                                  Switch to Checker role to sign off
+                                  {lang === "bn"
+                                    ? "স্বাক্ষর করতে চেকার ভূমিকায় পরিবর্তন করুন"
+                                    : "Switch to Checker role to sign off"}
                                 </span>
                               )}
                             </div>
@@ -985,7 +1142,11 @@ export default function AdminConsolePage() {
                   <div className="flex items-center justify-between">
                     <h2 className="text-lg font-bold text-slate-900 font-heading flex items-center space-x-2">
                       <Clock className="w-4 h-4 text-[#009fe1]" />
-                      <span>Bangladesh Bank Immutable Audit Log</span>
+                      <span>
+                        {lang === "bn"
+                          ? "বাংলাদেশ ব্যাংক অপরিবর্তনীয় অডিট লগ"
+                          : "Bangladesh Bank Immutable Audit Log"}
+                      </span>
                     </h2>
                     <button
                       type="button"
@@ -993,7 +1154,7 @@ export default function AdminConsolePage() {
                       className="text-xs font-bold text-[#009fe1] hover:underline inline-flex items-center space-x-1"
                     >
                       <Download className="w-3.5 h-3.5" />
-                      <span>Download CSV</span>
+                      <span>{lang === "bn" ? "সিএসভি ডাউনলোড" : "Download CSV"}</span>
                     </button>
                   </div>
                   <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
@@ -1021,28 +1182,29 @@ export default function AdminConsolePage() {
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <span className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#009fe1]">
                     <Eye className="w-4 h-4" />
-                    <span>Live Public Preview</span>
+                    <span>{lang === "bn" ? "লাইভ পাবলিক প্রিভিউ" : "Live Public Preview"}</span>
                   </span>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
-                    Synced
+                    {lang === "bn" ? "সিঙ্কড" : "Synced"}
                   </span>
                 </div>
 
                 <div className="rounded-2xl bg-[#040B16] text-white p-4 space-y-2">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
-                    {liveBanners[0]?.badge || "Hero Banner"}
+                    {liveBanners[0]?.badge || (lang === "bn" ? "হিরো ব্যানার" : "Hero Banner")}
                   </span>
                   <p className="text-sm font-black font-heading leading-snug">
-                    {liveBanners[0]?.title || "All banners hidden"}
+                    {liveBanners[0]?.title ||
+                      (lang === "bn" ? "সকল ব্যানার লুকানো" : "All banners hidden")}
                   </p>
                   <span className="inline-block px-3 py-1 rounded-full bg-[#009fe1] text-[10px] font-bold">
-                    {liveBanners[0]?.ctaLabel || "Explore"}
+                    {liveBanners[0]?.ctaLabel || (lang === "bn" ? "বিস্তারিত" : "Explore")}
                   </span>
                 </div>
 
                 <div className="space-y-2">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Published Indicative Rates
+                    {lang === "bn" ? "প্রকাশিত ইন্ডিকেটিভ রেট" : "Published Indicative Rates"}
                   </p>
                   {rates.slice(0, 3).map((r) => (
                     <div
@@ -1061,15 +1223,21 @@ export default function AdminConsolePage() {
 
                 <div className="space-y-2">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Active Notice Board ({activeNoticesCount})
+                    {lang === "bn"
+                      ? `সক্রিয় নোটিশ বোর্ড (${activeNoticesCount})`
+                      : `Active Notice Board (${activeNoticesCount})`}
                   </p>
                   {notices
                     .filter((n) => n.active)
                     .slice(0, 2)
                     .map((n) => (
                       <div key={n.id} className="p-2.5 rounded-xl bg-slate-50 text-xs">
-                        <span className="text-[10px] font-bold text-emerald-700">{n.category}</span>
-                        <p className="font-bold text-slate-900 line-clamp-1">{n.title}</p>
+                        <span className="text-[10px] font-bold text-emerald-700">
+                          {lang === "bn" && n.categoryBn ? n.categoryBn : n.category}
+                        </span>
+                        <p className="font-bold text-slate-900 line-clamp-1">
+                          {lang === "bn" && n.titleBn ? n.titleBn : n.title}
+                        </p>
                       </div>
                     ))}
                 </div>

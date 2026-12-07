@@ -18,10 +18,22 @@ import {
   Shield
 } from "lucide-react";
 import SafeImage from "@/components/ui/SafeImage";
+import { useLanguage } from "@/context/LanguageContext";
 
-const CITIES = ["All", "Dhaka", "Chattogram", "Gazipur", "Bogura", "Rangpur", "Rajshahi", "Feni"] as const;
+const CITIES = [
+  { id: "All", labelEn: "All", labelBn: "সকল" },
+  { id: "Dhaka", labelEn: "Dhaka", labelBn: "ঢাকা" },
+  { id: "Chattogram", labelEn: "Chattogram", labelBn: "চট্টগ্রাম" },
+  { id: "Gazipur", labelEn: "Gazipur", labelBn: "গাজীপুর" },
+  { id: "Bogura", labelEn: "Bogura", labelBn: "বগুড়া" },
+  { id: "Rangpur", labelEn: "Rangpur", labelBn: "রংপুর" },
+  { id: "Rajshahi", labelEn: "Rajshahi", labelBn: "রাজশাহী" },
+  { id: "Feni", labelEn: "Feni", labelBn: "ফেনী" },
+] as const;
 
 export default function LocationPage() {
+  const { lang } = useLanguage();
+  const isBn = lang === "bn";
   const [selectedCity, setSelectedCity] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [isOpenNow, setIsOpenNow] = useState(false);
@@ -77,15 +89,21 @@ export default function LocationPage() {
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-nhfil-blue/10 text-nhfil-blue text-xs font-bold uppercase tracking-wider">
             <MapPin className="w-4 h-4" />
-            <span>Nationwide Presence & Branch Operations</span>
+            <span>
+              {isBn
+                ? "দেশব্যাপী উপস্থিতি ও শাখা কার্যক্রম"
+                : "Nationwide Presence & Branch Operations"}
+            </span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading">
-            Locate Our Branches & Head Offices
+            {isBn ? "আমাদের শাখা ও প্রধান কার্যালয়" : "Locate Our Branches & Head Offices"}
           </h1>
 
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            National Housing Finance PLC operates with 9 strategic regional branches and corporate head offices across Bangladesh to provide specialized home loan and wealth advisory services.
+            {isBn
+              ? "বিশেষায়িত গৃহঋণ ও সম্পদ ব্যবস্থাপনা সেবা প্রদানে ন্যাশনাল হাউজিং ফাইন্যান্স পিএলসি সমগ্র বাংলাদেশে ৯টি আঞ্চলিক শাখা ও কর্পোরেট প্রধান কার্যালয়ের মাধ্যমে কার্যক্রম পরিচালনা করছে।"
+              : "National Housing Finance PLC operates with 9 strategic regional branches and corporate head offices across Bangladesh to provide specialized home loan and wealth advisory services."}
           </p>
 
           {/* Live Banking Status Banner */}
@@ -102,7 +120,11 @@ export default function LocationPage() {
             </span>
             <span className={isOpenNow ? "text-emerald-700 font-bold" : "text-slate-600 font-medium"}>
               {isOpenNow
-                ? "Counters Open Now (Official Banking: 9:30 AM – 4:00 PM)"
+                ? isBn
+                  ? "শাখা এখন খোলা আছে (দাপ্তরিক ব্যাংকিং সময়: সকাল ৯:৩০ – বিকাল ৪:০০)"
+                  : "Counters Open Now (Official Banking: 9:30 AM – 4:00 PM)"
+                : isBn
+                ? "কাউন্টার বন্ধ রয়েছে (পরবর্তী কর্মদিবস সকাল ৯:৩০-এ পুনরায় খুলবে)"
                 : "Counters Closed (Re-opens next banking day at 9:30 AM BST)"}
             </span>
             {currentBstTime && (
@@ -119,7 +141,11 @@ export default function LocationPage() {
               <Search className="w-4 h-4 text-slate-400 absolute left-4 top-3.5" />
               <input
                 type="text"
-                placeholder="Search branch name, manager, or district..."
+                placeholder={
+                  isBn
+                    ? "শাখার নাম, ব্যবস্থাপক বা জেলা দিয়ে খুঁজুন..."
+                    : "Search branch name, manager, or district..."
+                }
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-nhfil-blue/50 shadow-sm"
@@ -130,15 +156,15 @@ export default function LocationPage() {
             <div className="flex flex-wrap justify-center gap-1.5 pt-2">
               {CITIES.map((city) => (
                 <button
-                  key={city}
-                  onClick={() => setSelectedCity(city)}
+                  key={city.id}
+                  onClick={() => setSelectedCity(city.id)}
                   className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-                    selectedCity === city
+                    selectedCity === city.id
                       ? "bg-nhfil-blue text-white shadow-md shadow-nhfil-blue/25"
                       : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200"
                   }`}
                 >
-                  {city}
+                  {isBn ? city.labelBn : city.labelEn}
                 </button>
               ))}
             </div>
@@ -157,18 +183,22 @@ export default function LocationPage() {
                 <div className="flex items-center justify-between">
                   <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-[10px] font-bold uppercase tracking-wider flex items-center space-x-1">
                     <Building className="w-3 h-3 text-nhfil-blue" />
-                    <span>{branch.type}</span>
+                    <span>{isBn ? branch.typeBn || branch.type : branch.type}</span>
                   </span>
-                  <span className="text-xs font-bold text-nhfil-blue">{branch.city}</span>
+                  <span className="text-xs font-bold text-nhfil-blue">
+                    {isBn ? branch.cityBn || branch.city : branch.city}
+                  </span>
                 </div>
 
                 <div>
                   <h3 className="text-lg font-bold text-slate-900 font-heading">
-                    {branch.name}
+                    {isBn ? branch.nameBn || branch.name : branch.name}
                   </h3>
                   <div className="flex items-start space-x-2 text-xs text-slate-500 mt-2">
                     <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
-                    <p className="leading-relaxed">{branch.address}</p>
+                    <p className="leading-relaxed">
+                      {isBn ? branch.addressBn || branch.address : branch.address}
+                    </p>
                   </div>
                 </div>
 
@@ -183,7 +213,7 @@ export default function LocationPage() {
                       href={`tel:${branch.phone.replace(/[^0-9+]/g, "")}`}
                       className="text-[11px] font-bold text-nhfil-blue hover:underline"
                     >
-                      Call Desk
+                      {isBn ? "কল করুন" : "Call Desk"}
                     </a>
                   </div>
 
@@ -191,7 +221,7 @@ export default function LocationPage() {
                     <div className="flex items-center justify-between text-slate-700">
                       <div className="flex items-center space-x-2">
                         <Phone className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Mob: {branch.mobile}</span>
+                        <span>{isBn ? `মোবাইল: ${branch.mobile}` : `Mob: ${branch.mobile}`}</span>
                       </div>
                       <a
                         href={`https://wa.me/88${branch.mobile.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
@@ -202,7 +232,7 @@ export default function LocationPage() {
                         className="text-[11px] font-bold text-emerald-600 hover:underline flex items-center space-x-1"
                       >
                         <Send className="w-3 h-3" />
-                        <span>WhatsApp</span>
+                        <span>{isBn ? "হোয়াটসঅ্যাপ" : "WhatsApp"}</span>
                       </a>
                     </div>
                   )}
@@ -239,7 +269,7 @@ export default function LocationPage() {
                       <p className="text-[11px] text-slate-500">{branch.headTitle}</p>
                       {branch.headMobile && (
                         <p className="text-[11px] text-nhfil-blue font-semibold mt-0.5">
-                          Direct: {branch.headMobile}
+                          {isBn ? `সরাসরি: ${branch.headMobile}` : `Direct: ${branch.headMobile}`}
                         </p>
                       )}
                     </div>
@@ -258,7 +288,7 @@ export default function LocationPage() {
                   className="py-2.5 px-3 rounded-xl border border-slate-200 hover:border-nhfil-blue hover:bg-nhfil-blue/5 text-slate-700 hover:text-nhfil-blue text-xs font-bold flex items-center justify-center space-x-1.5 transition-all shadow-sm"
                 >
                   <Navigation className="w-3.5 h-3.5 text-nhfil-blue" />
-                  <span>Directions</span>
+                  <span>{isBn ? "দিকনির্দেশনা" : "Directions"}</span>
                 </a>
 
                 <a
@@ -267,7 +297,7 @@ export default function LocationPage() {
                   rel="noopener noreferrer"
                   className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center justify-center space-x-1 transition-all"
                 >
-                  <span>Google Map</span>
+                  <span>{isBn ? "গুগল ম্যাপ" : "Google Map"}</span>
                   <ExternalLink className="w-3 h-3 text-slate-400" />
                 </a>
               </div>
