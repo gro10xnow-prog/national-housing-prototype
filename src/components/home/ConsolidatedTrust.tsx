@@ -18,13 +18,13 @@ import {
   Quote,
 } from "lucide-react";
 
-const sponsors = [
-  { name: "National Life Insurance Co. Ltd.", badge: "Apex Life Insurer" },
-  { name: "Sadharan Bima Corporation", badge: "State-Owned Entity" },
-  { name: "Reliance Insurance Ltd.", badge: "General Insurer" },
-  { name: "United Insurance Co. Ltd.", badge: "Institutional Sponsor" },
-  { name: "Eastern Insurance Co. Ltd.", badge: "Founding Shareholder" },
-  { name: "Bangladesh General Insurance", badge: "First General Insurer" },
+const sponsors: { name: string; badge: string; logo?: string }[] = [
+  { name: "National Life Insurance Co. Ltd.", badge: "Apex Life Insurer", logo: "/assets/logo-national-life.png" },
+  { name: "Sadharan Bima Corporation", badge: "State-Owned Entity", logo: "/assets/logo-sadharan-bima.jpg" },
+  { name: "Reliance Insurance Ltd.", badge: "General Insurer", logo: "/assets/logo-reliance-insurance.jpg" },
+  { name: "United Insurance Co. Ltd.", badge: "Institutional Sponsor", logo: "/assets/logo-united-insurance.jpg" },
+  { name: "Eastern Insurance Co. Ltd.", badge: "Founding Shareholder", logo: "/assets/logo-eastern-insurance.png" },
+  { name: "Bangladesh General Insurance (BGIC)", badge: "First General Insurer", logo: "/assets/logo-bgic.jpg" },
   { name: "Borak Travels (Pvt.) Ltd.", badge: "Corporate Shareholder" },
 ];
 
@@ -104,15 +104,25 @@ export default function ConsolidatedTrust() {
             <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-4 text-center">
               Sponsor Shareholders &amp; Institutional Backers
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               {sponsors.map((sp) => (
                 <div
                   key={sp.name}
-                  className="px-4 py-2 rounded-full bg-white shadow-sm flex items-center space-x-2"
+                  className="bg-white border border-slate-200 rounded-xl px-3.5 py-2 shadow-2xs flex items-center space-x-2.5"
                 >
-                  <Landmark className="w-3.5 h-3.5 text-nhfil-blue shrink-0" />
-                  <span className="text-xs font-bold text-slate-800">{sp.name}</span>
-                  <span className="text-[10px] text-slate-400 hidden sm:inline">· {sp.badge}</span>
+                  {sp.logo ? (
+                    <img
+                      src={sp.logo}
+                      alt={sp.name}
+                      className="h-7 w-auto max-w-[48px] object-contain shrink-0"
+                    />
+                  ) : (
+                    <Landmark className="w-4 h-4 text-nhfil-blue shrink-0" />
+                  )}
+                  <div className="text-left">
+                    <span className="text-xs font-bold text-slate-800 block leading-tight">{sp.name}</span>
+                    <span className="text-[10px] text-slate-400 hidden sm:block leading-tight">{sp.badge}</span>
+                  </div>
                 </div>
               ))}
             </div>
