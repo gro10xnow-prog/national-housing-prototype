@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   Menu,
@@ -98,6 +97,8 @@ export default function Header() {
     }
   };
 
+  if (pathname?.startsWith("/admin")) return null;
+
   return (
     <>
       <header
@@ -115,14 +116,13 @@ export default function Header() {
                 aria-label="National Housing Finance PLC Home"
               >
                 <div className="relative flex items-center justify-center shrink-0">
-                  <Image
-                    src="/logo-emblem.png"
+                  <img
+                    src="/logo-nhfil.svg"
                     alt="National Housing Finance PLC Emblem"
-                    width={840}
-                    height={347}
-                    priority
+                    width={48}
+                    height={34}
                     className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${
-                      isScrolled ? "h-8 sm:h-9" : "h-9 sm:h-10 md:h-11"
+                      isScrolled ? "h-8 sm:h-9" : "h-9 sm:h-10"
                     }`}
                   />
                 </div>

@@ -225,7 +225,7 @@ export default function LocationPage() {
                           alt={branch.headName}
                           fill
                           sizes="48px"
-                          fallbackSrc="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80"
+                          fallbackSrc="/logo-nhfil.svg"
                           className="object-cover"
                         />
                       </div>

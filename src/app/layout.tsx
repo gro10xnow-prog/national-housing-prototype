@@ -1,6 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Bengali } from "next/font/google";
+import { Noto_Sans_Bengali, Outfit } from "next/font/google";
 import "./globals.css";
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-outfit",
+  display: "swap",
+});
 
 const notoSansBengali = Noto_Sans_Bengali({
   subsets: ["bengali", "latin"],
@@ -11,6 +18,7 @@ const notoSansBengali = Noto_Sans_Bengali({
 import TopBar from "@/components/layout/TopBar";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import FloatingPreQualifier from "@/components/layout/FloatingPreQualifier";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -75,12 +83,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`scroll-smooth ${notoSansBengali.variable}`}>
+    <html lang="en" className={`scroll-smooth ${outfit.variable} ${notoSansBengali.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -99,6 +107,7 @@ export default function RootLayout({
           <main id="main-content" className="flex-1 focus:outline-none">
             {children}
           </main>
+          <FloatingPreQualifier />
           <Footer />
         </LanguageProvider>
       </body>

@@ -274,7 +274,7 @@ function ApplyConciergeContent() {
           <div>
             <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-nhfil-blue/10 text-nhfil-blue text-xs font-bold uppercase tracking-wider mb-3">
               <Sparkles className="w-4 h-4" />
-              <span>{lang === "bn" ? "এআই ঋণ কনসিয়ার্জ" : "Agentic AI Loan Concierge"}</span>
+              <span>{lang === "bn" ? "ইন্টারঅ্যাক্টিভ লোন প্রি-কোয়ালিফায়ার" : "Interactive Loan Pre-Qualifier"}</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading">
               {lang === "bn"
@@ -299,7 +299,7 @@ function ApplyConciergeContent() {
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
-              {lang === "bn" ? "১. এআই প্রাক-যোগ্যতা যাচাই" : "1. AI Pre-Qualification"}
+              {lang === "bn" ? "১. লোন প্রি-কোয়ালিফায়ার" : "1. Loan Pre-Qualifier"}
             </button>
             <button
               type="button"

@@ -2,11 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Phone, ShieldCheck, Calculator, Newspaper } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function TopBar() {
   const { lang, setLang, strings } = useLanguage();
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) return null;
 
   return (
     <div className="bg-[#040B16] text-slate-300 text-[11px] h-8 px-4 sm:px-6 border-b border-white/10 relative z-50 flex items-center">

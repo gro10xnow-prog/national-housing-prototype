@@ -54,7 +54,7 @@ export const depositSchemes: DepositScheme[] = [
       "Proof of address (recent utility bill copy)"
     ],
     popular: true,
-    image: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-apartment-dusk.jpg",
   },
   {
     id: "9",
@@ -85,7 +85,7 @@ export const depositSchemes: DepositScheme[] = [
       "Account Opening Form, 2 copies photo of applicant, NID / Passport, Nominee photo & NID"
     ],
     popular: true,
-    image: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-villa-construction.jpg",
   },
   {
     id: "7",
@@ -110,7 +110,7 @@ export const depositSchemes: DepositScheme[] = [
     ],
     requiredDocs: ["Applicant NID, 2 photos, Nominee NID & photo, e-TIN (if available)"],
     popular: true,
-    image: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=80",
+    image: "/images/nrb-dhaka-skyline.jpg",
   },
   {
     id: "1",
@@ -136,7 +136,7 @@ export const depositSchemes: DepositScheme[] = [
     ],
     requiredDocs: ["Applicant NID, photos, Nominee verification, income proof"],
     popular: true,
-    image: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=800&q=80",
+    image: "/images/sme-dhaka-workshop.jpg",
   },
   {
     id: "5",
@@ -161,7 +161,7 @@ export const depositSchemes: DepositScheme[] = [
       "Full digital account tracking"
     ],
     requiredDocs: ["Female applicant NID, photos, Nominee NID and photo"],
-    image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-apartment-dusk.jpg",
   },
   {
     id: "3",
@@ -185,7 +185,7 @@ export const depositSchemes: DepositScheme[] = [
       "Exemption from premature closure fee for educational proof"
     ],
     requiredDocs: ["Parent/Guardian NID, child's digital birth certificate, photos"],
-    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-villa-construction.jpg",
   },
 
   // --- FIXED DEPOSITS (LUMP SUM) ---
@@ -216,7 +216,7 @@ export const depositSchemes: DepositScheme[] = [
       "For institutions: Board Resolution, Trade License, MOA/AOA, Signatory list"
     ],
     popular: true,
-    image: "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=800&q=80",
+    image: "/images/nrb-dhaka-skyline.jpg",
   },
   {
     id: "8",
@@ -242,7 +242,7 @@ export const depositSchemes: DepositScheme[] = [
     ],
     requiredDocs: ["Depositor NID, photos, Nominee details, bank account proof for receiving payouts"],
     popular: true,
-    image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80",
+    image: "/images/sme-dhaka-workshop.jpg",
   },
   {
     id: "4",
@@ -267,7 +267,7 @@ export const depositSchemes: DepositScheme[] = [
       "No queues at branch locations"
     ],
     requiredDocs: ["Proof of age (NID, Passport, or Pension book), 2 photos, Nominee NID"],
-    image: "https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-apartment-dusk.jpg",
   },
   {
     id: "2",
@@ -292,6 +292,6 @@ export const depositSchemes: DepositScheme[] = [
       "Excellent gift for children's future or retirement nest egg"
     ],
     requiredDocs: ["Standard account opening form, NID, photos, and nominee documents"],
-    image: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-villa-construction.jpg",
   },
 ];

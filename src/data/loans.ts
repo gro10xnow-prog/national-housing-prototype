@@ -68,7 +68,7 @@ export const loanProducts: LoanProduct[] = [
       "Approved building plan from RAJUK / CDA / RDA / City Corporation",
       "Copy of Title Deed and Mutation Porcha"
     ],
-    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-apartment-dusk.jpg",
     popular: true,
   },
   {
@@ -109,7 +109,7 @@ export const loanProducts: LoanProduct[] = [
       "Approved building plan and approved structural estimate from certified engineer",
       "Original CS, SA, RS, BS Porchas, Mutation, and DCR"
     ],
-    image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-villa-construction.jpg",
     popular: true,
   },
   {
@@ -140,7 +140,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: ["Standard salaried documentation for each participating member"],
     businessDocs: ["Standard business verification for self-employed members"],
     otherDocs: ["Group memorandum / mutual agreement and master architectural plan"],
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
+    image: "/images/nrb-dhaka-skyline.jpg",
   },
   {
     id: "13",
@@ -178,7 +178,7 @@ export const loanProducts: LoanProduct[] = [
     otherDocs: [
       "Registered Power of Attorney executed and endorsed by the Ministry of Foreign Affairs"
     ],
-    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80",
+    image: "/images/sme-dhaka-workshop.jpg",
     popular: true,
   },
   {
@@ -209,7 +209,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: ["Income documents, 12 months bank statements, ownership deeds"],
     businessDocs: ["Business trade license, 12 months bank statements"],
     otherDocs: ["Detailed renovation cost estimate and interior renovation proposal"],
-    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-apartment-dusk.jpg",
   },
   {
     id: "15",
@@ -233,7 +233,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: ["12-month bank statements, employment letter, NID"],
     businessDocs: ["Trade license, TIN certificates, 3-year financial track record"],
     otherDocs: ["Allotment papers, site map, and project approval from authorities"],
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-villa-construction.jpg",
   },
   {
     id: "16",
@@ -257,7 +257,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: ["Professional practice certificates, bank statements"],
     businessDocs: ["Audited financial reports, MOA/AOA, trade license, TIN"],
     otherDocs: ["Developer sale agreement and building commercial permits"],
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
+    image: "/images/nrb-dhaka-skyline.jpg",
   },
   {
     id: "17",
@@ -281,7 +281,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: ["Proof of employment and income history"],
     businessDocs: ["Business credentials and bank cash flow records"],
     otherDocs: ["Property ownership documents and valuation report"],
-    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80",
+    image: "/images/sme-dhaka-workshop.jpg",
   },
   {
     id: "18",
@@ -305,7 +305,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Company profiles, audit reports for 5 years, bank credit line certs"],
     otherDocs: ["RAJUK/CDA approvals, soil test, detailed architectural drawings"],
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-apartment-dusk.jpg",
   },
 
   // --- TERM LOANS ---
@@ -331,7 +331,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Audited accounts for 3 years, MOA, Board resolution, bank solvency"],
     otherDocs: ["Feasibility report and projected cash flows"],
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-villa-construction.jpg",
   },
   {
     id: "20",
@@ -356,7 +356,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Proforma invoices of equipment, company credentials, bank history"],
     otherDocs: ["Technical catalog and installation viability specs"],
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
+    image: "/images/nrb-dhaka-skyline.jpg",
   },
 
   // --- SME FINANCE ---
@@ -382,7 +382,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Trade license, rent agreement of shop/factory, 1-year bank statement"],
     otherDocs: ["Supplier bills, stock valuation report"],
-    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80",
+    image: "/images/sme-dhaka-workshop.jpg",
     popular: true,
   },
   {
@@ -407,7 +407,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Trade license in female proprietor's name, bank account statement"],
     otherDocs: ["National ID, business photographs, and enterprise description"],
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-apartment-dusk.jpg",
     popular: true,
   },
   {
@@ -432,7 +432,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Audited balance sheets, TIN, VAT registration, 12 months bank records"],
     otherDocs: ["Work orders, client contracts, and inventory audit"],
-    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-villa-construction.jpg",
   },
   {
     id: "24",
@@ -456,7 +456,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Trade license or union parishad certification, NID"],
     otherDocs: ["Product craft & workshop verification"],
-    image: "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=800&q=80",
+    image: "/images/nrb-dhaka-skyline.jpg",
   },
   {
     id: "25",
@@ -480,7 +480,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Agro trade license, environmental clearance (if applicable), 2-year statements"],
     otherDocs: ["Storage capacity assessment, supply contracts"],
-    image: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80",
+    image: "/images/sme-dhaka-workshop.jpg",
   },
   {
     id: "26",
@@ -504,6 +504,6 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["JICA project proposal, environmental clearance, audited financials"],
     otherDocs: ["Safety audit certificate, equipment supplier warranties"],
-    image: "https://images.unsplash.com/photo-1498084393753-b411b2d26b34?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dhaka-apartment-dusk.jpg",
   },
 ];

@@ -100,8 +100,9 @@ export default function IslamicWingPage() {
           </button>
         </div>
 
-        {/* Islamic Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+        {/* Islamic Products Grid with Anchor Targets (#deposits / #financing) */}
+        <div id="deposits" className="scroll-mt-24" />
+        <div id="financing" className="scroll-mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
           {filtered.map((prod) => (
             <div
               key={prod.id}

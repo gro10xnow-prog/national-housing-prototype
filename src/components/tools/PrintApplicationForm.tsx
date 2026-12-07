@@ -81,12 +81,12 @@ export default function PrintApplicationForm({
         {/* Header / Brandmark */}
         <div className="border-b-2 border-nhfil-navy pb-3 mb-4 flex justify-between items-start">
           <div className="flex items-center space-x-3.5">
-            <Image
-              src="/logo.png"
+            <img
+              src="/logo-nhfil.svg"
               alt="National Housing Finance PLC"
-              width={1024}
-              height={704}
-              className="h-14 w-auto object-contain shrink-0"
+              width={64}
+              height={45}
+              className="h-12 w-auto object-contain shrink-0"
             />
             <div className="border-l border-slate-300 pl-3.5">
               <h1 className="text-xl font-black text-nhfil-navy tracking-tight">

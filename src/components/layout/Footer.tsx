@@ -2,14 +2,17 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Building2, MapPin, ChevronDown, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Footer() {
   const { lang, strings } = useLanguage();
+  const pathname = usePathname();
   const [openCol, setOpenCol] = useState<string | null>(null);
   const [officesOpen, setOfficesOpen] = useState(false);
+
+  if (pathname?.startsWith("/admin")) return null;
 
   const columns = [
     {
@@ -58,18 +61,27 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#040B16] text-slate-300 pt-12 pb-8 border-t border-white/10">
+    <footer className="relative overflow-hidden bg-[#040B16] text-slate-300 pt-12 pb-8 border-t border-white/10">
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 right-0 w-full h-10 text-[#009fe1]/20"
+        viewBox="0 0 1440 40"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <path d="M0 38 L360 4 L720 38 L1080 4 L1440 38" stroke="currentColor" strokeWidth="1.2" />
+      </svg>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
         {/* Top Row: Compact Brand + 4 Airy Desktop / Collapsible Mobile Columns */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-white/10">
           <div className="lg:col-span-4 space-y-3">
             <div className="flex items-center space-x-3">
               <div className="p-1.5 bg-white rounded-xl shrink-0">
-                <Image
-                  src="/logo.png"
+                <img
+                  src="/logo-nhfil.svg"
                   alt="National Housing Finance PLC"
-                  width={1024}
-                  height={704}
+                  width={44}
+                  height={31}
                   className="h-8 w-auto object-contain"
                 />
               </div>

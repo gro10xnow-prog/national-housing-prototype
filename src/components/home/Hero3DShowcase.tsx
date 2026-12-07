@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Building2, Sparkles, ShieldCheck, ArrowRight } from "lucide-react";
+import { Building2, Sparkles, ShieldCheck, ArrowRight, Move3d } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 type PresetId = "apartment" | "villa" | "shariah";
@@ -30,7 +30,7 @@ const PRESETS: PresetConfig[] = [
     rateEn: "9.50% p.a.",
     rateBn: "৯.৫০% বার্ষিক",
     yaw: -0.58,
-    pitch: 0.44,
+    pitch: 0.42,
     applyHref: "/apply?mode=conventional&product=Flat+Purchase+Loan",
   },
   {
@@ -41,7 +41,7 @@ const PRESETS: PresetConfig[] = [
     ltvBn: "৭০% এলটিভি · ধাপে বিতরণ",
     rateEn: "9.75% p.a.",
     rateBn: "৯.৭৫% বার্ষিক",
-    yaw: 0.62,
+    yaw: 0.65,
     pitch: 0.38,
     applyHref: "/apply?mode=conventional&product=Self+Construction+Loan",
   },
@@ -53,28 +53,37 @@ const PRESETS: PresetConfig[] = [
     ltvBn: "এইচপিএসএম অংশীদারি",
     rateEn: "100% Riba-Free",
     rateBn: "১০০% সুদমুক্ত",
-    yaw: -0.22,
-    pitch: 0.48,
+    yaw: -0.24,
+    pitch: 0.46,
     applyHref: "/apply?mode=shariah&product=HPSM+Home+Financing",
   },
+];
+
+const FLOOR_LABELS = [
+  { id: 0, code: "L1", en: "L1 Lobby", bn: "L1 লবি" },
+  { id: 1, code: "L2", en: "L2 Living", bn: "L2 লিভিং" },
+  { id: 2, code: "L3", en: "L3 Living", bn: "L3 লিভিং" },
+  { id: 3, code: "L4", en: "L4 Terrace", bn: "L4 টেরেস" },
+  { id: 4, code: "L5", en: "L5 Penthouse", bn: "L5 পেন্টহাউস" },
 ];
 
 export default function Hero3DShowcase() {
   const { lang } = useLanguage();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [preset, setPreset] = useState<PresetId>("apartment");
-  const [activeFloor, setActiveFloor] = useState<number>(3);
+  const [activeFloor, setActiveFloor] = useState<number>(4);
   const rotRef = useRef({
     yaw: -0.58,
     targetYaw: -0.58,
-    pitch: 0.44,
-    targetPitch: 0.44,
+    pitch: 0.42,
+    targetPitch: 0.42,
     dragging: false,
     lastX: 0,
     lastY: 0,
   });
 
   const activeConfig = PRESETS.find((p) => p.id === preset) || PRESETS[0];
+  const activeFloorMeta = FLOOR_LABELS[activeFloor] || FLOOR_LABELS[0];
 
   const handleSelectPreset = (cfg: PresetConfig) => {
     setPreset(cfg.id);
@@ -120,14 +129,27 @@ export default function Hero3DShowcase() {
       const y2 = p[1] * cp - z1 * sp;
       const z2 = p[1] * sp + z1 * cp;
 
-      const scale = Math.min(w, h) * 0.85;
-      const dist = 4.6;
+      const scale = Math.min(w, h) * 0.92;
+      const dist = 4.4;
       const factor = scale / (dist + z2);
       return {
         x: w * 0.5 + x1 * factor,
-        y: h * 0.58 - y2 * factor,
+        y: h * 0.62 - y2 * factor,
         z: z2,
       };
+    };
+
+    const drawPoly = (pts: Vec3[], w: number, h: number, yaw: number, pitch: number, fill: string, stroke: string) => {
+      const proj = pts.map((pt) => project(pt, w, h, yaw, pitch));
+      ctx.beginPath();
+      ctx.moveTo(proj[0].x, proj[0].y);
+      for (let i = 1; i < proj.length; i++) ctx.lineTo(proj[i].x, proj[i].y);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
     };
 
     const drawBox = (
@@ -185,7 +207,7 @@ export default function Hero3DShowcase() {
         ctx.fillStyle = f.fill;
         ctx.fill();
         ctx.strokeStyle = colors.stroke;
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 1.1;
         ctx.stroke();
       }
     };
@@ -208,25 +230,20 @@ export default function Hero3DShowcase() {
         const yaw = rotRef.current.yaw;
         const pitch = rotRef.current.pitch;
 
-        // Ground grid
+        // NHFIL Contour Grid
         ctx.save();
-        ctx.strokeStyle =
-          preset === "shariah"
-            ? "rgba(52, 211, 153, 0.16)"
-            : preset === "villa"
-            ? "rgba(251, 191, 36, 0.14)"
-            : "rgba(56, 189, 248, 0.14)";
+        ctx.strokeStyle = "rgba(0, 159, 225, 0.22)";
         ctx.lineWidth = 1;
-        for (let g = -1.6; g <= 1.61; g += 0.4) {
-          const a = project([g, -0.78, -1.6], w, h, yaw, pitch);
-          const b = project([g, -0.78, 1.6], w, h, yaw, pitch);
+        for (let g = -1.7; g <= 1.71; g += 0.425) {
+          const a = project([g, -0.82, -1.7], w, h, yaw, pitch);
+          const b = project([g, -0.82, 1.7], w, h, yaw, pitch);
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
           ctx.stroke();
 
-          const c = project([-1.6, -0.78, g], w, h, yaw, pitch);
-          const d = project([1.6, -0.78, g], w, h, yaw, pitch);
+          const c = project([-1.7, -0.82, g], w, h, yaw, pitch);
+          const d = project([1.7, -0.82, g], w, h, yaw, pitch);
           ctx.beginPath();
           ctx.moveTo(c.x, c.y);
           ctx.lineTo(d.x, d.y);
@@ -234,90 +251,114 @@ export default function Hero3DShowcase() {
         }
         ctx.restore();
 
-        // Podium base
-        drawBox(0, -0.68, 0, 2.35, 0.18, 1.95, w, h, yaw, pitch, {
-          top: "rgba(14, 42, 71, 0.94)",
-          left: "rgba(8, 27, 48, 0.96)",
-          right: "rgba(26, 59, 95, 0.96)",
-          stroke: "rgba(56, 189, 248, 0.35)",
+        // Architectural Podium Plinth
+        drawBox(0, -0.72, 0, 2.55, 0.18, 2.1, w, h, yaw, pitch, {
+          top: "rgba(30, 64, 115, 0.96)",
+          left: "rgba(12, 34, 62, 0.98)",
+          right: "rgba(22, 56, 98, 0.98)",
+          stroke: "rgba(125, 211, 252, 0.5)",
         });
 
         if (preset === "apartment") {
-          drawBox(-0.62, -0.25, 0.15, 0.72, 0.68, 0.95, w, h, yaw, pitch, {
-            top: "rgba(5, 150, 105, 0.85)",
-            left: "rgba(6, 95, 70, 0.88)",
-            right: "rgba(13, 122, 83, 0.9)",
-            stroke: "rgba(110, 231, 183, 0.5)",
-          });
-          for (let f = 0; f < 5; f++) {
-            const isActive = f === activeFloor;
-            drawBox(0.32, -0.45 + f * 0.31, -0.08, 1.08, 0.25, 1.02, w, h, yaw, pitch, {
-              top: isActive ? "rgba(0, 159, 225, 0.96)" : "rgba(30, 64, 115, 0.88)",
-              left: isActive ? "rgba(2, 102, 152, 0.94)" : "rgba(15, 38, 68, 0.9)",
-              right: isActive ? "rgba(56, 189, 248, 0.9)" : "rgba(23, 55, 94, 0.9)",
-              stroke: isActive ? "rgba(186, 230, 253, 0.95)" : "rgba(56, 189, 248, 0.32)",
-            });
-          }
-          drawBox(0.32, 0.98, -0.08, 0.65, 0.14, 0.6, w, h, yaw, pitch, {
-            top: "rgba(245, 158, 11, 0.95)",
-            left: "rgba(180, 83, 9, 0.92)",
-            right: "rgba(217, 119, 6, 0.92)",
-            stroke: "rgba(253, 230, 138, 0.8)",
-          });
-        } else if (preset === "villa") {
-          // Ground courtyard & pool
-          drawBox(-0.55, -0.54, 0.42, 0.85, 0.08, 0.75, w, h, yaw, pitch, {
-            top: "rgba(56, 189, 248, 0.82)",
-            left: "rgba(2, 132, 199, 0.85)",
-            right: "rgba(14, 165, 233, 0.85)",
+          // Tall 6-story Glass Residential Tower + Low Podium Wing
+          drawBox(-0.68, -0.35, 0.25, 0.78, 0.56, 0.95, w, h, yaw, pitch, {
+            top: "rgba(56, 189, 248, 0.9)",
+            left: "rgba(14, 116, 144, 0.92)",
+            right: "rgba(2, 132, 199, 0.94)",
             stroke: "rgba(186, 230, 253, 0.7)",
           });
-          // Ground floor wide residence
-          const f0 = activeFloor === 0 || activeFloor === 1;
-          drawBox(0.15, -0.35, -0.1, 1.65, 0.44, 1.15, w, h, yaw, pitch, {
-            top: f0 ? "rgba(245, 158, 11, 0.92)" : "rgba(30, 58, 95, 0.9)",
-            left: f0 ? "rgba(180, 83, 9, 0.9)" : "rgba(15, 38, 68, 0.92)",
-            right: f0 ? "rgba(251, 191, 36, 0.88)" : "rgba(26, 59, 95, 0.92)",
-            stroke: "rgba(253, 230, 138, 0.65)",
-          });
-          // Upper cantilevered duplex suite
-          const f1 = activeFloor >= 2;
-          drawBox(0.28, 0.12, -0.15, 1.18, 0.42, 0.95, w, h, yaw, pitch, {
-            top: f1 ? "rgba(0, 159, 225, 0.95)" : "rgba(30, 64, 115, 0.9)",
-            left: f1 ? "rgba(2, 102, 152, 0.92)" : "rgba(15, 38, 68, 0.92)",
-            right: f1 ? "rgba(56, 189, 248, 0.88)" : "rgba(23, 55, 94, 0.92)",
-            stroke: "rgba(186, 230, 253, 0.85)",
-          });
-          // Rooftop solar pergola
-          drawBox(0.28, 0.42, -0.15, 0.85, 0.12, 0.65, w, h, yaw, pitch, {
-            top: "rgba(245, 158, 11, 0.95)",
-            left: "rgba(180, 83, 9, 0.92)",
-            right: "rgba(217, 119, 6, 0.92)",
-            stroke: "rgba(253, 230, 138, 0.85)",
-          });
-        } else {
-          // Shariah Wing: Twin symmetric emerald towers + central gold dome crown
-          for (let f = 0; f < 4; f++) {
-            const isActive = f === Math.min(activeFloor, 3);
-            drawBox(-0.48, -0.42 + f * 0.32, 0, 0.72, 0.26, 0.85, w, h, yaw, pitch, {
-              top: isActive ? "rgba(16, 185, 129, 0.95)" : "rgba(6, 95, 70, 0.9)",
-              left: isActive ? "rgba(4, 120, 87, 0.94)" : "rgba(6, 78, 59, 0.92)",
-              right: isActive ? "rgba(52, 211, 153, 0.9)" : "rgba(5, 150, 105, 0.88)",
-              stroke: "rgba(167, 243, 208, 0.65)",
-            });
-            drawBox(0.48, -0.42 + f * 0.32, 0, 0.72, 0.26, 0.85, w, h, yaw, pitch, {
-              top: isActive ? "rgba(16, 185, 129, 0.95)" : "rgba(6, 95, 70, 0.9)",
-              left: isActive ? "rgba(4, 120, 87, 0.94)" : "rgba(6, 78, 59, 0.92)",
-              right: isActive ? "rgba(52, 211, 153, 0.9)" : "rgba(5, 150, 105, 0.88)",
-              stroke: "rgba(167, 243, 208, 0.65)",
+          for (let f = 0; f < 6; f++) {
+            const isHighlighted = f === activeFloor || (activeFloor === 4 && f === 5);
+            drawBox(0.28, -0.46 + f * 0.28, -0.05, 1.15, 0.22, 1.08, w, h, yaw, pitch, {
+              top: isHighlighted ? "rgba(56, 189, 248, 1)" : "rgba(38, 86, 148, 0.94)",
+              left: isHighlighted ? "rgba(0, 159, 225, 0.96)" : "rgba(18, 48, 88, 0.94)",
+              right: isHighlighted ? "rgba(125, 211, 252, 0.95)" : "rgba(28, 70, 122, 0.94)",
+              stroke: isHighlighted ? "#FFFFFF" : "rgba(125, 211, 252, 0.55)",
             });
           }
-          // Skybridge + Gold Crescent Crown
-          drawBox(0, 0.22, 0, 1.15, 0.2, 0.48, w, h, yaw, pitch, {
-            top: "rgba(212, 160, 23, 0.95)",
-            left: "rgba(161, 98, 7, 0.92)",
-            right: "rgba(245, 158, 11, 0.92)",
-            stroke: "rgba(254, 243, 199, 0.85)",
+          // Illuminated Penthouse Crown
+          drawBox(0.28, 1.16, -0.05, 0.78, 0.14, 0.72, w, h, yaw, pitch, {
+            top: "rgba(125, 211, 252, 0.98)",
+            left: "rgba(0, 159, 225, 0.95)",
+            right: "rgba(56, 189, 248, 0.95)",
+            stroke: "#FFFFFF",
+          });
+        } else if (preset === "villa") {
+          // Wide Two-Wing Dhaka Duplex Villa + Courtyard Pool + Pitched Roof
+          drawBox(-0.62, -0.56, 0.48, 0.95, 0.1, 0.85, w, h, yaw, pitch, {
+            top: "rgba(56, 189, 248, 0.92)",
+            left: "rgba(2, 132, 199, 0.9)",
+            right: "rgba(14, 165, 233, 0.92)",
+            stroke: "#E0F2FE",
+          });
+          // Left Ground Living Wing
+          drawBox(-0.35, -0.34, -0.25, 1.25, 0.52, 0.95, w, h, yaw, pitch, {
+            top: activeFloor <= 1 ? "rgba(56, 189, 248, 0.98)" : "rgba(38, 86, 148, 0.94)",
+            left: "rgba(18, 48, 88, 0.95)",
+            right: "rgba(28, 70, 122, 0.95)",
+            stroke: "rgba(186, 230, 253, 0.75)",
+          });
+          // Right Double-Height Wing
+          drawBox(0.62, -0.18, 0.05, 0.88, 0.84, 1.28, w, h, yaw, pitch, {
+            top: activeFloor >= 2 ? "rgba(56, 189, 248, 0.98)" : "rgba(38, 86, 148, 0.94)",
+            left: "rgba(0, 122, 184, 0.92)",
+            right: "rgba(56, 189, 248, 0.88)",
+            stroke: "#FFFFFF",
+          });
+          // Pitched Architectural Roof Slopes over Left Wing
+          drawPoly(
+            [
+              [-0.98, -0.08, -0.73],
+              [0.28, -0.08, -0.73],
+              [0.28, 0.34, -0.25],
+              [-0.98, 0.34, -0.25],
+            ],
+            w, h, yaw, pitch, "rgba(0, 159, 225, 0.95)", "#E0F2FE"
+          );
+          drawPoly(
+            [
+              [-0.98, -0.08, 0.23],
+              [0.28, -0.08, 0.23],
+              [0.28, 0.34, -0.25],
+              [-0.98, 0.34, -0.25],
+            ],
+            w, h, yaw, pitch, "rgba(125, 211, 252, 0.95)", "#FFFFFF"
+          );
+        } else {
+          // Shariah Wing: Arched Geometric Pavilion + Twin Emerald Wings + Central Dome
+          for (let f = 0; f < 4; f++) {
+            const hl = f === Math.min(activeFloor, 3);
+            drawBox(-0.62, -0.44 + f * 0.28, 0, 0.68, 0.22, 0.92, w, h, yaw, pitch, {
+              top: hl ? "rgba(52, 211, 153, 0.98)" : "rgba(16, 185, 129, 0.82)",
+              left: "rgba(6, 95, 70, 0.95)",
+              right: "rgba(5, 150, 105, 0.92)",
+              stroke: "rgba(167, 243, 208, 0.8)",
+            });
+            drawBox(0.62, -0.44 + f * 0.28, 0, 0.68, 0.22, 0.92, w, h, yaw, pitch, {
+              top: hl ? "rgba(52, 211, 153, 0.98)" : "rgba(16, 185, 129, 0.82)",
+              left: "rgba(6, 95, 70, 0.95)",
+              right: "rgba(5, 150, 105, 0.92)",
+              stroke: "rgba(167, 243, 208, 0.8)",
+            });
+          }
+          // Central Pavilion Bridge & Stepped Dome Crown
+          drawBox(0, 0.24, 0, 1.38, 0.22, 0.64, w, h, yaw, pitch, {
+            top: "rgba(56, 189, 248, 0.95)",
+            left: "rgba(2, 132, 199, 0.94)",
+            right: "rgba(14, 165, 233, 0.94)",
+            stroke: "#FFFFFF",
+          });
+          drawBox(0, 0.48, 0, 0.72, 0.22, 0.52, w, h, yaw, pitch, {
+            top: "rgba(251, 191, 36, 0.98)",
+            left: "rgba(180, 83, 9, 0.94)",
+            right: "rgba(245, 158, 11, 0.95)",
+            stroke: "#FEF3C7",
+          });
+          drawBox(0, 0.68, 0, 0.36, 0.18, 0.32, w, h, yaw, pitch, {
+            top: "#FDE68A",
+            left: "rgba(217, 119, 6, 0.95)",
+            right: "rgba(245, 158, 11, 0.95)",
+            stroke: "#FFFFFF",
           });
         }
       }
@@ -353,24 +394,22 @@ export default function Hero3DShowcase() {
   };
 
   return (
-    <div className="relative p-2 sm:p-3">
-      {/* Property Preset Switcher */}
+    <div className="relative p-1 sm:p-2">
+      {/* Property Preset Switcher + Affordance */}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
         <div className="inline-flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-300">
-          <Building2 className="w-3.5 h-3.5 text-nhfil-blue" />
-          <span>{lang === "bn" ? "৩ডি প্রোপার্টি মডেল" : "3D Property Stage"}</span>
+          <Move3d className="w-4 h-4 text-[#009fe1]" />
+          <span>{lang === "bn" ? "ঘোরান · ফ্লোর দেখুন" : "Drag to Orbit · Click Floors"}</span>
         </div>
-        <div className="flex items-center gap-1 bg-white/5 p-0.5 rounded-full backdrop-blur-md">
+        <div className="flex items-center gap-1 bg-white/10 p-0.5 rounded-full backdrop-blur-md">
           {PRESETS.map((cfg) => (
             <button
               key={cfg.id}
               type="button"
               onClick={() => handleSelectPreset(cfg)}
-              className={`px-2.5 py-1 rounded-full text-[10px] font-bold transition-all ${
+              className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all ${
                 preset === cfg.id
-                  ? cfg.id === "shariah"
-                    ? "bg-emerald-500 text-slate-950"
-                    : "bg-nhfil-blue text-white"
+                  ? "bg-[#009fe1] text-white shadow-sm"
                   : "text-slate-300 hover:text-white"
               }`}
             >
@@ -380,8 +419,9 @@ export default function Hero3DShowcase() {
         </div>
       </div>
 
-      {/* Seamless 3D Canvas */}
-      <div className="relative h-64 sm:h-80 w-full rounded-2xl overflow-hidden">
+      {/* Large Brightly Lit Seamless 3D Stage */}
+      <div className="relative h-[400px] lg:h-[480px] w-full rounded-3xl overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,159,225,0.22),transparent_68%)]" />
         <canvas
           ref={canvasRef}
           onPointerDown={onPointerDown}
@@ -389,24 +429,24 @@ export default function Hero3DShowcase() {
           onPointerUp={onPointerUp}
           onPointerLeave={onPointerUp}
           aria-label="Interactive 3D architectural building model"
-          className="w-full h-full cursor-grab active:cursor-grabbing touch-none block"
+          className="relative z-10 w-full h-full cursor-grab active:cursor-grabbing touch-none block"
         />
 
         {/* Floating Glass Stat Pills */}
-        <div className="pointer-events-none absolute top-3 left-3 px-3.5 py-2 rounded-2xl bg-slate-900/65 backdrop-blur-md shadow-lg">
-          <p className="text-[10px] uppercase tracking-wider text-slate-300 font-semibold">
-            {lang === "bn" ? "সর্বোচ্চ অর্থায়ন" : "Financing Structure"}
+        <div className="pointer-events-none absolute top-4 left-4 z-20 px-4 py-2.5 rounded-2xl bg-[#040B16]/75 backdrop-blur-md border border-white/10 shadow-xl">
+          <p className="text-[10px] uppercase tracking-wider text-sky-300 font-semibold">
+            {lang === "bn" ? activeFloorMeta.bn : activeFloorMeta.en}
           </p>
-          <p className="text-sm font-black text-white tabular-nums">
+          <p className="text-sm font-black text-white tabular-nums mt-0.5">
             {lang === "bn" ? activeConfig.ltvBn : activeConfig.ltvEn}
           </p>
         </div>
 
-        <div className="pointer-events-none absolute bottom-3 right-3 px-3.5 py-2 rounded-2xl bg-emerald-950/75 backdrop-blur-md shadow-lg flex items-center space-x-2">
+        <div className="pointer-events-none absolute bottom-4 right-4 z-20 px-4 py-2.5 rounded-2xl bg-[#040B16]/75 backdrop-blur-md border border-emerald-400/30 shadow-xl flex items-center space-x-2">
           <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
           <div>
             <p className="text-[10px] uppercase tracking-wider text-emerald-300 font-semibold">
-              {lang === "bn" ? "রেট / কাঠামো" : "Rate / Structure"}
+              {lang === "bn" ? "রেট / কাঠামো" : "Indicative Rate"}
             </p>
             <p className="text-xs font-extrabold text-white tabular-nums">
               {lang === "bn" ? activeConfig.rateBn : activeConfig.rateEn}
@@ -415,35 +455,34 @@ export default function Hero3DShowcase() {
         </div>
       </div>
 
-      {/* Floor Selector + Instant Pre-Qualify CTA */}
+      {/* Labelled Floor Badges + Pre-Qualify CTA */}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
-        <div className="flex items-center gap-1">
-          <span className="text-[11px] font-semibold text-slate-400 mr-1 flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-sky-400" />
-            {lang === "bn" ? "ফ্লোর:" : "Level:"}
-          </span>
-          {[1, 2, 3, 4, 5].map((lvl, idx) => (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Building2 className="w-3.5 h-3.5 text-sky-400 mr-0.5" />
+          {FLOOR_LABELS.map((lvl) => (
             <button
-              key={lvl}
+              key={lvl.id}
               type="button"
-              onClick={() => setActiveFloor(idx)}
-              className={`px-2 py-1 rounded-lg text-[11px] font-bold transition-all ${
-                activeFloor === idx
-                  ? "bg-nhfil-blue text-white shadow-md"
+              onClick={() => setActiveFloor(lvl.id)}
+              title={lang === "bn" ? lvl.bn : lvl.en}
+              className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all ${
+                activeFloor === lvl.id
+                  ? "bg-[#009fe1] text-white shadow-md"
                   : "bg-white/10 text-slate-300 hover:bg-white/20"
               }`}
             >
-              L{lvl}
+              {lang === "bn" ? lvl.bn : lvl.en}
             </button>
           ))}
         </div>
 
         <Link
           href={activeConfig.applyHref}
-          className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-white text-slate-950 hover:bg-sky-100 text-[11px] font-bold transition-colors shadow-md"
+          className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-[#009fe1] hover:bg-sky-400 text-white text-xs font-bold transition-colors shadow-lg"
         >
+          <Sparkles className="w-3.5 h-3.5" />
           <span>{lang === "bn" ? "প্রাক-যোগ্যতা যাচাই" : "Pre-Qualify"}</span>
-          <ArrowRight className="w-3 h-3" />
+          <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
     </div>

@@ -11,7 +11,7 @@ interface SafeImageProps extends Omit<ImageProps, "onError"> {
 export default function SafeImage({
   src,
   alt,
-  fallbackSrc = "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80",
+  fallbackSrc = "/images/dhaka-apartment-dusk.jpg",
   className = "",
   wrapperClassName = "",
   sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
@@ -21,29 +21,34 @@ export default function SafeImage({
   height,
   ...props
 }: SafeImageProps) {
+  const isLocalPhoto = typeof src === "string" && src.startsWith("/images/");
   const [imgSrc, setImgSrc] = useState(src);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!isLocalPhoto);
 
   return (
     <div
       className={`relative overflow-hidden ${fill ? "w-full h-full" : "inline-block"} ${wrapperClassName}`}
     >
       {loading && (
-        <div className="absolute inset-0 bg-slate-200 animate-pulse z-10" />
+        <div className="absolute inset-0 bg-slate-200/70 animate-pulse z-10 pointer-events-none" />
       )}
       <Image
         {...props}
         src={imgSrc}
         alt={alt || "National Housing Finance PLC"}
         sizes={sizes}
-        priority={priority}
+        priority={priority || isLocalPhoto}
+        loading="eager"
+        unoptimized
         fill={fill}
         width={!fill ? width : undefined}
         height={!fill ? height : undefined}
-        className={`${className} ${loading ? "scale-105 blur-sm" : "scale-100 blur-0"} transition-all duration-500`}
+        className={`${className} ${loading ? "opacity-90" : "opacity-100"} transition-opacity duration-300`}
         onLoad={() => setLoading(false)}
         onError={() => {
-          setImgSrc(fallbackSrc);
+          if (imgSrc !== fallbackSrc) {
+            setImgSrc(fallbackSrc);
+          }
           setLoading(false);
         }}
       />
