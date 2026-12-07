@@ -3,6 +3,7 @@ import Link from "next/link";
 import { newsNoticesData } from "@/data/news";
 import { Newspaper, Calendar, Download, Pin, ChevronRight, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
+import LocalizedHeader from "@/components/ui/LocalizedHeader";
 
 export const metadata: Metadata = {
   title: "Notice Board & Announcements",
@@ -23,18 +24,15 @@ export default function NoticeBoardPage() {
         </div>
 
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-nhfil-blue/10 text-nhfil-blue text-xs font-bold uppercase tracking-wider">
-            <Newspaper className="w-4 h-4" />
-            <span>Corporate Communications</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading">
-            Official Notice Board & Circulars
-          </h1>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Statutory notifications, shareholder meetings, dividend declarations, regulatory updates, and public disclosures from National Housing Finance PLC.
-          </p>
-        </div>
+        <LocalizedHeader
+          badgeEn="Corporate Communications"
+          badgeBn="কর্পোরেট যোগাযোগ"
+          titleEn="Official Notice Board & Circulars"
+          titleBn="অফিসিয়াল নোটিশ বোর্ড ও সার্কুলার"
+          descEn="Statutory notifications, shareholder meetings, dividend declarations, regulatory updates, and public disclosures from National Housing Finance PLC."
+          descBn="ন্যাশনাল হাউজিং ফাইন্যান্স পিএলসি-এর বিধিবদ্ধ বিজ্ঞপ্তি, বার্ষিক সাধারণ সভা, লভ্যাংশ ঘোষণা ও নিয়ন্ত্রক তথ্য।"
+          icon={<Newspaper className="w-4 h-4" />}
+        />
 
         {/* Notices List */}
         <div className="space-y-4">

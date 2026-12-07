@@ -14,8 +14,10 @@ import {
   ShieldCheck,
   ChevronRight
 } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function ContactUsPage() {
+  const { lang } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -46,13 +48,15 @@ export default function ContactUsPage() {
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-nhfil-blue/10 text-nhfil-blue text-xs font-bold uppercase tracking-wider">
             <Mail className="w-4 h-4" />
-            <span>Connect with NHFIL</span>
+            <span>{lang === "bn" ? "যোগাযোগ ডেস্ক" : "Connect with NHFIL"}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading">
-            Get in Touch with Our Team
+            {lang === "bn" ? "আমাদের টিমের সাথে যোগাযোগ করুন" : "Get in Touch with Our Team"}
           </h1>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Have an inquiry regarding loan eligibility, opening a Kotipoti scheme, or need assistance? Reach out to our team or visit our offices.
+            {lang === "bn"
+              ? "ঋণ যোগ্যতা, কোটিপতি স্কিম বা যেকোনো সহায়তার জন্য আমাদের সাথে যোগাযোগ করুন অথবা শাখা পরিদর্শন করুন।"
+              : "Have an inquiry regarding loan eligibility, opening a Kotipoti scheme, or need assistance? Reach out to our team or visit our offices."}
           </p>
         </div>
 

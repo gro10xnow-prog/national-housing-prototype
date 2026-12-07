@@ -16,128 +16,27 @@ export interface NavItem {
 
 export const navigationData: NavItem[] = [
   {
-    label: "Home",
-    href: "/",
-  },
-  {
-    label: "About Us",
-    href: "/company-profile",
-    children: [
-      {
-        heading: "Corporate Identity",
-        items: [
-          {
-            label: "Company Profile",
-            href: "/company-profile",
-            description: "25+ years of housing finance heritage & institutional journey",
-          },
-          {
-            label: "Mission, Vision & Values",
-            href: "/mission-vision",
-            description: "Guiding principles driving equal shelter access & social impact",
-          },
-          {
-            label: "Board of Directors",
-            href: "/board-of-directors",
-            description: "Distinguished board representation from leading institutions",
-          },
-          {
-            label: "CSR Initiatives",
-            href: "/csr",
-            description: "Healthcare, education, and cold relief community impact",
-          },
-        ],
-      },
-      {
-        heading: "Governance & Compliance",
-        items: [
-          {
-            label: "Citizen's Charter",
-            href: "/citizen-charter",
-            description: "Bangladesh Bank mandated standard turnaround times",
-            badge: "Mandatory",
-          },
-          {
-            label: "AML & CFT Framework",
-            href: "/aml-policy",
-            description: "Statutory anti-money laundering compliance declarations",
-          },
-          {
-            label: "Careers at NHFIL",
-            href: "/career",
-            description: "Workplace culture, employee benefits & active vacancies",
-            badge: "Hiring",
-          },
-          {
-            label: "Frequently Asked Questions",
-            href: "/faq",
-            description: "Instant answers for loans, deposits, and documentation",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    label: "Loans",
+    label: "Products",
     href: "/loans",
     children: [
       {
-        heading: "Home Mortgage Loans",
+        heading: "Home & Commercial Loans",
         items: [
-          { label: "Flat Purchase Loan", href: "/loans/5", description: "Finance your apartment purchase across cities" },
-          { label: "Self Construction Loan", href: "/loans/11", description: "Build your dream home on your freehold land" },
-          { label: "Group Home Loan", href: "/loans/12", description: "Co-purchase and develop multi-unit projects" },
-          { label: "NRB Home Financing", href: "/loans/13", description: "Tailored mortgages for non-resident Bangladeshis", badge: "Global" },
-          { label: "Renovation Loan", href: "/loans/14", description: "Remodel and upgrade your living spaces" },
-          { label: "Housing Plot Purchase", href: "/loans/15", description: "Acquire approved residential land plots" },
+          { label: "All 17 Loan Products", href: "/loans", description: "Complete mortgage, commercial & SME financing catalog" },
+          { label: "Flat Purchase Loan", href: "/loans/5", description: "Up to 70% apartment financing across cities" },
+          { label: "Self Construction Loan", href: "/loans/11", description: "Build on your freehold land with phased disbursement" },
+          { label: "NRB Home Financing", href: "/loans/13", description: "Dedicated mortgages for expatriates", badge: "Global" },
+          { label: "SONIRVOR & SME Finance", href: "/loans/21", description: "Working capital, 7% NARI & industrial lease" },
         ],
       },
       {
-        heading: "Commercial & Project",
+        heading: "Deposit & Wealth Schemes",
         items: [
-          { label: "Commercial Space Purchase", href: "/loans/16", description: "Own business offices and professional chambers" },
-          { label: "Any Purpose Property Loan", href: "/loans/17", description: "Equity release for education or enterprise" },
-          { label: "Real Estate Project Loan", href: "/loans/18", description: "Structured finance for property developers" },
-          { label: "Term Finance", href: "/loans/19", description: "Medium & long term corporate funding" },
-          { label: "Lease Finance", href: "/loans/20", description: "Procure capital machinery & commercial fleets" },
-        ],
-      },
-      {
-        heading: "SME Finance Schemes",
-        items: [
-          { label: "SONIRVOR (Small Business)", href: "/loans/21", description: "Working capital for retailers & distributors" },
-          { label: "SONIRVOR NARI", href: "/loans/22", description: "Subsidized loans for female entrepreneurs", badge: "7.0% APR" },
-          { label: "JAGARON", href: "/loans/23", description: "Growth capital for medium enterprise scale" },
-          { label: "KRISTI", href: "/loans/24", description: "Micro-SME support for artisans & handicrafts" },
-          { label: "Agro Processing Industries", href: "/loans/25", description: "Food processing & cold chain financing" },
-          { label: "JICA Fund Facility", href: "/loans/26", description: "Low-cost industrial safety & green upgrade", badge: "Low Cost" },
-        ],
-      },
-    ],
-  },
-  {
-    label: "Deposits",
-    href: "/deposits",
-    children: [
-      {
-        heading: "Wealth Building Schemes",
-        items: [
-          { label: "National Housing Kotipoti Scheme", href: "/deposits/10", description: "Reach BDT 1 Crore through systematic savings", badge: "Most Popular" },
-          { label: "Millionaire Scheme", href: "/deposits/9", description: "Achieve BDT 10 Lakhs+ with flexible tenures" },
-          { label: "Monthly Savings Scheme (MSS)", href: "/deposits/7", description: "Classic household disciplined savings plan" },
-          { label: "Housing Deposit Scheme", href: "/deposits/1", description: "Save down-payment & qualify for 4X home loan", badge: "Home Loan" },
-          { label: "Mohila Savings Scheme", href: "/deposits/5", description: "Higher return yields exclusively for women" },
-          { label: "Education Pension Scheme", href: "/deposits/3", description: "Targeted funds for university & career goals" },
-        ],
-      },
-      {
-        heading: "Fixed Deposits (TDR)",
-        items: [
-          { label: "Term Deposit Receipt (TDR)", href: "/deposits/6", description: "Highest yield capital protection (3-36 mos)" },
-          { label: "Periodical Income Scheme", href: "/deposits/8", description: "Receive steady monthly or quarterly cash flow", badge: "Monthly Payout" },
-          { label: "Senior Citizen Term Deposit", href: "/deposits/4", description: "Premium bonus rate & priority branch service" },
-          { label: "Money Multiplier Scheme", href: "/deposits/2", description: "Double or triple your investment with zero risk" },
-          { label: "Schedule of Rates", href: "/interest-rates", description: "Official published interest & profit rate sheet", badge: "Rates" },
+          { label: "All 10 Deposit Schemes", href: "/deposits", description: "High-yield savings & term investment portfolio" },
+          { label: "National Housing Kotipoti", href: "/deposits/10", description: "Reach BDT 1 Crore through monthly savings", badge: "Popular" },
+          { label: "Millionaire Scheme", href: "/deposits/9", description: "Build BDT 10 Lakhs+ with flexible tenures" },
+          { label: "Term Deposit (TDR)", href: "/deposits/6", description: "Fixed deposit capital protection (3–36 mos)" },
+          { label: "Schedule of Rates", href: "/interest-rates", description: "Official published interest & profit rates", badge: "Rates" },
         ],
       },
     ],
@@ -150,10 +49,10 @@ export const navigationData: NavItem[] = [
       {
         heading: "Islamic Mudaraba Deposits",
         items: [
+          { label: "Islamic Wing Overview", href: "/islamic", description: "100% Riba-free Shariah-supervised banking" },
           { label: "Mudaraba Term Deposit (MTDR)", href: "/islamic#deposits", description: "Halal profit-sharing fixed deposit receipts" },
-          { label: "Mudaraba Kotipoti Scheme", href: "/islamic#deposits", description: "Shariah-compliant BDT 1 Crore accumulation" },
-          { label: "Mudaraba Monthly Savings (MMSS)", href: "/islamic#deposits", description: "Riba-free monthly recurring contributions" },
-          { label: "Mudaraba Hajj Deposit Scheme", href: "/islamic#deposits", description: "Dedicated savings for Holy Hajj pilgrimage", badge: "Hajj" },
+          { label: "Mudaraba Kotipoti & MMSS", href: "/islamic#deposits", description: "Shariah-compliant wealth & monthly savings" },
+          { label: "Mudaraba Hajj Scheme", href: "/islamic#deposits", description: "Dedicated savings for Holy Hajj pilgrimage", badge: "Hajj" },
         ],
       },
       {
@@ -168,37 +67,49 @@ export const navigationData: NavItem[] = [
     ],
   },
   {
-    label: "Calculators",
+    label: "Tools",
     href: "/calculator",
     children: [
       {
-        heading: "Self-Service Banking Utilities",
+        heading: "Self-Service Banking Tools",
         items: [
-          { label: "EMI & Amortization Calculator", href: "/calculator", description: "Calculate monthly installment, total interest & printable quote", badge: "Quote" },
-          { label: "Product Comparison Matrix", href: "/compare", description: "Side-by-side spec comparison for loans & deposits", badge: "New" },
+          { label: "EMI & Amortization Calculator", href: "/calculator", description: "Forecast monthly EMI, interest & printable quote", badge: "Quote" },
+          { label: "AI Loan Concierge & Apply", href: "/apply", description: "Instant LTV/DBR pre-qualification & online application", badge: "AI" },
+          { label: "Product Comparison Matrix", href: "/compare", description: "Side-by-side spec comparison for loans & deposits" },
           { label: "Track Application Status", href: "/track-application", description: "Real-time 5-stage underwriting progress tracker", badge: "Tracker" },
-          { label: "Forms & Downloads Center", href: "/downloads", description: "Physical loan application packs & schedules of charges" },
+          { label: "Forms & Downloads Center", href: "/downloads", description: "Application packs & schedules of charges" },
         ],
       },
     ],
   },
   {
-    label: "Investor Relations",
-    href: "/investor-relations",
+    label: "Governance",
+    href: "/company-profile",
     children: [
       {
-        heading: "Financial Reports & Notices",
+        heading: "Corporate & Board",
         items: [
-          { label: "Audited Annual Reports", href: "/investor-relations", description: "Complete annual balance sheets & audit notes" },
-          { label: "Quarterly Financial Statements", href: "/investor-relations", description: "Half-yearly & un-audited PSI disclosures" },
-          { label: "Official Notice Board", href: "/notice-board", description: "AGM notices, dividend payouts, and press circulars", badge: "Notices" },
-          { label: "Shareholding Pattern", href: "/investor-relations#shareholding", description: "Institutional, sponsor, and public distribution" },
+          { label: "Company Profile", href: "/company-profile", description: "25+ years of housing finance heritage" },
+          { label: "Mission, Vision & Values", href: "/mission-vision", description: "Guiding principles & institutional purpose" },
+          { label: "Board of Directors", href: "/board-of-directors", description: "Distinguished leadership & committee structure" },
+          { label: "Investor Relations", href: "/investor-relations", description: "Annual reports, quarterly PSI & shareholding" },
+          { label: "Official Notice Board", href: "/notice-board", description: "AGM notices, dividends & regulatory circulars", badge: "Notices" },
+        ],
+      },
+      {
+        heading: "Compliance & Policies",
+        items: [
+          { label: "Citizen's Charter", href: "/citizen-charter", description: "Bangladesh Bank standard turnaround SLAs", badge: "Mandatory" },
+          { label: "AML & CFT Framework", href: "/aml-policy", description: "Statutory anti-money laundering compliance" },
+          { label: "CSR Initiatives", href: "/csr", description: "Healthcare, education & community impact" },
+          { label: "Careers at NHFIL", href: "/career", description: "Workplace culture & active vacancies" },
+          { label: "FAQ & Contact Desk", href: "/faq", description: "Quick answers & branch support" },
         ],
       },
     ],
   },
   {
-    label: "Locate Us",
+    label: "Branches",
     href: "/location",
   },
 ];

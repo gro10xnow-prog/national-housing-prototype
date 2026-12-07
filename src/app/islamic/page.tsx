@@ -15,8 +15,10 @@ import {
   Award
 } from "lucide-react";
 import ApplyModal from "@/components/tools/ApplyModal";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function IslamicWingPage() {
+  const { lang } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<"all" | "deposit" | "investment">("all");
   const [isApplyOpen, setIsApplyOpen] = useState(false);
 
@@ -32,31 +34,33 @@ export default function IslamicWingPage() {
           <div className="relative z-10 max-w-3xl space-y-6">
             <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold uppercase tracking-wider">
               <Moon className="w-3.5 h-3.5" />
-              <span>Certified Shariah Banking Wing</span>
+              <span>{lang === "bn" ? "শরীয়াহ অনুমোদিত ইসলামিক ব্যাংকিং উইং" : "Certified Shariah Banking Wing"}</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-black font-heading tracking-tight leading-tight">
-              Islamic Banking & Financing (ইসলামিক উইং)
+              {lang === "bn" ? "ইসলামিক ব্যাংকিং ও শরীয়াহ অর্থায়ন" : "Islamic Banking & Financing"}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-200 leading-relaxed text-justify">
-              National Housing Islamic Banking operates in strict conformity with the rules and principles of Islamic Shariah. Free from Riba (interest), Gharar (excessive uncertainty), and Maysir (gambling), we channel your savings solely into productive halal socio-economic investments.
+              {lang === "bn"
+                ? "ন্যাশনাল হাউজিং ইসলামিক ব্যাংকিং সম্পূর্ণ ইসলামী শরীয়াহ নীতিমালা অনুযায়ী পরিচালিত। সুদমুক্ত মুদারাবা আমানত ও এইচপিএসএম আবাসন অংশীদারি।"
+                : "National Housing Islamic Banking operates in strict conformity with the rules and principles of Islamic Shariah. Free from Riba (interest), Gharar (excessive uncertainty), and Maysir (gambling), we channel your savings solely into productive halal socio-economic investments."}
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
               <button
                 onClick={() => setIsApplyOpen(true)}
-                className="px-6 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm rounded-xl shadow-lg transition-all flex items-center space-x-2"
+                className="px-6 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm rounded-full shadow-lg transition-all flex items-center space-x-2"
               >
-                <span>Apply for Islamic Financing</span>
+                <span>{lang === "bn" ? "ইসলামিক অর্থায়নের আবেদন" : "Apply for Islamic Financing"}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <a
                 href="#shariah"
-                className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm rounded-xl backdrop-blur-sm border border-white/20 transition-all"
+                className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm rounded-full backdrop-blur-sm border border-white/20 transition-all"
               >
-                Shariah Supervisory Committee
+                {lang === "bn" ? "শরীয়াহ সুপারভাইজরি কমিটি" : "Shariah Supervisory Committee"}
               </a>
             </div>
           </div>
@@ -160,7 +164,7 @@ export default function IslamicWingPage() {
         </div>
 
         {/* Shariah Supervisory Committee Section */}
-        <div id="shariah" className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl space-y-8">
+        <div id="shariah" className="bg-white rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] space-y-8 mb-12">
           <div className="max-w-3xl">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-2">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -202,7 +206,7 @@ export default function IslamicWingPage() {
         </div>
 
         {/* Comparison: Islamic vs Conventional Framework */}
-        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl space-y-6">
+        <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] space-y-6">
           <div className="max-w-2xl">
             <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">
               Clarity & Transparency

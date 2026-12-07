@@ -36,7 +36,7 @@ export default function CtaBand() {
             <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
               <button
                 onClick={() => setIsApplyOpen(true)}
-                className="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg transition-all flex items-center space-x-2"
+                className="px-6 py-3.5 rounded-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg transition-all flex items-center space-x-2"
               >
                 <span>{lang === "bn" ? "অনলাইনে আবেদন করুন" : "Apply Online Now"}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -44,7 +44,7 @@ export default function CtaBand() {
 
               <Link
                 href="/calculator"
-                className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center space-x-2"
+                className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center space-x-2"
               >
                 <Calculator className="w-4 h-4 text-nhfil-blue" />
                 <span>{lang === "bn" ? "ইএমআই হিসাব করুন" : "Calculate EMI"}</span>

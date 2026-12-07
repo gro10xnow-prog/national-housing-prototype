@@ -5,8 +5,10 @@ import Link from "next/link";
 import { directors, Director } from "@/data/directors";
 import { Users, ShieldCheck, ChevronRight, Award, Building, Filter } from "lucide-react";
 import SafeImage from "@/components/ui/SafeImage";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function BoardOfDirectorsPage() {
+  const { lang } = useLanguage();
   const [filter, setFilter] = useState<"all" | "ec" | "ac">("all");
 
   const filteredDirectors = directors.filter((d) => {
@@ -36,13 +38,15 @@ export default function BoardOfDirectorsPage() {
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-nhfil-blue/10 text-nhfil-blue text-xs font-bold uppercase tracking-wider">
             <Users className="w-4 h-4" />
-            <span>Corporate Governance</span>
+            <span>{lang === "bn" ? "কর্পোরেট সুশাসন" : "Corporate Governance"}</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading">
-            Honorable Board of Directors
+            {lang === "bn" ? "সম্মানিত পরিচালনা পর্ষদ" : "Honorable Board of Directors"}
           </h1>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Distinguished leaders representing Bangladesh&apos;s apex financial institutions, insurance corporations, and public administration.
+            {lang === "bn"
+              ? "বাংলাদেশের শীর্ষস্থানীয় আর্থিক প্রতিষ্ঠান, বীমা কর্পোরেশন ও সরকারি প্রশাসনের বিশিষ্ট নেতৃবৃন্দ।"
+              : "Distinguished leaders representing Bangladesh's apex financial institutions, insurance corporations, and public administration."}
           </p>
 
           {/* Committee Filter Tabs */}

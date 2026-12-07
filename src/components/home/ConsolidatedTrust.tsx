@@ -133,7 +133,7 @@ export default function ConsolidatedTrust() {
             </div>
             <Link
               href="/board-of-directors"
-              className="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-nhfil-blue hover:border-nhfil-blue text-xs font-bold uppercase tracking-wider transition-colors"
+              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-white shadow-[0_4px_16px_rgb(0,0,0,0.04)] text-slate-700 hover:text-nhfil-blue text-xs font-bold uppercase tracking-wider transition-colors"
             >
               <span>View Full Board</span>
               <ArrowRight className="w-4 h-4" />

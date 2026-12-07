@@ -200,7 +200,7 @@ export default function HeroSlider() {
               <div className="flex flex-wrap items-center gap-4 pt-4">
                 <Link
                   href={slide.ctaPrimaryLink}
-                  className="px-6 py-3.5 rounded-xl bg-nhfil-blue hover:bg-nhfil-blue-600 text-white font-bold text-sm shadow-xl shadow-nhfil-blue/30 hover:shadow-2xl transition-all flex items-center space-x-2 group"
+                  className="px-6 py-3.5 rounded-full bg-nhfil-blue hover:bg-nhfil-blue-600 text-white font-bold text-sm shadow-xl shadow-nhfil-blue/30 hover:shadow-2xl transition-all flex items-center space-x-2 group"
                 >
                   <span>{slide.ctaPrimary}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -208,7 +208,7 @@ export default function HeroSlider() {
 
                 <Link
                   href={slide.ctaSecondaryLink}
-                  className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-bold text-sm transition-all flex items-center space-x-2"
+                  className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-bold text-sm transition-all flex items-center space-x-2"
                 >
                   <Calculator className="w-4 h-4 text-nhfil-blue" />
                   <span>{slide.ctaSecondary}</span>

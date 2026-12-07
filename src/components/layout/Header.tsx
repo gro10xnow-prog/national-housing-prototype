@@ -81,27 +81,17 @@ export default function Header() {
   };
 
   const getLocalizedLabel = (label: string) => {
-    if (lang !== "bn") {
-      if (label === "Investor Relations") return "Investors";
-      if (label === "Locate Us") return "Branches";
-      return label;
-    }
+    if (lang !== "bn") return label;
     switch (label) {
-      case "Home":
-        return strings.nav.home;
-      case "About Us":
-        return strings.nav.aboutUs;
-      case "Loans":
-        return strings.nav.loans;
-      case "Deposits":
-        return strings.nav.deposits;
+      case "Products":
+        return "পণ্য ও সেবা";
       case "Islamic Wing":
         return strings.nav.islamicWing;
-      case "Calculators":
-        return strings.nav.calculators;
-      case "Investor Relations":
-        return strings.nav.investorRelations;
-      case "Locate Us":
+      case "Tools":
+        return "টুলস ও ক্যালকুলেটর";
+      case "Governance":
+        return "সুশাসন ও তথ্য";
+      case "Branches":
         return strings.nav.locateUs;
       default:
         return label;
@@ -147,8 +137,8 @@ export default function Header() {
               </Link>
             </div>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden xl:flex items-center space-x-0.5 2xl:space-x-1" aria-label="Main Navigation">
+            {/* Desktop Navigation (Clean 5-Item Bar) */}
+            <nav className="hidden xl:flex items-center space-x-2" aria-label="Main Navigation">
               {navigationData.map((item) => {
                 const isActive = pathname === item.href;
                 const hasChildren = item.children && item.children.length > 0;
@@ -164,10 +154,10 @@ export default function Header() {
                       href={item.href}
                       aria-haspopup={hasChildren ? "true" : undefined}
                       aria-expanded={hasChildren ? activeMegaMenu === item.label : undefined}
-                      className={`px-1.5 py-1.5 2xl:px-2.5 rounded-lg text-[11px] 2xl:text-xs font-bold uppercase tracking-wide whitespace-nowrap flex items-center space-x-0.5 2xl:space-x-1 transition-all ${
+                      className={`px-3 py-2 rounded-full text-xs font-bold uppercase tracking-wide whitespace-nowrap flex items-center space-x-1 transition-all ${
                         isActive
-                          ? "text-nhfil-blue bg-nhfil-blue/5"
-                          : "text-slate-700 hover:text-nhfil-blue hover:bg-slate-50"
+                          ? "text-nhfil-blue bg-nhfil-blue/10"
+                          : "text-slate-700 hover:text-nhfil-blue hover:bg-slate-100/70"
                       }`}
                     >
                       <span>{getLocalizedLabel(item.label)}</span>
@@ -230,11 +220,11 @@ export default function Header() {
             <div className="hidden sm:flex items-center space-x-2 shrink-0">
               <button
                 onClick={() => setIsSearchOpen(true)}
-                className="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-600 hover:text-slate-900 text-xs font-semibold flex items-center space-x-1.5 transition-all border border-slate-200/60 shrink-0 whitespace-nowrap"
+                className="px-3.5 py-2 rounded-full bg-slate-100 hover:bg-slate-200/80 active:scale-95 text-slate-600 hover:text-slate-900 text-xs font-semibold flex items-center space-x-1.5 transition-all border border-slate-200/60 shrink-0 whitespace-nowrap"
                 aria-label="Search site (Ctrl+K)"
               >
                 <Search className="w-3.5 h-3.5 text-slate-500" />
-                <span className="hidden 2xl:inline">{lang === "bn" ? "অনুসন্ধান..." : "Search..."}</span>
+                <span>{lang === "bn" ? "অনুসন্ধান" : "Search"}</span>
               </button>
 
               <button

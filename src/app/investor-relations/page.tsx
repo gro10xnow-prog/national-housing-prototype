@@ -10,6 +10,7 @@ import {
   Landmark,
   PieChart
 } from "lucide-react";
+import LocalizedHeader from "@/components/ui/LocalizedHeader";
 
 export default function InvestorRelationsPage() {
   const financialReports = [
@@ -45,18 +46,15 @@ export default function InvestorRelationsPage() {
         </div>
 
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-nhfil-blue/10 text-nhfil-blue text-xs font-bold uppercase tracking-wider">
-            <TrendingUp className="w-4 h-4" />
-            <span>Market Transparency</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading">
-            Investor Relations & Disclosures
-          </h1>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Statutory financial reports, corporate governance disclosures, AGM notices, and shareholding records of National Housing Finance PLC.
-          </p>
-        </div>
+        <LocalizedHeader
+          badgeEn="Market Transparency"
+          badgeBn="বাজার স্বচ্ছতা"
+          titleEn="Investor Relations & Disclosures"
+          titleBn="বিনিয়োগকারী সম্পর্ক ও আর্থিক প্রকাশনা"
+          descEn="Statutory financial reports, corporate governance disclosures, AGM notices, and shareholding records of National Housing Finance PLC."
+          descBn="ন্যাশনাল হাউজিং ফাইন্যান্স পিএলসি-এর নিরীক্ষিত আর্থিক প্রতিবেদন, কর্পোরেট সুশাসন প্রকাশনা, এজিএম বিজ্ঞপ্তি এবং শেয়ারহোল্ডিং তথ্য।"
+          icon={<TrendingUp className="w-4 h-4" />}
+        />
 
         {/* Shareholding Structure Widget */}
         <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-card space-y-6">

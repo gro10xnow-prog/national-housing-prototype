@@ -11,6 +11,7 @@ import {
   Users,
   ChevronRight
 } from "lucide-react";
+import LocalizedHeader from "@/components/ui/LocalizedHeader";
 
 export default function CompanyProfilePage() {
   const milestones = [
@@ -34,18 +35,15 @@ export default function CompanyProfilePage() {
         </div>
 
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-nhfil-blue/10 text-nhfil-blue text-xs font-bold uppercase tracking-wider">
-            <Building2 className="w-4 h-4" />
-            <span>Corporate Heritage</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading">
-            Company Profile & History
-          </h1>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            National Housing Finance PLC &bull; Pioneering housing finance and sustainable wealth generation in Bangladesh since 1998.
-          </p>
-        </div>
+        <LocalizedHeader
+          badgeEn="Corporate Heritage"
+          badgeBn="প্রাতিষ্ঠানিক ঐতিহ্য"
+          titleEn="Company Profile & History"
+          titleBn="প্রতিষ্ঠানের পরিচিতি ও ইতিহাস"
+          descEn="National Housing Finance PLC • Pioneering housing finance and sustainable wealth generation in Bangladesh since 1998."
+          descBn="ন্যাশনাল হাউজিং ফাইন্যান্স পিএলসি • ১৯৯৮ সাল থেকে বাংলাদেশে গৃহায়ণ অর্থায়ন ও টেকসই সম্পদ সৃষ্টির পথপ্রদর্শক।"
+          icon={<Building2 className="w-4 h-4" />}
+        />
 
         {/* Narrative Card */}
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-card space-y-6 text-slate-700 leading-relaxed text-justify text-sm sm:text-base">

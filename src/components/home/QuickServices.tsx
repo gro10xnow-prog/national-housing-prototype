@@ -70,7 +70,7 @@ export default function QuickServices() {
   ];
 
   return (
-    <section className="relative -mt-10 z-20 max-w-7xl mx-auto px-4 sm:px-6">
+    <section className="relative mt-4 lg:-mt-10 z-20 max-w-7xl mx-auto px-4 sm:px-6">
       {/* 4 Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {pillars.map((pillar) => (
