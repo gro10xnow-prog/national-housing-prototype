@@ -85,7 +85,7 @@ export const depositSchemes: DepositScheme[] = [
       "Account Opening Form, 2 copies photo of applicant, NID / Passport, Nominee photo & NID"
     ],
     popular: true,
-    image: "/assets/slider-3.jpg",
+    image: "/assets/dep-millionaire.jpg",
   },
   {
     id: "7",
@@ -267,7 +267,7 @@ export const depositSchemes: DepositScheme[] = [
       "No queues at branch locations"
     ],
     requiredDocs: ["Proof of age (NID, Passport, or Pension book), 2 photos, Nominee NID"],
-    image: "/images/dhaka-apartment-dusk.jpg",
+    image: "/assets/dep-senior.jpg",
   },
   {
     id: "2",

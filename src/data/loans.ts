@@ -178,7 +178,7 @@ export const loanProducts: LoanProduct[] = [
     otherDocs: [
       "Registered Power of Attorney executed and endorsed by the Ministry of Foreign Affairs"
     ],
-    image: "/images/nrb-dhaka-skyline.jpg",
+    image: "/assets/nrb-homecoming.webp",
     popular: true,
   },
   {
@@ -407,7 +407,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Trade license in female proprietor's name, bank account statement"],
     otherDocs: ["National ID, business photographs, and enterprise description"],
-    image: "/images/dhaka-apartment-dusk.jpg",
+    image: "/assets/sonirvor-nari-boutique.webp",
     popular: true,
   },
   {
@@ -432,7 +432,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Audited balance sheets, TIN, VAT registration, 12 months bank records"],
     otherDocs: ["Work orders, client contracts, and inventory audit"],
-    image: "/images/dhaka-villa-construction.jpg",
+    image: "/assets/jagaron-factory.webp",
   },
   {
     id: "24",
@@ -480,7 +480,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Agro trade license, environmental clearance (if applicable), 2-year statements"],
     otherDocs: ["Storage capacity assessment, supply contracts"],
-    image: "/images/sme-dhaka-workshop.jpg",
+    image: "/assets/sme-agro-paddy.webp",
   },
   {
     id: "26",
