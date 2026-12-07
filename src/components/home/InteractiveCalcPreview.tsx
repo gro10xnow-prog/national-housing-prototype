@@ -119,7 +119,7 @@ export default function InteractiveCalcPreview() {
 
             {/* Right: Results Display Card */}
             <div className="lg:col-span-5">
-              <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-3xl shadow-2xl space-y-6">
+              <div className="card-3d bg-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-3xl shadow-2xl space-y-6">
                 <div className="text-center pb-6 border-b border-white/10">
                   <span className="text-xs uppercase tracking-wider text-slate-300 font-semibold">
                     Calculated Monthly Installment (EMI)

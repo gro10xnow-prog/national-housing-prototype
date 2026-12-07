@@ -305,7 +305,7 @@ export const loanProducts: LoanProduct[] = [
     salariedDocs: [],
     businessDocs: ["Company profiles, audit reports for 5 years, bank credit line certs"],
     otherDocs: ["RAJUK/CDA approvals, soil test, detailed architectural drawings"],
-    image: "https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
   },
 
   // --- TERM LOANS ---
@@ -455,7 +455,7 @@ export const loanProducts: LoanProduct[] = [
     security: ["Personal & community reference guarantees"],
     salariedDocs: [],
     businessDocs: ["Trade license or union parishad certification, NID"],
-    otherDocs: ["Production sample verification"],
+    otherDocs: ["Product craft & workshop verification"],
     image: "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=800&q=80",
   },
   {

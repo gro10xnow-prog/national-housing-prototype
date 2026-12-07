@@ -111,7 +111,7 @@ export default function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+        className={`sticky top-0 z-40 w-full overflow-x-clip transition-all duration-300 ${
           isScrolled
             ? "glass-nav shadow-lg border-b border-slate-200/80"
             : "bg-white border-b border-slate-100"
@@ -166,7 +166,7 @@ export default function Header() {
                       href={item.href}
                       aria-haspopup={hasChildren ? "true" : undefined}
                       aria-expanded={hasChildren ? activeMegaMenu === item.label : undefined}
-                      className={`px-2 py-1.5 2xl:px-2.5 rounded-lg text-[11px] 2xl:text-xs font-bold uppercase tracking-wide whitespace-nowrap flex items-center space-x-1 transition-all ${
+                      className={`px-1.5 py-1.5 2xl:px-2.5 rounded-lg text-[11px] 2xl:text-xs font-bold uppercase tracking-wide whitespace-nowrap flex items-center space-x-0.5 2xl:space-x-1 transition-all ${
                         isActive
                           ? "text-nhfil-blue bg-nhfil-blue/5"
                           : "text-slate-700 hover:text-nhfil-blue hover:bg-slate-50"
@@ -236,12 +236,12 @@ export default function Header() {
                 aria-label="Search site (Ctrl+K)"
               >
                 <Search className="w-3.5 h-3.5 text-slate-500" />
-                <span className="hidden xl:inline">{lang === "bn" ? "অনুসন্ধান..." : "Search..."}</span>
+                <span className="hidden 2xl:inline">{lang === "bn" ? "অনুসন্ধান..." : "Search..."}</span>
               </button>
 
               <button
                 onClick={() => setIsApplyModalOpen(true)}
-                className="shrink-0 relative group overflow-hidden px-3.5 py-2 sm:px-4.5 sm:py-2.5 rounded-xl bg-gradient-to-r from-nhfil-blue to-nhfil-blue-600 hover:from-nhfil-blue-600 hover:to-nhfil-navy active:scale-[0.98] text-white text-xs font-bold tracking-wider uppercase shadow-md shadow-nhfil-blue/20 hover:shadow-lg transition-all duration-200 flex items-center space-x-1.5 whitespace-nowrap"
+                className="shrink-0 relative group overflow-hidden px-3 py-2 2xl:px-4 2xl:py-2.5 rounded-xl bg-gradient-to-r from-nhfil-blue to-nhfil-blue-600 hover:from-nhfil-blue-600 hover:to-nhfil-navy active:scale-[0.98] text-white text-xs font-bold tracking-wider uppercase shadow-md shadow-nhfil-blue/20 hover:shadow-lg transition-all duration-200 flex items-center space-x-1.5 whitespace-nowrap"
               >
                 <FileCheck2 className="w-4 h-4" />
                 <span>{strings.nav.applyOnline}</span>

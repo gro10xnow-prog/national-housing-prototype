@@ -3,7 +3,6 @@ import "./globals.css";
 import TopBar from "@/components/layout/TopBar";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import FloatingContact from "@/components/layout/FloatingContact";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -42,7 +41,7 @@ export const metadata: Metadata = {
     siteName: "National Housing Finance PLC",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&h=630&q=80",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "National Housing Finance PLC",
@@ -53,10 +52,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "National Housing Finance PLC",
     description: "Specialized Home Loan & Wealth Creation Institution in Bangladesh.",
-    images: ["https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&h=630&q=80"],
+    images: ["/og-image.png"],
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/favicon.svg",
   },
 };
 
@@ -92,7 +91,6 @@ export default function RootLayout({
           <main id="main-content" className="flex-1 focus:outline-none">
             {children}
           </main>
-          <FloatingContact />
           <Footer />
         </LanguageProvider>
       </body>

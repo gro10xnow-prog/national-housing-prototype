@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Calculator, CheckCircle2, ShieldCheck, ChevronLeft, ChevronRight, Award } from "lucide-react";
 import ApplyModal from "../tools/ApplyModal";
 import SafeImage from "../ui/SafeImage";
+import Hero3DShowcase from "./Hero3DShowcase";
 import { useLanguage } from "@/context/LanguageContext";
 
 const slidesEn = [
@@ -229,45 +230,9 @@ export default function HeroSlider() {
               </div>
             </div>
 
-            {/* Right Card Metric */}
-            <div className="lg:col-span-4 hidden lg:flex justify-end">
-              <div className="w-full max-w-sm rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 p-8 shadow-2xl text-white space-y-6">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <span className="text-xs uppercase tracking-wider text-slate-300 font-semibold">
-                      {lang === "bn" ? "প্রধান বৈশিষ্ট্য" : "Key Advantage"}
-                    </span>
-                    <div className={`text-4xl font-black font-heading mt-1 ${slide.accentColor}`}>
-                      {slide.stat}
-                    </div>
-                    <p className="text-xs text-slate-300 mt-1">{slide.statLabel}</p>
-                  </div>
-                  <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
-                    <ShieldCheck className="w-6 h-6 text-nhfil-blue" />
-                  </div>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-black/20 border border-white/10 space-y-2">
-                  <p className="text-xs text-slate-300 font-medium">
-                    {lang === "bn" ? "দ্রুত কিস্তির পূর্বানুমান" : "Quick Calculator Estimate"}
-                  </p>
-                  <div className="flex justify-between items-center text-sm font-bold">
-                    <span>
-                      {lang === "bn" ? "গৃহঋণ ৩০ লাখ ৳ @ ১৫ বছর" : "Home Loan ৳ 30 Lakh @ 15 Yrs"}
-                    </span>
-                    <span className="text-nhfil-blue">
-                      {lang === "bn" ? "~ ৩০,৪২৮ ৳/মাস" : "~ ৳ 30,428/mo"}
-                    </span>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => setIsApplyOpen(true)}
-                  className="w-full py-3 bg-gradient-to-r from-nhfil-blue to-nhfil-blue-600 hover:from-nhfil-blue-600 hover:to-nhfil-navy text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-lg transition-all"
-                >
-                  {lang === "bn" ? "অনলাইনে সরাসরি আবেদন" : "Apply Online Now"}
-                </button>
-              </div>
+            {/* Right 3D Architectural Showcase (Desktop + Mobile) */}
+            <div className="lg:col-span-4 w-full max-w-md mx-auto lg:max-w-none">
+              <Hero3DShowcase />
             </div>
           </div>
         </div>

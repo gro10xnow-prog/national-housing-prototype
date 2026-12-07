@@ -1,15 +1,10 @@
 import React from "react";
 import HeroSlider from "@/components/home/HeroSlider";
-import SponsorLogos from "@/components/home/SponsorLogos";
 import QuickServices from "@/components/home/QuickServices";
-import FeaturedLoans from "@/components/home/FeaturedLoans";
+import ConsolidatedProducts from "@/components/home/ConsolidatedProducts";
 import InteractiveCalcPreview from "@/components/home/InteractiveCalcPreview";
-import FeaturedDeposits from "@/components/home/FeaturedDeposits";
+import ConsolidatedTrust from "@/components/home/ConsolidatedTrust";
 import CtaBand from "@/components/home/CtaBand";
-import WhyChooseUs from "@/components/home/WhyChooseUs";
-import Testimonials from "@/components/home/Testimonials";
-import BoardPreview from "@/components/home/BoardPreview";
-import LatestNews from "@/components/home/LatestNews";
 import JsonLd from "@/components/seo/JsonLd";
 
 export default function HomePage() {
@@ -52,16 +47,11 @@ export default function HomePage() {
     <div className="flex flex-col min-h-screen">
       <JsonLd data={corporateSchema} />
       <HeroSlider />
-      <SponsorLogos />
       <QuickServices />
-      <FeaturedLoans />
+      <ConsolidatedProducts />
       <InteractiveCalcPreview />
-      <FeaturedDeposits />
+      <ConsolidatedTrust />
       <CtaBand />
-      <WhyChooseUs />
-      <Testimonials />
-      <BoardPreview />
-      <LatestNews />
     </div>
   );
 }

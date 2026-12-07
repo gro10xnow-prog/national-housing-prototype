@@ -322,6 +322,9 @@ export default function Footer() {
             <Link href="/calculator" className="hover:text-slate-300">
               {lang === "bn" ? "ইএমআই ক্যালকুলেটর" : "EMI Calculator"}
             </Link>
+            <Link href="/admin" className="hover:text-slate-300">
+              {lang === "bn" ? "কনটেন্ট অ্যাডমিন" : "Content Admin"}
+            </Link>
           </div>
         </div>
       </div>

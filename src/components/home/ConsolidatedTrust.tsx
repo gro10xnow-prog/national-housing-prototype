@@ -1,0 +1,261 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { directors } from "@/data/directors";
+import { newsNoticesData } from "@/data/news";
+import { useLanguage } from "@/context/LanguageContext";
+import SafeImage from "../ui/SafeImage";
+import {
+  ShieldCheck,
+  Award,
+  Landmark,
+  Users,
+  Bell,
+  Calendar,
+  ArrowRight,
+  Clock,
+  Quote,
+} from "lucide-react";
+
+const sponsors = [
+  { name: "National Life Insurance Co. Ltd.", badge: "Apex Life Insurer" },
+  { name: "Sadharan Bima Corporation", badge: "State-Owned Entity" },
+  { name: "Reliance Insurance Ltd.", badge: "General Insurer" },
+  { name: "United Insurance Co. Ltd.", badge: "Institutional Sponsor" },
+  { name: "Eastern Insurance Co. Ltd.", badge: "Founding Shareholder" },
+  { name: "Bangladesh General Insurance", badge: "First General Insurer" },
+  { name: "Borak Travels (Pvt.) Ltd.", badge: "Corporate Shareholder" },
+];
+
+export default function ConsolidatedTrust() {
+  const { lang } = useLanguage();
+  const featuredDirectors = directors.slice(0, 4);
+  const featuredNotices = newsNoticesData.slice(0, 3);
+
+  const metrics = [
+    {
+      icon: <Clock className="w-5 h-5 text-nhfil-blue" />,
+      title: lang === "bn" ? "২৫+ বছরের ঐতিহ্য" : "25+ Years Heritage",
+      desc: lang === "bn" ? "১৯৯৮ থেকে আবাসন অর্থায়ন" : "Pioneering housing finance since 1998",
+    },
+    {
+      icon: <ShieldCheck className="w-5 h-5 text-emerald-600" />,
+      title: lang === "bn" ? "বাংলাদেশ ব্যাংক লাইসেন্স" : "Bangladesh Bank Licensed",
+      desc: lang === "bn" ? "আর্থিক প্রতিষ্ঠান আইন ১৯৯৩" : "Regulated NBFI under FI Act 1993",
+    },
+    {
+      icon: <Award className="w-5 h-5 text-amber-600" />,
+      title: lang === "bn" ? "এ+ ক্রেডিট রেটিং" : "A+ Credit Rating",
+      desc: lang === "bn" ? "সুদৃঢ় মূলধন ও তারল্য ভিত্তি" : "Strong capital adequacy & liquidity",
+    },
+    {
+      icon: <Landmark className="w-5 h-5 text-nhfil-navy" />,
+      title: lang === "bn" ? "ডিএসই ও সিএসই তালিকাভুক্ত" : "DSE & CSE Listed",
+      desc: lang === "bn" ? "স্বচ্ছ কর্পোরেট সুশাসন" : "Publicly listed institutional governance",
+    },
+  ];
+
+  return (
+    <section className="py-20 bg-slate-50 border-t border-slate-200/80">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+        {/* 1. Institutional Trust Pillars + Sponsor Institutions */}
+        <div className="space-y-8">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+            <div>
+              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-nhfil-navy/5 text-nhfil-navy text-xs font-bold uppercase tracking-wider mb-3">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <span>{lang === "bn" ? "প্রাতিষ্ঠানিক আস্থা" : "Institutional Trust & Governance"}</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight font-heading">
+                {lang === "bn"
+                  ? "কেন ন্যাশনাল হাউজিং ফাইন্যান্স?"
+                  : "Backed by Institutional Strength"}
+              </h2>
+            </div>
+            <Link
+              href="/company-profile"
+              className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-nhfil-blue hover:text-nhfil-navy transition-colors"
+            >
+              <span>{lang === "bn" ? "প্রতিষ্ঠানের প্রোফাইল" : "Corporate Profile"}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {metrics.map((m) => (
+              <div
+                key={m.title}
+                className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-card flex items-start space-x-3.5"
+              >
+                <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+                  {m.icon}
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900 font-heading">{m.title}</h3>
+                  <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{m.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Sponsor Shareholders Strip */}
+          <div className="bg-white rounded-2xl p-5 border border-slate-200/80">
+            <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-3 text-center">
+              Sponsor Shareholders &amp; Institutional Backers
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              {sponsors.map((sp) => (
+                <div
+                  key={sp.name}
+                  className="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center space-x-2"
+                >
+                  <Landmark className="w-3.5 h-3.5 text-nhfil-blue shrink-0" />
+                  <span className="text-xs font-bold text-slate-800">{sp.name}</span>
+                  <span className="text-[10px] text-slate-400 hidden sm:inline">· {sp.badge}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Board of Directors Preview */}
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+            <div>
+              <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-nhfil-blue mb-1">
+                <Users className="w-3.5 h-3.5" />
+                <span>{lang === "bn" ? "পরিচালনা পর্ষদ" : "Board of Directors"}</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 font-heading">
+                {lang === "bn" ? "সম্মানিত পরিচালনা পর্ষদ" : "Honorable Board of Directors"}
+              </h3>
+            </div>
+            <Link
+              href="/board-of-directors"
+              className="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-nhfil-blue hover:border-nhfil-blue text-xs font-bold uppercase tracking-wider transition-colors"
+            >
+              <span>View Full Board</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {featuredDirectors.map((director) => (
+              <div
+                key={director.id}
+                className="bg-white rounded-2xl border border-slate-200/80 p-5 flex flex-col justify-between hover:shadow-card-hover transition-all group"
+              >
+                <div className="flex items-center space-x-3.5">
+                  <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-slate-200 shrink-0">
+                    <SafeImage
+                      src={director.image}
+                      alt={director.name}
+                      fill
+                      sizes="64px"
+                      fallbackSrc="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-bold text-slate-900 font-heading truncate">
+                      {director.name}
+                    </h4>
+                    <p className="text-xs font-semibold text-nhfil-blue truncate">{director.role}</p>
+                    {director.representation && (
+                      <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                        {director.representation}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <p className="text-xs text-slate-600 line-clamp-2 mt-3.5 leading-relaxed">
+                  {director.bio}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 3. Latest Regulatory Notices & Client Voices */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-8 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-2">
+                <Bell className="w-4 h-4 text-nhfil-blue" />
+                <h3 className="text-xl font-black text-slate-900 font-heading">
+                  {lang === "bn" ? "সর্বশেষ বিজ্ঞপ্তি ও সংবাদ" : "Latest Regulatory Notices"}
+                </h3>
+              </div>
+              <Link
+                href="/notice-board"
+                className="text-xs font-bold text-nhfil-blue hover:text-nhfil-navy uppercase tracking-wider inline-flex items-center space-x-1"
+              >
+                <span>All Notices</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {featuredNotices.map((notice) => (
+                <Link
+                  key={notice.id}
+                  href="/notice-board"
+                  className="bg-white rounded-2xl p-5 border border-slate-200 shadow-card hover:shadow-card-hover hover:border-nhfil-blue/40 transition-all flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between text-[11px] text-slate-400 mb-2">
+                      <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">
+                        {notice.category}
+                      </span>
+                      <span className="inline-flex items-center space-x-1">
+                        <Calendar className="w-3 h-3" />
+                        <span>{notice.date}</span>
+                      </span>
+                    </div>
+                    <h4 className="text-sm font-bold text-slate-900 font-heading group-hover:text-nhfil-blue transition-colors line-clamp-2">
+                      {notice.title}
+                    </h4>
+                    <p className="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                      {notice.summary}
+                    </p>
+                  </div>
+                  <span className="mt-4 text-xs font-bold text-nhfil-blue inline-flex items-center space-x-1">
+                    <span>Read Notice</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 space-y-4">
+            <h3 className="text-xl font-black text-slate-900 font-heading">
+              {lang === "bn" ? "গ্রাহকদের অভিজ্ঞতা" : "Client Voices"}
+            </h3>
+            <div className="space-y-4">
+              <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-card">
+                <Quote className="w-4 h-4 text-nhfil-blue mb-2" />
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  &ldquo;NHFIL financed 70% of our apartment in Dhanmondi with clear legal title vetting and predictable monthly EMIs.&rdquo;
+                </p>
+                <p className="text-xs font-bold text-slate-900 mt-2.5">
+                  Mahmudul Hasan · Home Loan Client
+                </p>
+              </div>
+              <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-card">
+                <Quote className="w-4 h-4 text-emerald-600 mb-2" />
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  &ldquo;Our family Kotipoti and Mudaraba schemes run seamlessly with responsive branch support in Chattogram.&rdquo;
+                </p>
+                <p className="text-xs font-bold text-slate-900 mt-2.5">
+                  Farhana Rahman · Deposit Client
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
