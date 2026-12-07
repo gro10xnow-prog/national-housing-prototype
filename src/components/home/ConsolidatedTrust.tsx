@@ -141,39 +141,50 @@ export default function ConsolidatedTrust() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {featuredDirectors.map((director) => (
-              <div
-                key={director.id}
-                className="bg-slate-50/60 rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-all group"
-              >
-                <div className="flex items-center space-x-3.5">
-                  <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-slate-200 shrink-0">
-                    <SafeImage
-                      src={director.image}
-                      alt={director.name}
-                      fill
-                      sizes="64px"
-                      fallbackSrc="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
-                      className="object-cover"
-                    />
+            {featuredDirectors.map((director) => {
+              const initials = director.name
+                .replace(/^(Mr\.|Ms\.|Dr\.|Alhaj|Engr\.|Advocate)\s+/i, "")
+                .split(/\s+/)
+                .slice(0, 2)
+                .map((w) => w[0])
+                .join("")
+                .toUpperCase();
+              return (
+                <div
+                  key={director.id}
+                  className="bg-slate-50/60 rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-all group"
+                >
+                  <div className="flex items-center space-x-3.5">
+                    <div className="relative w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-br from-nhfil-navy to-nhfil-blue flex items-center justify-center text-white font-black text-lg shrink-0 shadow-sm">
+                      <span aria-hidden="true">{initials}</span>
+                      <SafeImage
+                        src={director.image}
+                        alt={director.name}
+                        fill
+                        priority
+                        sizes="64px"
+                        fallbackSrc="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-bold text-slate-900 font-heading truncate">
+                        {director.name}
+                      </h4>
+                      <p className="text-xs font-semibold text-nhfil-blue truncate">{director.role}</p>
+                      {director.representation && (
+                        <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                          {director.representation}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <h4 className="text-sm font-bold text-slate-900 font-heading truncate">
-                      {director.name}
-                    </h4>
-                    <p className="text-xs font-semibold text-nhfil-blue truncate">{director.role}</p>
-                    {director.representation && (
-                      <p className="text-[11px] text-slate-500 truncate mt-0.5">
-                        {director.representation}
-                      </p>
-                    )}
-                  </div>
+                  <p className="text-xs text-slate-600 line-clamp-2 mt-3.5 leading-relaxed">
+                    {director.bio}
+                  </p>
                 </div>
-                <p className="text-xs text-slate-600 line-clamp-2 mt-3.5 leading-relaxed">
-                  {director.bio}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

@@ -313,7 +313,7 @@ export default function Footer() {
             <Link href="/investor-relations" className="hover:text-slate-300">
               {lang === "bn" ? "নিয়ন্ত্রক প্রকাশনা" : "Regulatory Disclosures"}
             </Link>
-            <Link href="/contact-us" className="hover:text-slate-300">
+            <Link href="/citizen-charter" className="hover:text-slate-300">
               {lang === "bn" ? "সিটিজেন চার্টার" : "Citizen Charter"}
             </Link>
             <Link href="/contact-us#complain" className="hover:text-slate-300">

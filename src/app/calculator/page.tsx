@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, Suspense } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   calculateLoanEmi,
@@ -104,10 +105,12 @@ function CalculatorContent() {
             <span>Interactive Financial Planning</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading">
-            Financial Calculators & Estimators
+            {lang === "bn" ? "আর্থিক ক্যালকুলেটর ও ইএমআই" : "Financial Calculators & Estimators"}
           </h1>
           <p className="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
-            Calculate your monthly loan installment, simulate deposit wealth growth, or discover the required savings to become a Kotipoti.
+            {lang === "bn"
+              ? "আপনার মাসিক ঋণের কিস্তি হিসাব করুন, সঞ্চয় প্রবৃদ্ধি দেখুন অথবা কোটিপতি হওয়ার পরিকল্পনা করুন।"
+              : "Calculate your monthly loan installment, simulate deposit wealth growth, or discover the required savings to become a Kotipoti."}
           </p>
 
           {/* Calculator Mode Switch */}
@@ -309,12 +312,23 @@ function CalculatorContent() {
                 </div>
 
                 <div className="pt-4 space-y-3">
-                  <button
-                    onClick={() => setIsApplyOpen(true)}
+                  <Link
+                    href={`/apply?amount=${loanAmount}&tenure=${loanTenure}&rate=${loanRate}`}
                     className="w-full py-3.5 bg-gradient-to-r from-nhfil-blue to-nhfil-blue-600 hover:from-nhfil-blue-600 hover:to-nhfil-navy text-white font-bold text-sm rounded-xl shadow-lg shadow-nhfil-blue/30 transition-all flex items-center justify-center space-x-2"
                   >
-                    <span>{lang === "bn" ? "এই ঋণের জন্য আবেদন করুন" : "Apply For This Loan"}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>
+                      {lang === "bn"
+                        ? "এই হিসাব অনুযায়ী প্রাক-যোগ্যতা যাচাই →"
+                        : "Pre-Qualify with These Numbers →"}
+                    </span>
+                  </Link>
+
+                  <button
+                    onClick={() => setIsApplyOpen(true)}
+                    className="w-full py-2.5 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs rounded-xl border border-white/20 transition-all flex items-center justify-center space-x-2"
+                  >
+                    <span>{lang === "bn" ? "দ্রুত অনলাইন আবেদন" : "Quick Apply Modal"}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
 
                   <button

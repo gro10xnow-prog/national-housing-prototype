@@ -23,8 +23,8 @@ export default function QuickServices() {
       title: lang === "bn" ? "গৃহঋণ ও ফ্ল্যাট অর্থায়ন" : "Home Mortgage Loans",
       tagline: lang === "bn" ? "ফ্ল্যাট ক্রয়, বাড়ি নির্মাণ ও প্লট অর্জন" : "Apartment, Construction & Land",
       desc: lang === "bn"
-        ? "৭০% পর্যন্ত অর্থায়ন, ২০ বছর মেয়াদ, শহর ও প্রবাসী বাংলাদেশীদের জন্য বিশেষ সুযোগ।"
-        : "Up to 70% financing, 20 years tenure, competitive interest rates for urban & NRB buyers.",
+        ? "৭০% পর্যন্ত অর্থায়ন, ২০ বছর মেয়াদ এবং দ্রুততম শাখা অনুমোদন।"
+        : "Up to 70% LTV financing, 20-year tenure, fast approval.",
       icon: <Home className="w-6 h-6 text-nhfil-blue" />,
       href: "/loans",
       badge: lang === "bn" ? "প্রধান সেবা" : "Flagship Service",
@@ -35,8 +35,8 @@ export default function QuickServices() {
       title: lang === "bn" ? "আমানত ও সঞ্চয় স্কিম" : "Deposit & Savings Schemes",
       tagline: lang === "bn" ? "কোটিপতি, মিলিয়নেয়ার ও ফিক্সড টিডিআর" : "Kotipoti, Millionaire & Fixed TDR",
       desc: lang === "bn"
-        ? "১.০০ কোটি টাকা পর্যন্ত সুনিশ্চিত সম্পদ সৃষ্টি, সর্বোচ্চ এনবিএফআই মুনাফার হার ও আমানতের বিপরীতে ৯০% ঋণ।"
-        : "Guaranteed wealth creation up to BDT 1.00 Crore, highest NBFI return rates & 90% loan against deposit.",
+        ? "১.০০ কোটি টাকা পর্যন্ত নিশ্চিত তহবিল ও আমানতের বিপরীতে ৯০% ঋণ।"
+        : "Guaranteed corpus up to BDT 1.00 Cr with 90% loan against deposit.",
       icon: <PiggyBank className="w-6 h-6 text-amber-600" />,
       href: "/deposits",
       badge: lang === "bn" ? "উচ্চ মুনাফা" : "High Yield",
@@ -47,8 +47,8 @@ export default function QuickServices() {
       title: lang === "bn" ? "ইসলামিক ব্যাংকিং উইং" : "Islamic Banking Wing",
       tagline: lang === "bn" ? "১০০% হালাল শরীয়াহ ভিত্তিক বিনিয়োগ" : "100% Halal Shariah Financing",
       desc: lang === "bn"
-        ? "সুদবিহীন মুদারাবা আমানত ও এইচপিএসএম আবাসন অংশীদারি, প্রখ্যাত শরীয়াহ স্কলারদের দ্বারা পরিচালিত।"
-        : "Riba-free Mudaraba profit-sharing deposits & HPSM home co-ownership supervised by Islamic jurists.",
+        ? "সুদমুক্ত মুদারাবা আমানত ও এইচপিএসএম আবাসন অংশীদারি।"
+        : "Riba-free Mudaraba deposits & HPSM co-ownership supervised by jurists.",
       icon: <Moon className="w-6 h-6 text-emerald-600" />,
       href: "/islamic",
       badge: lang === "bn" ? "শরীয়াহ অনুমোদিত" : "Shariah Supervised",
@@ -59,8 +59,8 @@ export default function QuickServices() {
       title: lang === "bn" ? "এসএমই ও কর্পোরেট ফাইন্যান্স" : "SME & Corporate Finance",
       tagline: lang === "bn" ? "স্থানীয় উদ্যোগ ও শিল্প সমৃদ্ধি" : "Empowering Local Enterprise Growth",
       desc: lang === "bn"
-        ? "চলতি মূলধন, নারী উদ্যোক্তা ঋণ (৭.০%), শিল্প যন্ত্রপাতির জন্য লিজ ফাইন্যান্স ও জাইকা পুনঃঅর্থায়ন।"
-        : "Working capital, women entrepreneur loans (7.0%), lease finance for industrial machinery & JICA fund.",
+        ? "চলতি মূলধন, নারী উদ্যোক্তা ঋণ (৭.০%) ও লিজ ফাইন্যান্স।"
+        : "Working capital, 7.0% women entrepreneur loans & industrial lease.",
       icon: <Briefcase className="w-6 h-6 text-sky-600" />,
       href: "/loans#sme",
       badge: lang === "bn" ? "রিয়াতি মুনাফা" : "Concessional Rates",

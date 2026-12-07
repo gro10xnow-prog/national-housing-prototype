@@ -338,6 +338,47 @@ function TrackApplicationContent() {
                 </div>
               </div>
 
+              {/* Visual 5-Stage Horizontal Milestone Progress Bar */}
+              <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] space-y-5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-nhfil-blue">
+                    {lang === "bn" ? "৫-ধাপ ভিজ্যুয়াল টাইমলাইন" : "5-Stage Visual Milestone Timeline"}
+                  </span>
+                  <span className="text-xs font-bold text-slate-500 tabular-nums">
+                    {Math.round((activeRecord.currentStage / 5) * 100)}% {lang === "bn" ? "সম্পন্ন" : "Complete"}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                  {[
+                    { step: 1, label: lang === "bn" ? "জমাদান" : "Submitted" },
+                    { step: 2, label: lang === "bn" ? "ক্রেডিট ও সিআইবি" : "Credit & CIB" },
+                    { step: 3, label: lang === "bn" ? "আইনি ও দলিল" : "Legal / Title" },
+                    { step: 4, label: lang === "bn" ? "মূল্যায়ন" : "Valuation" },
+                    { step: 5, label: lang === "bn" ? "মঞ্জুরিপত্র" : "Sanction Letter" },
+                  ].map((m) => {
+                    const done = activeRecord.currentStage > m.step;
+                    const curr = activeRecord.currentStage === m.step;
+                    return (
+                      <div
+                        key={m.step}
+                        className={`p-3 rounded-2xl border text-center transition-all ${
+                          done
+                            ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                            : curr
+                            ? "bg-nhfil-blue/10 border-nhfil-blue text-nhfil-navy shadow-sm"
+                            : "bg-slate-50 border-slate-200 text-slate-400"
+                        }`}
+                      >
+                        <div className="text-[10px] font-bold uppercase tracking-wider mb-1">
+                          0{m.step}
+                        </div>
+                        <div className="text-xs font-bold">{m.label}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* 5-Step Underwriting Lifecycle Stepper */}
               <div className="bg-white rounded-3xl border border-slate-200 shadow-card p-6 sm:p-8 space-y-6">
                 <div className="flex items-center space-x-2">

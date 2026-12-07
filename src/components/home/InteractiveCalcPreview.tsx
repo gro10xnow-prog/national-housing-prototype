@@ -239,17 +239,20 @@ export default function InteractiveCalcPreview() {
 
                 {/* Actions */}
                 <div className="space-y-3 pt-2">
-                  <button
-                    onClick={() => setIsApplyOpen(true)}
-                    className="w-full py-3.5 bg-gradient-to-r from-nhfil-blue to-nhfil-blue-600 hover:from-nhfil-blue-600 hover:to-nhfil-blue-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-nhfil-blue/30 transition-all flex items-center justify-center space-x-2"
+                  <Link
+                    href={`/apply?amount=${loanAmount}&tenure=${tenureYears}&rate=${interestRate}`}
+                    className="w-full py-3.5 bg-gradient-to-r from-nhfil-blue to-nhfil-blue-600 hover:from-sky-400 hover:to-nhfil-blue text-white font-bold text-sm rounded-full shadow-lg shadow-nhfil-blue/30 transition-all flex items-center justify-center space-x-2"
                   >
-                    <span>{lang === "bn" ? "এই ঋণের জন্য আবেদন করুন" : "Apply For This Loan"}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                    <span>
+                      {lang === "bn"
+                        ? "এই হিসাব অনুযায়ী প্রাক-যোগ্যতা যাচাই →"
+                        : "Pre-Qualify with These Numbers →"}
+                    </span>
+                  </Link>
 
                   <Link
                     href={`/calculator?amount=${loanAmount}&rate=${interestRate}&tenure=${tenureYears}`}
-                    className="w-full py-3 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold rounded-xl text-center block transition-colors border border-white/15"
+                    className="w-full py-3 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold rounded-full text-center block transition-colors border border-white/15"
                   >
                     {lang === "bn"
                       ? "বছরভিত্তিক অ্যামর্টাইজেশন শিডিউল দেখুন"

@@ -14,8 +14,10 @@ import {
   ArrowRight
 } from "lucide-react";
 import SafeImage from "@/components/ui/SafeImage";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function DepositsHubPage() {
+  const { lang } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -38,10 +40,12 @@ export default function DepositsHubPage() {
             <span>Wealth & Savings Portfolio</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight font-heading">
-            Deposit Schemes & Term Investments
+            {lang === "bn" ? "আমানত স্কিম ও মেয়াদী সঞ্চয়" : "Deposit Schemes & Term Investments"}
           </h1>
           <p className="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
-            Grow your hard-earned savings with market-leading compound profit yields, central bank regulatory protection, and priority access to home loan facilities.
+            {lang === "bn"
+              ? "সর্বোচ্চ চক্রবৃদ্ধি মুনাফা, বাংলাদেশ ব্যাংক নিয়ন্ত্রিত সুরক্ষা এবং গৃহঋণে অগ্রাধিকার সুবিধাসহ সঞ্চয় করুন।"
+              : "Grow your hard-earned savings with market-leading compound profit yields, central bank regulatory protection, and priority access to home loan facilities."}
           </p>
 
           {/* Search & Tabs */}
